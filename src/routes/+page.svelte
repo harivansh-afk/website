@@ -34,6 +34,11 @@
       href: "https://apps.apple.com/us/app/mixbridge/id6755342141",
       repo: "https://github.com/harivansh-afk/mixbridge-ios",
     },
+    {
+      name: "crypto LSTM", tag: "Research",
+      href: "/papers/crypto-lstm.pdf",
+      repo: "https://github.com/harivansh-afk/CryptoCurrencyPredictionLSTM",
+    },
   ];
 
   const ext = { target: "_blank", rel: "noopener noreferrer" };
