@@ -19,11 +19,11 @@
       href: "https://agentcomputer.ai",
       repo: "https://github.com/AgentComputerAI",
     },
-    {
-      name: "cas", tag: "Research",
-      href: "https://github.com/harivansh-afk/cas/blob/main/docs/paper/paper.pdf",
-      repo: "https://github.com/harivansh-afk/cas",
-    },
+    // {
+    //   name: "cas", tag: "Research",
+    //   href: "https://github.com/harivansh-afk/cas/blob/main/docs/paper/paper.pdf",
+    //   repo: "https://github.com/harivansh-afk/cas",
+    // },
     {
       name: "touchtips", tag: "iOS",
       href: "https://touchtips.app/ios",
@@ -35,7 +35,7 @@
       repo: "https://github.com/harivansh-afk/mixbridge-ios",
     },
     {
-      name: "crypto LSTM", tag: "Research",
+      name: "crypto prediction", tag: "Research",
       href: "/papers/crypto-lstm.pdf",
       repo: "https://github.com/harivansh-afk/CryptoCurrencyPredictionLSTM",
     },
