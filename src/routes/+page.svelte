@@ -14,6 +14,10 @@
 
   const projects = [
     { name: "uva.builders", href: "https://uva.builders" },
+    { name: "BAML", 
+      href: "https://boundaryml.com/blog/compiling-baml-to-rust",
+      repo: "https://github.com/BoundaryML/baml/pulls?q=is%3Apr+state%3Amerged+author%3Aharivansh-afk"
+    },
     {
       name: "agent-computer",
       href: "https://agentcomputer.ai",
