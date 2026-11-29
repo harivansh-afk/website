@@ -23,11 +23,6 @@
       href: "https://agentcomputer.ai",
       repo: "https://github.com/AgentComputerAI",
     },
-    // {
-    //   name: "cas", tag: "Research",
-    //   href: "https://github.com/harivansh-afk/cas/blob/main/docs/paper/paper.pdf",
-    //   repo: "https://github.com/harivansh-afk/cas",
-    // },
     {
       name: "touchtips", tag: "iOS",
       href: "https://touchtips.app/ios",
@@ -42,6 +37,11 @@
       name: "crypto prediction", tag: "Research",
       href: "/papers/crypto-lstm.pdf",
       repo: "https://github.com/harivansh-afk/CryptoCurrencyPredictionLSTM",
+    },
+    {
+      name: "the costs and benefits of deduplicating vm disks", tag: "Research",
+      href: "/w/the-costs-and-benefits-of-deduplicating-vm-disks.pdf",
+      repo: "https://github.com/harivansh-afk/cas",
     },
   ];
 
