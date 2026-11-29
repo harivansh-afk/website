@@ -51,7 +51,7 @@
 <Seo
   title="hari"
   ogTitle="Harivansh Rathi"
-  description="i enjoy computer programming and product design<"
+  description=""
 />
 
 <!-- each block hangs off its own place on the page (--off, --w), after
@@ -59,7 +59,7 @@
      left-aligned column -->
 <main class="home">
   <section class="blk first" style:--off="8.333%" style:--w="83.333%" style:--gap="6.5rem">
-    <p class="lede">i enjoy computer programming and product design</p>
+    <p class="lede">I love building beautiful and carefully designed things that bring joy to others</p>
     <p class="aside">i'm currently 20 y/o and a 4th year at <a href="https://www.virginia.edu" {...ext}>UVA</a> where i study <br>computer science</p>
   </section>
 
@@ -80,7 +80,7 @@
 
   <section class="blk" style:--off="5%" style:--w="58.333%" style:--gap="5.5rem">
     <h2 class="label">about</h2>
-    <p class="say">i like solving difficult problems and building impactful products.</p>
+    <p class="say">i enjoy solving difficult problems and building impactful products</p>
     <p class="aside">lately through building compilers and proactive agents</p>
   </section>
 
