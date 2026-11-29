@@ -59,7 +59,7 @@
      left-aligned column -->
 <main class="home">
   <section class="blk first" style:--off="8.333%" style:--w="83.333%" style:--gap="6.5rem">
-    <p class="lede">I love carefully designing objects of beauty that bring joy to others</p>
+    <p class="lede">I love carefully designing things of beauty that bring joy to others</p>
     <p class="aside">i'm currently 20 y/o and a 4th year at <a href="https://www.virginia.edu" {...ext}>UVA</a> where i study <br>computer science</p>
   </section>
 
