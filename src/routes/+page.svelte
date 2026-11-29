@@ -39,7 +39,7 @@
       repo: "https://github.com/harivansh-afk/CryptoCurrencyPredictionLSTM",
     },
     {
-      name: "the costs and benefits of deduplicating vm disks", tag: "Research",
+      name: "deduplicating vm disks", tag: "Research",
       href: "/w/the-costs-and-benefits-of-deduplicating-vm-disks.pdf",
       repo: "https://github.com/harivansh-afk/cas",
     },
