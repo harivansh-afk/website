@@ -8,7 +8,7 @@ let requested = false;
 function request() {
   if (requested || typeof window === "undefined") return;
   requested = true;
-  fetch("/views.json", { cache: "no-cache" })
+  fetch("/views.json")
     .then((response) => (response.ok ? response.json() : Promise.reject()))
     .then((data) => {
       state.views = data.views ?? {};
