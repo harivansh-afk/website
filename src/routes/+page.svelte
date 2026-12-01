@@ -35,17 +35,17 @@
     },
     {
       name: "crypto prediction", tag: "Research",
-      href: "/papers/crypto-lstm.pdf",
+      href: "/papers/crypto-lstm",
       repo: "https://github.com/harivansh-afk/CryptoCurrencyPredictionLSTM",
     },
     {
       name: "deduplicating vm disks", tag: "Research",
-      href: "/w/the-costs-and-benefits-of-deduplicating-vm-disks.pdf",
+      href: "/w/the-costs-and-benefits-of-deduplicating-vm-disks",
       repo: "https://github.com/harivansh-afk/cas",
     },
   ];
 
-  const ext = { target: "_blank", rel: "noopener noreferrer" };
+  const ext = { target: "_blank", rel: "external noopener noreferrer" };
 </script>
 
 <Seo
