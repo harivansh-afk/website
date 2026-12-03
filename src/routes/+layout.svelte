@@ -79,7 +79,7 @@
 {:else}
   <div class="site">
     <header class="top">
-      <Who />
+      {#if page.route.id !== "/"}<Who />{/if}
       <nav aria-label="site">
         {#each sections as section}
           <a

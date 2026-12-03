@@ -81,7 +81,7 @@
   <section class="blk" style:--off="5%" style:--w="58.333%" style:--gap="5.5rem">
     <h2 class="label">about</h2>
     <p class="say">i enjoy solving difficult problems and building impactful products</p>
-    <p class="aside">lately through building compilers and proactive agents</p>
+    <p class="aside">lately through compilers and proactive agents</p>
   </section>
 
   <section class="blk" style:--off="45%" style:--w="47%" style:--gap="9.5rem">
@@ -93,7 +93,7 @@
        little off the grey paragraph beside it, which says the rest quietly -->
   <section class="blk last" style:--off="8.333%" style:--w="83.333%" style:--gap="8rem">
     <div class="dev-link">
-      <h2 class="label navy">dev stack</h2>
+      <h2 class="label navy">more</h2>
       <p class="say"><a class="crt" href="{DEV}/">harivan.sh</a></p>
     </div>
     <div class="quiet" aria-label="more about me">

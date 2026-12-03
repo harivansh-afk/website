@@ -133,7 +133,8 @@ img { max-width: 100% }
   box-sizing: border-box;
   max-width: 80rem;
   margin-inline: auto;
-  padding: 2.5rem 2rem 3rem;
+  padding: 2.5rem 2rem;
+  --lead: 6rem;
 }
 .top {
   display: flex;
@@ -153,6 +154,7 @@ img { max-width: 100% }
 .top nav {
   display: flex;
   gap: 1.75rem;
+  margin-left: auto;
   font-family: var(--pixel);
   font-size: var(--pixel-size);
   text-transform: uppercase;
@@ -185,14 +187,15 @@ img { max-width: 100% }
    canvas (--off) at its own width (--w), with a lot of air below (--gap).
    under 1152px every offset drops and the page is one left-aligned column */
 .blk { padding-bottom: 4.5rem }
-.blk.first { padding-top: 6rem }
+.blk.first { padding-top: var(--lead) }
+main > .blk:last-child { padding-bottom: var(--lead) }
 @media (min-width: 1152px) {
+  .site { --lead: 8.5rem }
   .blk {
     margin-left: var(--off, 0%);
     width: var(--w, 100%);
     padding-bottom: var(--gap, 7.5rem);
   }
-  .blk.first { padding-top: 8.5rem }
 }
 
 /* /developer's faces: iosevka for the cells (OFL), nonicons for the icons
@@ -301,8 +304,8 @@ img { max-width: 100% }
   justify-content: space-between;
   align-items: baseline;
   gap: 1.25rem 2.5rem;
-  padding-bottom: 0;
 }
+.blk.foot { padding-bottom: 0 }
 /* the footer speaks in the pixel face, in capitals, after benja.dev */
 .elsewhere {
   display: flex;
@@ -340,9 +343,8 @@ main.not-found .big {
 /* mobile: tighter canvas, the colophon joins the left edge */
 @media (max-width: 640px) {
   /* 24px sides, so a label marker hanging in the margin stays on screen */
-  .site { padding: 1.5rem 24px 2rem }
+  .site { padding: 1.5rem 24px; --lead: 3.5rem }
   .blk { padding-bottom: 3.5rem }
-  .blk.first { padding-top: 3.5rem }
   .colophon { text-align: left }
 }
 
@@ -351,7 +353,7 @@ main.not-found .big {
    (w/(post)/+layout.svelte). under 1152px the meta folds into one line under
    the title and the contents step aside */
 main.thought {
-  padding-block: 5rem 4.5rem;
+  padding-block: 5rem;
   font-size: var(--text);
   line-height: 1.55;
 }
@@ -386,7 +388,7 @@ main.thought article > :not(header, figure, pre, .code, .callout) { max-width: 6
     column-gap: 1.25rem;
   }
   .thought-grid > main.thought { grid-column: 1 / span 9; grid-row: 1; min-width: 0 }
-  main.thought { padding-top: 8.5rem }
+  main.thought { padding-block: 8.5rem }
   main.thought article {
     display: grid;
     grid-template-columns: repeat(9, minmax(0, 1fr));
@@ -454,9 +456,10 @@ html { scroll-behavior: smooth }
 /* figures zoom to fill the window on click (#lib/Zoom.svelte) */
 main.thought figure img { cursor: zoom-in }
 main.thought article p { margin-block: 1em }
+main.thought article > :last-child { margin-bottom: 0 }
 @media (max-width: 1151px) { main.thought article > header p.meta { margin-block: 0.75rem 1.5rem } }
 @media (max-width: 640px) {
-  main.thought { padding-top: 3.5rem; line-height: 1.5 }
+  main.thought { padding-block: 3.5rem; line-height: 1.5 }
   main.thought h2 { margin-top: 2.5rem }
   main.thought article > header p.meta { margin-bottom: 2.25rem }
 }
