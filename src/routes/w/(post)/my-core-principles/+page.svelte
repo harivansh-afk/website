@@ -19,46 +19,42 @@
     </header>
     <ol>
       <li>
-        How you do <mark>anything</mark> is how you do <mark>everything</mark>.
+        Think for yourself, never conform to general opinion. Your mind is all you have.
       </li>
       <li>
-        <mark>Action is the antidote to anxiety.</mark> Thinking, planning, or talking about doing the thing
-        isn’t the same as <mark>doing the thing</mark>.
-      </li>
-      <li><mark>Weird</mark> will always win. Normal actions guarantee <mark>normal results</mark>.</li>
-      <li>
-        Discomfort is the <mark>cost of growth</mark>. The lonely, uncertain chapter is the <mark>rite of passage</mark> for
-        anyone chasing greatness.
+        How you do anything is how you do everything.
       </li>
       <li>
-        Faith is built through <mark>self-trust</mark>. If you <mark>break promises to yourself</mark>, consistency doesn’t
-        compound into confidence.
+        Action is the only antidote to anxiety.
+      </li>
+      <li>Weird will always win; normal actions guarantee normal results.</li>
+      <li>
+        Make people around you feel special. There is no upside in making people feel inferior.
+      </li>
+      <li> If you let others demotivate you. You're never going to make it.</li>
+      <li>
+        Do what you say. Dont say what you have no intention of doing. Respect your own word.
+      </li>
+     <li>
+        Criticism and Insecurity kill more dreams than incompetence ever will. This roots at taking
+        advice from people living lives you don’t want.
       </li>
       <li>
-        Every attempt that doesn’t work is still <mark>forward motion</mark> toward the one that will. Even if
-        you don’t win, you can <mark>lose better</mark>.
-      </li>
-      <li>
-        <mark>Criticism and Insecurity</mark> kill more dreams than incompetence ever will. This roots at taking
-        advice from people living <mark>lives you don’t want</mark>.
-      </li>
-      <li>
-        The magic you seek is in the <mark>work you avoid</mark>. What feels <mark>boring and uncomfortable</mark> is often
+        The magic you seek is in the work you avoid. What feels boring and uncomfortable is often
         where the real progress hides.
       </li>
       <li>
-        Passion is <mark>created, not found</mark>. You fall in love with what you become good at through
-        <mark>repetition and resilience</mark>.
+        Passion is created, not found.
       </li>
       <li>
-        <mark>Never multiply by zero.</mark> Avoid self-destructive choices that can erase years of effort, <mark>hedge
-        your downside</mark>.
+        Avoid self-destructive choices that can erase years of effort. Always hedge your downside.
       </li>
       <li>
-        You can be anything, do anything, but <mark>not everything</mark>. Trade-offs are what define excellence
-        and build your character, <mark>pick your hill</mark> and die on it proudly.
+        Trade-offs are what define excellence and build character, pick your hill and die on it proudly.
       </li>
-      <li>The grass is greener where you <mark>decide to water it</mark>.</li>
+      <li>
+        Even if you don’t win, you can always lose better.
+      </li>
     </ol>
   </article>
 </main>
