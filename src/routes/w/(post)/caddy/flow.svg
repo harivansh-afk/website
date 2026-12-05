@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="title desc">
+<title id="title">A request from the browser to a file on spark</title>
+<desc id="desc">The browser speaks HTTPS to Cloudflare, where TLS ends. Cloudflare sends the request down a tunnel that cloudflared on spark dialed out, so spark has no open port. cloudflared passes it to Caddy on 127.0.0.1 port 80 as plain HTTP. Caddy routes by hostname: hari.cafe goes to file_server and the website's dist folder; share.harivan.sh goes to the link server on port 39474, which serves symlinks from /var/lib/share.</desc>
+<style>
+  :root { color: #f3f3ee; --secondary: #aaa89f; --accent: #cf8078; }
+  text { fill: currentColor; font-family: monospace; font-size: 15px; }
+  .small { font-size: 13px; }
+  .muted { fill: var(--secondary); }
+  .center { text-anchor: middle; }
+  .end { text-anchor: end; }
+  rect, path { fill: none; stroke: currentColor; stroke-width: 1.25; }
+  .faint { stroke: var(--secondary); }
+  .flow { stroke: var(--accent); }
+  .dash { stroke-dasharray: 4 4; }
+  .on { stroke: var(--accent); stroke-width: 1.75; }
+</style>
+<defs>
+  <marker id="arrow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="flow" d="M1 1 9 5 1 9" /></marker>
+  <marker id="arrow-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="faint" d="M1 1 9 5 1 9" /></marker>
+</defs>
+
+<rect class="faint dash" x="340" y="14" width="404" height="276" rx="6" />
+<text class="small muted" x="356" y="36">spark</text>
+
+<rect x="18" y="56" width="80" height="44" rx="4" />
+<text class="center" x="58" y="83">browser</text>
+
+<path class="flow" d="M98 78H150" marker-end="url(#arrow-a)" />
+<text class="small muted center" x="124" y="68">https</text>
+
+<rect x="150" y="56" width="120" height="44" rx="4" />
+<text class="center" x="210" y="83">cloudflare</text>
+<text class="small muted center" x="210" y="122">TLS ends here</text>
+
+<path class="flow" d="M270 78H364" marker-end="url(#arrow-a)" />
+<text class="small muted center" x="302" y="68">tunnel</text>
+<text class="small muted center" x="302" y="96">outbound</text>
+
+<rect x="364" y="56" width="120" height="44" rx="4" />
+<text class="center" x="424" y="83">cloudflared</text>
+
+<path class="flow" d="M484 78H560" marker-end="url(#arrow-a)" />
+<text class="small muted center" x="522" y="68">http</text>
+
+<rect x="560" y="56" width="164" height="44" rx="4" />
+<text class="center" x="642" y="83">caddy :80</text>
+
+<path class="faint" d="M600 100V128H439V170" marker-end="url(#arrow-m)" />
+<text class="small muted center" x="520" y="122">hari.cafe</text>
+
+<rect class="faint" x="364" y="170" width="150" height="44" rx="4" />
+<text class="center" x="439" y="197">file_server</text>
+<text class="small muted center" x="439" y="236">website/dist</text>
+
+<path class="flow" d="M680 100V170" marker-end="url(#arrow-a)" />
+<text class="small muted end" x="672" y="152">share.harivan.sh</text>
+
+<rect class="on" x="574" y="170" width="150" height="44" rx="4" />
+<text class="center" x="649" y="197">link server</text>
+
+<path class="flow" d="M649 214V246" marker-end="url(#arrow-a)" />
+<rect x="574" y="246" width="150" height="30" rx="4" />
+<text class="small center" x="649" y="266">/var/lib/share</text>
+<text class="small muted end" x="562" y="266">symlinks into ~</text>
+</svg>

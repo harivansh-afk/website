@@ -9,7 +9,7 @@
 
 <Seo {title} type="article" description="ive been using caddy for the better part of a year now." />
 
-<main class="thought">
+<main class="thought caddy">
   <article>
     <header>
       <h1>{title}</h1>

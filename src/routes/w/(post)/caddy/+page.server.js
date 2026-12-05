@@ -1,7 +1,7 @@
 import { Marked } from "marked";
 import source from "./post.md?raw";
 
-const images = import.meta.glob("./*.png", { eager: true, query: "?url", import: "default" });
+const images = import.meta.glob("./*.{png,svg}", { eager: true, query: "?url", import: "default" });
 
 const slug = (text) =>
   text
@@ -22,7 +22,9 @@ const marked = new Marked({
     image({ href, text }) {
       const src = images[href];
       if (!src) throw new Error(`post.md: no image at ${href}`);
-      return `<figure><img src="${src}" alt="${text}" loading="lazy" decoding="async" /></figure>\n`;
+      const img = `<img src="${src}" alt="${text}" loading="lazy" decoding="async" />`;
+      if (!href.endsWith(".svg")) return `<figure>${img}</figure>\n`;
+      return `<figure><div class="diagram-scroll" tabindex="0" role="region" aria-label="${text}">${img}</div></figure>\n`;
     },
   },
 });
