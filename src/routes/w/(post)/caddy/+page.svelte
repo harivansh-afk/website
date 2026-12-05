@@ -7,7 +7,7 @@
   const title = "caddy is cool";
 </script>
 
-<Seo {title} type="article" description="ive been using caddy for the better part of a year now." />
+<Seo {title} type="article" description="i've been using caddy for the better part of a year now." />
 
 <main class="thought caddy">
   <article>
