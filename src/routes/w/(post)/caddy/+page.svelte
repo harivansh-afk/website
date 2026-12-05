@@ -4,7 +4,7 @@
 
   let { data } = $props();
 
-  const title = "what i learned about caddy";
+  const title = "caddy is cool";
 </script>
 
 <Seo {title} type="article" description="ive been using caddy for the better part of a year now." />
