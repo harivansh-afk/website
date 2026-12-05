@@ -54,7 +54,7 @@ I'm not gonna talk too much about DNS in this one but you also need `example.com
 
 the entire flow looks something like this:
 
-![The browser speaks HTTPS to cloudflare, where TLS ends. Cloudflare sends the request down a tunnel that cloudflared on spark dialed out. cloudflared hands it to caddy on port 80, which routes hari.cafe to file_server and share.harivan.sh to the link server, which serves symlinks from /var/lib/share.](./flow.svg)
+![The browser speaks HTTPS to cloudflare, which holds the certificate, so TLS ends there. Cloudflare sends the request down an encrypted tunnel that cloudflared on spark dialed out, and cloudflared hands it to caddy on port 80 as plain HTTP.](./flow.svg)
 
 and the caddyfile looks pretty simple too:
 
