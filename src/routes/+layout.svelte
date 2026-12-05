@@ -6,6 +6,7 @@
   import CodeDefs from "#lib/CodeDefs.svelte";
   import Dots from "#lib/Dots.svelte";
   import Who from "#lib/Who.svelte";
+  import Signature from "#lib/Signature.svelte";
   import { DEV, CAFE } from "#lib/site.js";
 
   let { children } = $props();
@@ -105,7 +106,7 @@
         <a href="https://x.com/HarivanshRathi" target="_blank" rel="noopener noreferrer">x.com</a>
         <a href="mailto:me@hari.cafe" target="_blank">email</a>
       </nav>
-      <p class="colophon">© 2026 hari</p>
+      <p class="colophon">© 2026 <Signature /></p>
     </footer>
   </div>
 {/if}
