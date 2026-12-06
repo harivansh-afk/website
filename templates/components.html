@@ -28,7 +28,7 @@
 {%- set meta = get_image_metadata(path=src) -%}
 <figure>
   <div class="diagram-scroll" role="region" aria-label="{{ label }}">
-    <img src="/{{ src }}" width="{{ meta.width }}" height="{{ meta.height }}" alt="{{ alt }}" loading="lazy" decoding="async">
+    <img src="{{ get_url(path=src, cachebust=true) }}" width="{{ meta.width }}" height="{{ meta.height }}" alt="{{ alt }}" loading="lazy" decoding="async">
   </div>
   {%- if caption %}
   <figcaption>{{ caption | safe }}</figcaption>

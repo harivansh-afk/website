@@ -58,5 +58,5 @@ repo = "https://github.com/harivansh-afk/CryptoCurrencyPredictionLSTM"
 [[projects]]
 name = "deduplicating vm disks"
 tag = "Research"
-href = "/writing/the-costs-and-benefits-of-deduplicating-vm-disks"
+href = "/papers/the-costs-and-benefits-of-deduplicating-vm-disks"
 repo = "https://github.com/harivansh-afk/cas"
