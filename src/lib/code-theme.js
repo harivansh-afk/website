@@ -1,36 +1,21 @@
 // Shiki themes for code blocks: cozybox, the Neovim colorscheme
-// (github.com/harivansh-afk/cozybox.nvim), dark and light. Colors are the
+// (github.com/harivansh-afk/cozybox.nvim), dark. Colors are the
 // plugin's resolved palette; scope roles follow its treesitter links for Rust
 // (nvim-treesitter's rust highlights.scm). TextMate scopes cannot tell some of
 // those captures apart, so `cozyboxTransformer` repaints them from context.
 
-const PALETTES = {
-  dark: {
-    bg: "#101010",
-    fg1: "#ebdbb2",
-    fg3: "#bdae93",
-    gray: "#928374",
-    red: "#ea6962",
-    green: "#a9b665",
-    yellow: "#d8a657",
-    blue: "#5b84de",
-    purple: "#d3869b",
-    aqua: "#8ec07c",
-    orange: "#fe8019",
-  },
-  light: {
-    bg: "#e7e7e7",
-    fg1: "#3c3836",
-    fg3: "#665c54",
-    gray: "#928374",
-    red: "#c5524a",
-    green: "#427b58",
-    yellow: "#b57614",
-    blue: "#4261a5",
-    purple: "#8f3f71",
-    aqua: "#3c7678",
-    orange: "#af3a03",
-  },
+const PALETTE = {
+  bg: "#101010",
+  fg1: "#ebdbb2",
+  fg3: "#bdae93",
+  gray: "#928374",
+  red: "#ea6962",
+  green: "#a9b665",
+  yellow: "#d8a657",
+  blue: "#5b84de",
+  purple: "#d3869b",
+  aqua: "#8ec07c",
+  orange: "#fe8019",
 };
 
 // role -> [palette color, font style]; the nvim group each one stands for is
@@ -67,41 +52,23 @@ const SCOPES = [
   ["plain", "entity.name.namespace, entity.name.module, keyword.other.crate, variable.language.super, meta.use variable.language.self"],
 ];
 
-function theme(mode) {
-  const p = PALETTES[mode];
-  return {
-    name: `cozybox-${mode}`,
-    type: mode,
-    colors: { "editor.background": p.bg, "editor.foreground": p.fg1 },
-    tokenColors: [
-      { settings: { foreground: p.fg1, background: p.bg } },
-      ...SCOPES.map(([role, scope]) => ({
-        scope: scope.split(", "),
-        settings: { foreground: p[ROLES[role][0]], fontStyle: ROLES[role][1] ?? "" },
-      })),
-    ],
-  };
-}
+export const cozybox = {
+  name: "cozybox",
+  type: "dark",
+  colors: { "editor.background": PALETTE.bg, "editor.foreground": PALETTE.fg1 },
+  tokenColors: [
+    { settings: { foreground: PALETTE.fg1, background: PALETTE.bg } },
+    ...SCOPES.map(([role, scope]) => ({
+      scope: scope.split(", "),
+      settings: { foreground: PALETTE[ROLES[role][0]], fontStyle: ROLES[role][1] ?? "" },
+    })),
+  ],
+};
 
-export const cozyboxDark = theme("dark");
-export const cozyboxLight = theme("light");
-
-// The htmlStyle Shiki gives a token of `role` with themes { light, dark } and
-// `defaultColor: false` (Shiki writes the hex upper case; compare lower).
-function style(role) {
-  const [color, font] = ROLES[role];
-  const out = {};
-  for (const mode of ["light", "dark"]) {
-    out[`--shiki-${mode}`] = PALETTES[mode][color];
-    if (font === "italic") out[`--shiki-${mode}-font-style`] = "italic";
-    if (font === "bold") out[`--shiki-${mode}-font-weight`] = "bold";
-  }
-  return out;
-}
-
-const signature = (s) =>
-  [s["--shiki-dark"]?.toLowerCase(), s["--shiki-dark-font-style"] ?? "", s["--shiki-dark-font-weight"] ?? ""].join("|");
-const ROLE_OF = new Map(Object.keys(ROLES).map((role) => [signature(style(role)), role]));
+const FONT_STYLE = { italic: 1, bold: 2 };
+const paintOf = (role) => ({ color: PALETTE[ROLES[role][0]], fontStyle: FONT_STYLE[ROLES[role][1]] ?? 0 });
+const signature = (t) => `${t.color?.toLowerCase()}|${t.fontStyle}`;
+const ROLE_OF = new Map(Object.keys(ROLES).map((role) => [signature(paintOf(role)), role]));
 
 // Words treesitter captures differently from the TextMate scopes they get.
 const WORDS = { mod: "import", move: "keyword", await: "keyword", Self: "type", _: "special" };
@@ -132,7 +99,7 @@ export function cozyboxTransformer() {
           else hi = mid - 1;
         }
         const t = tokens[lo];
-        return t?.htmlStyle ? ROLE_OF.get(signature(t.htmlStyle)) : undefined;
+        return t && ROLE_OF.get(signature(t));
       };
 
       // significant words of the source, outside comments and strings
@@ -185,7 +152,7 @@ export function cozyboxTransformer() {
             if (!hit) continue;
             const end = Math.min(hit[0] - t.offset, t.content.length);
             if (p > at) out.push({ ...t, content: t.content.slice(at, p), offset: t.offset + at });
-            out.push({ ...t, content: t.content.slice(p, end), offset: t.offset + p, htmlStyle: style(hit[1]) });
+            out.push({ ...t, content: t.content.slice(p, end), offset: t.offset + p, ...paintOf(hit[1]) });
             at = p = end;
             p--;
           }

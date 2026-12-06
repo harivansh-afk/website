@@ -7,8 +7,6 @@
     rb: { rows: ["###", "..#", "..#", "..#", "..#", "..#", "..#", "###"], lift: -0.12 },
     // a dotted ‹, before "writing" when inside a thought
     back: { rows: ["..#", ".#.", "#..", ".#.", "..#"], lift: -0.19 },
-    lq: { rows: [".#..#", "#..#.", "##.##", "##.##"], lift: 0.36 },
-    rq: { rows: ["##.##", "##.##", ".#..#", "#..#."], lift: 0.36 },
   };
   const PITCH = 0.115; // em between dot centres
 
@@ -25,7 +23,6 @@
   let { glyph, label } = $props();
 
   const g = $derived(GLYPHS[glyph]);
-  const pitch = PITCH;
   const w = $derived(g.rows[0].length);
   const h = $derived(g.rows.length);
 </script>
@@ -33,8 +30,8 @@
 <span class="dots" style:vertical-align="{g.lift}em"
   ><svg
     viewBox="0 0 {w} {h}"
-    style:width="{w * pitch}em"
-    style:height="{h * pitch}em"
+    style:width="{w * PITCH}em"
+    style:height="{h * PITCH}em"
     aria-hidden="true">{#each DOTS[glyph] as [cx, cy]}<circle {cx} {cy} r="0.36" />{/each}</svg
   >{#if label}<span class="sr">{label}</span>{/if}</span
 >

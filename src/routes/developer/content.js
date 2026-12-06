@@ -52,7 +52,6 @@ export const sections = [
       // the screen lives on harivan.sh, so the site's own pages are absolute
       href: t.href.startsWith("/") ? CAFE + t.href : t.href,
       views: t.href,
-      text: t.href.startsWith("http") ? "" : "",
       facts: [["year", String(t.year)]],
     })),
   },

@@ -12,15 +12,14 @@
 // are never shown and the shown lines are dedented.
 import { createHighlighter } from "shiki";
 import { glossary } from "./code-glossary.js";
-import { cozyboxDark, cozyboxLight, cozyboxTransformer } from "./code-theme.js";
+import { cozybox, cozyboxTransformer } from "./code-theme.js";
 // BAML's own grammar, copied from the BAML repo (typescript2/pkg-grammar)
 import baml from "./grammars/baml.tmLanguage.json" with { type: "json" };
 
-const THEMES = { light: cozyboxLight.name, dark: cozyboxDark.name };
 const LANGS = ["rust", "baml"];
 // languages without a grammar of their own, colored by a close one (no hovers)
 const ALIAS = { mir: "rust" };
-const highlighter = createHighlighter({ themes: [cozyboxLight, cozyboxDark], langs: ["rust", { ...baml, name: "baml" }] });
+const highlighter = createHighlighter({ themes: [cozybox], langs: ["rust", { ...baml, name: "baml" }] });
 
 const KEYWORDS = new Set(
   (
@@ -446,7 +445,7 @@ const NUMBER_FROM = 3;
 
 // the language's glyph in nonicons, the icon font from my editor (see
 // #lib/tui/icons.js for the codepoints the subset carries)
-const LANG_ICON = { rust: 61881, rs: 61881 };
+const LANG_ICON = { rust: 61881 };
 const CODE_ICON = 61734;
 
 // the frame around every block: a bar with its name and a copy button, the
@@ -475,8 +474,8 @@ export async function createCodeRenderer() {
   const highlight = (code, lang, transformers = []) =>
     syntax.codeToHtml(code, {
       lang: LANGS.includes(lang) ? lang : (ALIAS[lang] ?? "text"),
-      themes: THEMES,
-      defaultColor: false,
+      theme: cozybox.name,
+      rootStyle: false,
       transformers: [cozyboxTransformer(), ...transformers],
     });
 
@@ -510,10 +509,9 @@ export async function createCodeRenderer() {
     const dedent = Number.isFinite(indent) ? indent : 0;
     const shown = picked.map((k) => lines[k].slice(dedent)).join("\n");
 
-    const rust = lang === "rust" || lang === "rs";
     const framed = (html) =>
       frame(html, { name: name ?? lang, lang, lines: shown.split("\n").length, id: `code-${hash(src)}-${blocks++}`, open });
-    if (!rust) return framed(highlight(shown, lang));
+    if (lang !== "rust") return framed(highlight(shown, lang));
 
     // map resolved source offsets onto the shown text
     const { defs, refs } = resolve(src);

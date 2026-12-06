@@ -40,7 +40,7 @@
     },
     {
       name: "deduplicating vm disks", tag: "Research",
-      href: "/w/the-costs-and-benefits-of-deduplicating-vm-disks",
+      href: "/writing/the-costs-and-benefits-of-deduplicating-vm-disks",
       repo: "https://github.com/harivansh-afk/cas",
     },
   ];

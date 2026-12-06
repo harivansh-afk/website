@@ -49,9 +49,10 @@
 
   const sections = [
     // each section's colour is its labels' marker colour (style.css)
-    { name: "writing", href: "/w/", match: /^\/w\//, color: "var(--blue)" },
-    { name: "software", href: "/s/", match: /^\/s\//, color: "var(--amber)" },
+    { name: "writing", color: "var(--blue)" },
+    { name: "software", color: "var(--amber)" },
   ];
+  const inThought = $derived(page.route.id?.startsWith("/writing/(post)/"));
 
   // the developer screen is its own world (palette, chrome, domain), so the
   // layout steps aside for it. matched by route, not path: on harivan.sh it
@@ -85,10 +86,10 @@
         {#each sections as section}
           <a
             class="bare"
-            href={section.href}
-            aria-current={section.match.test(page.url.pathname) ? "page" : undefined}
+            href="/{section.name}/"
+            aria-current={page.url.pathname.startsWith(`/${section.name}/`) ? "page" : undefined}
             style:--c={section.color}
-            ><Dots glyph="lb" />{#if section.name === "writing" && page.url.pathname.startsWith("/w/") && page.url.pathname !== "/w/"}<span
+            ><Dots glyph="lb" />{#if section.name === "writing" && inThought}<span
                 class="back"><Dots glyph="back" label="back to" /></span
               >{/if}{section.name}<Dots glyph="rb" /></a
           >

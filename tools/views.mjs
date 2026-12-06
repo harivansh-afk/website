@@ -13,6 +13,7 @@ import { thoughts } from "../src/lib/thoughts.js";
 const LOG = process.env.WEBSITE_HITS_LOG ?? "/var/log/caddy/harivan.sh-hits.log";
 const OUT = new URL("../dist/views.json", import.meta.url);
 const DIST = new URL("../dist/", import.meta.url);
+const OLD_WRITING = /^\/(?:thoughts|w)\//;
 
 // the sqlite counter's last total when this log replaced it (nix#718)
 let total = 4285;
@@ -37,7 +38,7 @@ async function hits() {
     const url = new URL(entry.request.uri, "https://harivan.sh");
     if (url.pathname !== "/counter/hit") continue;
     if (url.searchParams.has("e")) total++;
-    const path = url.searchParams.get("p");
+    const path = url.searchParams.get("p")?.replace(OLD_WRITING, "/writing/");
     if (path) paths.set(path, (paths.get(path) ?? 0) + 1);
   }
   return paths;
@@ -84,11 +85,7 @@ await Promise.all(
 );
 
 const views = {};
-for (const t of thoughts) {
-  const legacy = t.href.replace(/^\/w\//, "/thoughts/");
-  const reads = (paths.get(t.href) ?? 0) + (legacy === t.href ? 0 : paths.get(legacy) ?? 0);
-  views[t.href] = (t.seed ?? 0) + reads + (x[t.x] ?? 0);
-}
+for (const t of thoughts) views[t.href] = (t.seed ?? 0) + (paths.get(t.href) ?? 0) + (x[t.x] ?? 0);
 views["/counter/"] = total;
 
 // written whole, then renamed over, so a fetch never sees half a file

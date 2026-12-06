@@ -27,20 +27,6 @@
 </main>
 
 <style>
-  .title {
-    font-family: var(--sans);
-    font-size: var(--text);
-    text-transform: none;
-    letter-spacing: 0.005em;
-    color: var(--fg);
-    margin-bottom: 0.75rem;
-  }
-  .intro {
-    max-width: 44ch;
-    font-size: var(--text-small);
-    line-height: 1.45;
-  }
-
   .canvas {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

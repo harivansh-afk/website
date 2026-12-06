@@ -156,11 +156,9 @@
 </main>
 
 <style>
-  h1 { text-wrap: balance; }
   article :global(pre) { width: 100%; font-size: 0.78em; }
   article :global(figure picture) { display: block; }
   article :global(figcaption) { max-width: 65ch; }
-  article :global(a code) { color: inherit; }
   article :global(.draft) { white-space: pre-line; opacity: 0.75; }
 
   /* benchmark tables: mono figures, hairline rows, labels in the pixel face */

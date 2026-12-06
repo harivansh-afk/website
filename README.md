@@ -1,6 +1,6 @@
 # website
 
-Personal site, served as harivan.sh. SvelteKit, fully prerendered.
+Personal site, served as hari.cafe and harivan.sh. SvelteKit, fully prerendered.
 
 ```bash
 npm install

@@ -1,6 +1,6 @@
 <script>
   import Seo from "#lib/Seo.svelte";
-  import ThoughtRow from "#lib/ThoughtRow.svelte";
+  import Views from "#lib/Views.svelte";
   import { thoughts } from "#lib/thoughts.js";
 
   // newest year first; the year sits in the gutter beside its first row
@@ -24,7 +24,16 @@
         <h2 class="fig">{group.year}</h2>
         <ul class="rows">
           {#each group.items as thought}
-            <li><ThoughtRow {thought} /></li>
+            {@const external = thought.href.startsWith("http")}
+            <li>
+              <a
+                class="row bare"
+                href={thought.href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+                ><span class="name">{thought.title}</span><span class="fig"><Views href={thought.href} /></span></a
+              >
+            </li>
           {/each}
         </ul>
       </section>
@@ -33,19 +42,6 @@
 </main>
 
 <style>
-  .title {
-    font-family: var(--sans);
-    font-size: var(--text);
-    text-transform: none;
-    letter-spacing: 0.005em;
-    color: var(--fg);
-    margin-bottom: 0.75rem;
-  }
-  .intro {
-    max-width: 44ch;
-    font-size: var(--text-small);
-    line-height: 1.45;
-  }
   .year {
     display: grid;
     gap: 0.25rem 1.25rem;

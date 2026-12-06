@@ -65,12 +65,10 @@
 </main>
 
 <style>
-  h1 { text-wrap: balance; }
   article :global(pre) { width: 100%; font-size: 0.78em; }
   article :global(figure picture) { display: block; }
   article :global(figure img) { min-width: 0; }
   article :global(figcaption) { max-width: 65ch; }
-  article :global(a code) { color: inherit; }
 
 
   @media (max-width: 640px) {

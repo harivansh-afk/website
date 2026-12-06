@@ -31,7 +31,7 @@
 <text class="center" x="296" y="87">cloudflare</text>
 
 <path class="flow" d="M20 116V122H356V116" />
-<text class="small accent center" x="188" y="140">TLS, with cloudflare's cert</text>
+<text class="small accent center" x="188" y="140">TLS (using cloudflare cert)</text>
 
 <path class="flow" d="M356 82H452" marker-end="url(#arrow-a)" />
 <text class="small muted center" x="394" y="72">tunnel</text>

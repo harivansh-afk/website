@@ -1,5 +1,5 @@
 /* the faces on every first paint (Suisse Light, Departure Mono) are preloaded
-   in app.html and block for their few ms rather than swap, so text never
+   by the layout and block for their few ms rather than swap, so text never
    reflows when they land; the rest swap in where they're used.
    the reading face: Suisse Int'l (Swiss Typefaces, licensed), light as the
    regular and medium for emphasis, as on superlogical.com */
@@ -35,7 +35,7 @@
   src: url("/fonts/BerkeleyMono-Regular.woff2") format("woff2");
   font-display: swap;
 }
-/* the second voice, for labels and figures (MIT, see DepartureMono-LICENSE.txt) */
+/* the second voice, for labels and figures (MIT) */
 @font-face {
   font-family: "Departure Mono";
   src: url("/fonts/DepartureMono-Regular.woff2") format("woff2");
@@ -255,6 +255,19 @@ main > .blk:last-child { padding-bottom: var(--lead) }
     margin-right: 0.6rem;
   }
 }
+.label.title {
+  margin-bottom: 0.75rem;
+  font-family: var(--sans);
+  font-size: var(--text);
+  text-transform: none;
+  letter-spacing: 0.005em;
+  color: var(--fg);
+}
+.intro {
+  max-width: 44ch;
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
 .label.red { --dot: var(--red) }
 .label.blue { --dot: var(--blue) }
 .label.amber { --dot: var(--amber) }
@@ -269,7 +282,6 @@ main > .blk:last-child { padding-bottom: var(--lead) }
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.fig .dots { color: var(--muted) }
 
 /* index rows: name left, figure right; the whole row is the hover target */
 .rows { display: grid; gap: 0.125rem; margin: 0 -0.5rem; padding: 0; list-style: none }
@@ -350,7 +362,7 @@ main.not-found .big {
 
 /* thoughts, after benja.dev's articles: the date, read time and views in the
    gutter (2/12) with "contents" pinned below them, the prose at 7/12
-   (w/(post)/+layout.svelte). under 1152px the meta folds into one line under
+   (writing/(post)/+layout.svelte). under 1152px the meta folds into one line under
    the title and the contents step aside */
 main.thought {
   padding-block: 5rem;
@@ -645,12 +657,6 @@ mark {
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
-
-/* Syntax tokens: cozybox (src/lib/code-theme.js) in the page's theme, on
-   cozybox's background (.code above). */
-.shiki, .shiki span { color: var(--shiki-dark); }
-/* cozybox, as in the editor: functions bold, comments and strings italic */
-.shiki span { font-style: var(--shiki-dark-font-style); font-weight: var(--shiki-dark-font-weight); font-synthesis: style weight; }
 
 /* Code definitions (CodeDefs.svelte): names in code blocks show their
    definition on hover or focus. A faint underline marks them; the class on

@@ -33,19 +33,19 @@
   let rows = $state(44);
   let ready = $state(false);
   let margin = $state({ x: PAD.x, y: PAD.y });
-  let mounted = $state(false);
 
   let ui = $state({ ...initial });
   let offset = $state({ sections: 0, rows: 0 });
 
   const matches = (row, q) => `${row.key} ${row.value} ${row.section}`.toLowerCase().includes(q.toLowerCase());
-  const list = $derived(ui.query === null ? sections[ui.s].rows : everything.filter((row) => matches(row, ui.query)));
+  const rowsOf = (state) =>
+    state.query === null ? sections[state.s].rows : everything.filter((row) => matches(row, state.query));
+  const list = $derived(rowsOf(ui));
   const row = $derived(list[ui.r]);
   const at = $derived(layout(cols, rows, sections.length));
   const view = $derived({
     sections: sections.length,
-    rows: (state) =>
-      (state.query === null ? sections[state.s].rows : everything.filter((x) => matches(x, state.query))).length,
+    rows: (state) => rowsOf(state).length,
     page: at.rows.h - 2,
   });
 
@@ -62,7 +62,7 @@
   });
 
   const valueOf = (x) => {
-    if (x.views && mounted) {
+    if (x.views) {
       const n = viewsOf(x.views);
       if (n !== undefined) return `${formatCount(n)} views`;
     }
@@ -197,7 +197,6 @@
   });
 
   onMount(() => {
-    mounted = true;
     const at = sections.findIndex((x) => x.id === location.hash.slice(1));
     const back = history.state?.tui;
     if (at >= 0 && back?.s === at && back.r < sections[at].rows.length) ui = { ...ui, ...back };
