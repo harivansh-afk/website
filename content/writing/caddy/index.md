@@ -155,4 +155,4 @@ ai can be good. but as i've talked about [before](https://x.com/HarivanshRathi/s
 
 Going deeper into concepts makes you appreciate the technology that exists already before you try and create more.
 
-Turns out, most of the things we need already exist.
+Turns out, a lot of the things we need already exist.
