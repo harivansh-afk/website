@@ -30,7 +30,7 @@ when = "2022"
 
 [[projects]]
 name = "uva.builders"
-href = "https://uva.builders/events"
+href = "https://uva.builders/"
 
 [[projects]]
 name = "BAML to Rust"
