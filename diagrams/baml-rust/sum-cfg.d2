@@ -1,0 +1,18 @@
+...@../theme.d2
+
+direction: right
+
+bb0: "bb0\ntotal = 0\ni = 0"
+bb1: "bb1\nn = len(xs)"
+bb2: "bb2\ni < n ?"
+bb3: "bb3\n_0 = total"
+bb4: "bb4\nreturn"
+bb5: "bb5\ntotal += xs[i]\ni += 1"
+
+bb0 -> bb1 -> bb2
+bb2 -> bb3: no
+bb3 -> bb4
+bb2 -> bb5: yes
+bb5 -> bb1: loop {
+  style.animated: true
+}

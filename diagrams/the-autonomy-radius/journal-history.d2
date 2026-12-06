@@ -1,0 +1,17 @@
+...@../theme.d2
+
+direction: right
+
+append: "flush\nseq 4"
+crash: "kill &\nreopen"
+reuse: "ack\nseq 0"
+checker: "checker\nmin: 4"
+compare: "seq 0\nreused"
+fail: "FAIL"
+
+append -> crash -> reuse -> compare -> fail {
+  style.animated: true
+}
+append -> checker -> compare {
+  style.stroke-dash: 4
+}

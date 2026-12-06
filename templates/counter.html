@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}counter{% endblock %}
+{% block og_title %}counter{% endblock %}
+{% block description %}site view counter{% endblock %}
+{% block og_description %}site view counter{% endblock %}
+{% block extra_meta %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+<main id="main">
+  <header class="blk blk-first" data-blk="header">
+    <h1 class="label">counter</h1>
+    <p><span data-views="/counter/" data-seed="4285"></span></p>
+  </header>
+</main>
+{% endblock %}

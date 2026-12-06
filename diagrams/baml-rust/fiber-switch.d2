@@ -1,0 +1,34 @@
+...@../theme.d2
+
+grid-columns: 3
+grid-gap: 16
+
+running: {
+  label: "1. running"
+  direction: down
+  thread: "thread: vm"
+  fiber: "fiber (sp): classify"
+  thread -> fiber: active {
+    style.animated: true
+  }
+}
+
+suspend: {
+  label: "2. suspend"
+  direction: down
+  thread: "thread (sp): vm"
+  fiber: "fiber: regs / suspend"
+  fiber -> thread: Await {
+    style.animated: true
+  }
+}
+
+resume: {
+  label: "3. resume"
+  direction: down
+  thread: "thread: vm"
+  fiber: "fiber (sp): suspend"
+  thread -> fiber: resume {
+    style.animated: true
+  }
+}

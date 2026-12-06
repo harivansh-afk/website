@@ -1,0 +1,17 @@
+...@../theme.d2
+
+direction: right
+
+browser -> cloudflare: "https\n(TLS)" {
+  style.animated: true
+}
+
+cloudflare -> spark.cloudflared: tunnel {
+  style.animated: true
+}
+
+spark: {
+  style.stroke-dash: 4
+  cloudflared -> caddy: "http\n(no cert)"
+  caddy: "caddy :80"
+}

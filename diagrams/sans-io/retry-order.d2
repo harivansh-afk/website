@@ -1,0 +1,23 @@
+...@../theme.d2
+
+direction: right
+
+reply_first: {
+  label: "reply first"
+  direction: right
+  r1: "on_reply()\nComplete"
+  r2: "tick(10s)\nno action"
+  r3: "no retry"
+  r1 -> r2 -> r3
+}
+
+timeout_first: {
+  label: "timeout first"
+  direction: right
+  t1: "tick(10s)\nSend"
+  t2: "on_reply()\nComplete"
+  t3: "retry sent"
+  t1 -> t2 -> t3 {
+    style.animated: true
+  }
+}

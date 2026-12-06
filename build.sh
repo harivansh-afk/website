@@ -1,36 +1,56 @@
-#!/usr/bin/env sh
-set -eu
-cd "$(dirname "$0")"
+#!/usr/bin/env bash
 
-stamp=$(
-  { git ls-files -coz --exclude-standard; [ -f node_modules/.package-lock.json ] && printf 'node_modules/.package-lock.json\0'; } \
-    | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
-)
-if [ "${FORCE:-}" != 1 ] && [ -d dist ] && [ "$(cat .build-stamp 2>/dev/null)" = "$stamp" ]; then
-  echo "no changes since the last build, refreshing view counts only"
-  node tools/views.mjs || echo "views generation failed" >&2
-  exit 0
-fi
+# ==============================================================================
+# 1. CONFIGURATION
+# ==============================================================================
+set -euo pipefail
 
-rm -rf .build
-SITE_OUT=.build npm run build
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+readonly ROOT
+readonly OUT="${SITE_OUT:-$ROOT/dist}"
+readonly STAGE="${OUT}.next"
+readonly GENERATED="$ROOT/static/generated/diagrams"
 
-if [ -d dist ]; then
-  if [ -d dist/_app/immutable ]; then
-    cp -rn --preserve=timestamps dist/_app/immutable/. .build/_app/immutable/
-    find .build/_app/immutable -type f -mtime +14 -delete
+# ==============================================================================
+# 2. BUILD
+# ==============================================================================
+build_diagrams() {
+  local src rel dest
+  rm -rf "$GENERATED"
+  while IFS= read -r -d '' src; do
+    rel="${src#"$ROOT/diagrams/"}"
+    dest="$GENERATED/${rel%.d2}.svg"
+    mkdir -p "$(dirname "$dest")"
+    d2 --no-xml-tag "$src" "$dest" >/dev/null
+  done < <(find "$ROOT/diagrams" -mindepth 2 -name '*.d2' -print0)
+}
+
+build_site() {
+  rm -rf "$STAGE"
+  zola --root "$ROOT" build --output-dir "$STAGE"
+  chmod -R a+rX "$STAGE"
+}
+
+swap_output() {
+  if [[ -d "$OUT" ]]; then
+    mv --exchange -T "$STAGE" "$OUT"
+    rm -rf "$STAGE"
+  else
+    mkdir -p "$(dirname "$OUT")"
+    mv "$STAGE" "$OUT"
   fi
-  [ -f dist/views.json ] && cp dist/views.json .build/
-fi
+}
 
-chmod -R a+rX .build
+# ==============================================================================
+# 3. MAIN
+# ==============================================================================
+main() {
+  build_diagrams
+  if [[ "${1:-}" == "diagrams" ]]; then
+    return 0
+  fi
+  build_site
+  swap_output
+}
 
-if [ -d dist ]; then
-  mv --exchange -T .build dist
-  rm -rf .build
-else
-  mv .build dist
-fi
-echo "$stamp" > .build-stamp
-
-node tools/views.mjs || echo "views generation failed, shipping without counts" >&2
+main "$@"

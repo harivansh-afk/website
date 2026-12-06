@@ -1,9 +1,5 @@
 dist/
-node_modules/
-.svelte-kit/
-.worktrees/
-test-results/
-playwright-report/
+public/
 .build/
-grid.html
-.build-stamp
+.worktrees/
+static/generated/

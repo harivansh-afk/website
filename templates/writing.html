@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}writing{% endblock %}
+{% block og_title %}writing{% endblock %}
+{% block description %}on systems, agents and life.{% endblock %}
+{% block og_description %}on systems, agents and life.{% endblock %}
+
+{% block extra_css %}
+{% set writing_css_hash = get_hash(path="static/css/writing.css", sha_type=256) | truncate(length=10, end="") -%}
+<link rel="stylesheet" href="/css/writing.css?h={{ writing_css_hash }}">
+{% endblock %}
+
+{% block content %}
+{% set writing = load_data(path="data/writing.toml") %}
+<main id="main">
+  <header class="blk blk-first" data-blk="header">
+    <h1 class="label label-blue label-title">writing</h1>
+    <p class="intro">on systems, agents and life</p>
+  </header>
+
+  <section class="blk" data-blk="index" aria-label="index">
+    {% for group in writing.years %}
+    <section class="year" aria-label="{{ group.year }}">
+      <h2 class="fig">{{ group.year }}</h2>
+      <ul class="rows" role="list">
+        {% for item in group.items %}
+        <li>
+          <a class="row bare" href="{{ item.href }}"{% if item.external is defined and item.external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+            <span class="row-name">{{ item.title }}</span>
+            <span class="fig" data-views="{{ item.href }}" data-seed="{{ item.seed | default(value=0) }}"></span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </section>
+</main>
+{% endblock %}

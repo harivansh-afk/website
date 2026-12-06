@@ -1,0 +1,80 @@
+@layer reset, tokens, base, layout, components, utilities;
+
+@layer tokens {
+  :root {
+    color-scheme: dark light;
+
+    --color-bg: #0d0d0b;
+    --color-fg: #f3f3ee;
+    --color-muted: #aba89f;
+    --color-faint: #84827a;
+    --color-fill: color-mix(in srgb, var(--color-fg) 7%, transparent);
+    --color-fill-hi: color-mix(in srgb, var(--color-fg) 15%, transparent);
+    --color-line: color-mix(in srgb, var(--color-muted) 30%, transparent);
+    --color-red: #cf8078;
+    --color-blue: #8daab9;
+    --color-amber: #c5ae6a;
+    --color-mark: rgb(230 194 55 / 16%);
+    --color-scrim: rgb(0 0 0 / 60%);
+    --color-scrim-hi: rgb(0 0 0 / 80%);
+    --color-on-scrim: #ffffff;
+
+    --color-code-bg: #101010;
+    --color-code-fg: #ebdbb2;
+    --color-code-nr: #928374;
+    --color-code-muted: #a89984;
+    --color-code-line: #3c3836;
+
+    --font-sans: "Suisse Intl", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-mono: "Berkeley Mono", ui-monospace, monospace;
+    --font-pixel: "Departure Mono", "Berkeley Mono", ui-monospace, monospace;
+
+    --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+    --text-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+    --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    --text-mark: clamp(1.25rem, 1.18rem + 0.35vw, 1.375rem);
+    --text-lg: clamp(1.25rem, 1.15rem + 0.45vw, 1.4375rem);
+    --text-xl: clamp(1.875rem, 1.65rem + 1vw, 2.375rem);
+    --text-hero: clamp(5rem, 3rem + 10vw, 9rem);
+
+    --space-3xs: 0.125rem;
+    --space-2xs: 0.25rem;
+    --space-xs: 0.5rem;
+    --space-s: 0.75rem;
+    --space-m: 1rem;
+    --space-ml: 1.5rem;
+    --space-l: 2.25rem;
+    --space-xl: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+    --space-2xl: clamp(4.5rem, 3rem + 5vw, 8.5rem);
+
+    --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+    --dur-fast: 150ms;
+    --dur-med: 300ms;
+    --dur-slow: 450ms;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --color-bg: #f8f7f3;
+      --color-fg: #161614;
+      --color-muted: #52504a;
+      --color-faint: #67655e;
+      --color-fill: color-mix(in srgb, var(--color-fg) 6%, transparent);
+      --color-fill-hi: color-mix(in srgb, var(--color-fg) 13%, transparent);
+      --color-line: color-mix(in srgb, var(--color-muted) 26%, transparent);
+      --color-red: #a9443c;
+      --color-blue: #3f6274;
+      --color-amber: #8a6c1c;
+      --color-mark: rgb(214 172 30 / 24%);
+      --color-scrim: rgb(0 0 0 / 55%);
+      --color-scrim-hi: rgb(0 0 0 / 75%);
+      --color-on-scrim: #ffffff;
+
+      --color-code-bg: #f1efe9;
+      --color-code-fg: #282828;
+      --color-code-nr: #665c54;
+      --color-code-muted: #504945;
+      --color-code-line: #d5cfc2;
+    }
+  }
+}

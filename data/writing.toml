@@ -1,0 +1,41 @@
+[[years]]
+year = 2026
+
+  [[years.items]]
+  title = "caddy is cool"
+  href = "/writing/caddy/"
+
+  [[years.items]]
+  title = "compiling BAML to Rust"
+  href = "/writing/baml-rust/"
+  seed = 1000
+
+  [[years.items]]
+  title = "ai psychosis"
+  href = "https://x.com/HarivanshRathi/status/2105361997776794095"
+  external = true
+  seed = 136942
+
+  [[years.items]]
+  title = "deterministic state machines"
+  href = "/writing/sans-io/"
+  seed = 9528
+
+  [[years.items]]
+  title = "the autonomy radius"
+  href = "/writing/the-autonomy-radius/"
+  seed = 21738
+
+  [[years.items]]
+  title = "the self-cleaning codebase"
+  href = "https://x.com/HarivanshRathi/status/2069088950241907089"
+  external = true
+  seed = 15055
+
+[[years]]
+year = 2025
+
+  [[years.items]]
+  title = "core principles"
+  href = "/writing/my-core-principles/"
+  seed = 3336
