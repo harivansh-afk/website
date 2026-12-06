@@ -96,7 +96,7 @@ for web pages there are a few things we need to think about with caddy:
 
 Now that we know how it works and how to serve a webpage with caddy, i wanna talk a bit about why i think it's great and a use case i recently found that led me to writing this piece
 
-I built a project called `sharefs` a few months ago on top of [dufs](https://github.com/sigoden/dufs), a rust file server. This was a 12k LOC rust system that allowed me to share files and view my filesystem in the web easily.
+I built a project called [`sharefs`](https://github.com/harivansh-afk/sharefs) a few months ago on top of [dufs](https://github.com/sigoden/dufs), a rust file server. This was a 12k LOC rust system that allowed me to share files and view my filesystem in the web easily.
 
 It mostly replaced google drive for me and let me leverage my homelab setup as a central host to quickly share notes with my friends and use my favorite editor (neovim) to jot down `.md` files and generate a web link with a simple `share <filename>` command.
 
@@ -104,7 +104,7 @@ Dufs had a pretty clean web ui, uploads, search and supported the WebDAV protoco
 
 I'm not gonna get much more into how it worked cuz it's not very relevant but let's just say my work on it was a lot of Claude slop.
 
-Introducing `share`, a simple bash script that does the same thing in ~150 lines of bash combined with caddy.
+Introducing [`share`](https://gist.github.com/harivansh-afk/692299c86d8c2bb826e7630522bd8c18), a simple bash script that does the same thing in ~150 lines of bash combined with caddy.
 
 The entire server just turns into a single systemd unit running a caddy server that has read-only access to my root filesystem. You can run it with nix using something like this:
 
@@ -151,7 +151,7 @@ I spent this last year shipping (a lot) and made almost 22000 commits on github 
 
 i have come to learn that spending a lot more time understanding things on a deeper level as an engineer and steering away from shipping (as much) these past couple months has been an exercise to gain back the things i love about computers.
 
-ai can be good. but as i've talked about before, it dilutes the craft of engineering (by a lot)
+ai can be good. but as i've talked about [before](https://x.com/HarivanshRathi/status/2105361997776794095), it dilutes the craft of engineering (by a lot)
 
 Going deeper into concepts makes you appreciate the technology that exists already before you try and create more.
 
