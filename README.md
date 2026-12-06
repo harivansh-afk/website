@@ -17,5 +17,5 @@ Static site for `https://hari.cafe`, built with `zola` and `d2`.
 - `data/`: `home.toml` and `software.toml`.
 - `diagrams/`: D2 sources importing `diagrams/theme.d2`.
 - `templates/`: Tera layouts extending `base.html`, plus `components.html` and `signature.html`.
-- `static/`: `style.css`, `site.js`, `fonts/`, `software/` (posters and clips), `papers/`, `writing/`, `icon.svg`, `og.png`.
+- `static/`: `style.css`, `site.js`, `fonts/`, `software/` (posters and clips), `papers/`, `icon.svg`, `og.png`.
 - `.forgejo/workflows/ci.yml`: checks PRs and deploys `main` to `/srv/hari.cafe/dist`.
