@@ -192,21 +192,19 @@ a code {
 a {
   color: var(--fg);
   text-decoration: none;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+a:not(.bare) {
   padding: 0 0.15rem;
   background: var(--fill);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  transition: background-color 150ms var(--ease), color 150ms var(--ease);
 }
 
 a:not(.bare):is(:hover, :focus-visible) {
   background: var(--fg);
   color: var(--bg);
-}
-
-a.bare {
-  padding: 0;
-  background: none;
 }
 
 :target {
