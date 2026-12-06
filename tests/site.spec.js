@@ -10,6 +10,7 @@ test.beforeEach(async ({ page }) => {
 async function headerAlive(page) {
   const dead = await page.evaluate(() =>
     [...document.querySelectorAll(".top a")]
+      .filter((a) => a.checkVisibility({ visibilityProperty: true }))
       .filter((a) => {
         const r = a.getBoundingClientRect();
         const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);

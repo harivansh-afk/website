@@ -80,8 +80,8 @@
   {@render children()}
 {:else}
   <div class="site">
-    <header class="top">
-      {#if page.route.id !== "/"}<Who />{/if}
+    <header class="top" class:home={page.route.id === "/"}>
+      <Who />
       <nav aria-label="site">
         {#each sections as section}
           <a

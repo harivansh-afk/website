@@ -179,8 +179,9 @@ img { max-width: 100% }
 .top nav a[aria-current] > .dots { color: var(--c, currentColor) }
 /* inside a thought, a dotted ‹ before writing: the way back */
 /* centred on the line box, like the brackets, not hung off the baseline */
-.top nav a:has(.back) { display: flex; align-items: center }
-.top nav a .back { display: flex; margin-right: 0.25rem }
+.top nav a:has(.back) { display: flex; align-items: baseline }
+.top nav a .back { display: flex; align-self: center; margin-right: 0.25rem }
+.top.home .who { visibility: hidden }
 .top nav a .back .dots.dots { position: static; opacity: 1; translate: none }
 
 /* the stagger, after benja.dev: each block hangs off its own twelfth of the
@@ -361,7 +362,7 @@ main.not-found .big {
 }
 
 /* thoughts, after benja.dev's articles: the date, read time and views in the
-   gutter (2/12) with "contents" pinned below them, the prose at 7/12
+   left margin with "contents" pinned below them, the prose centred on the page
    (writing/(post)/+layout.svelte). under 1152px the meta folds into one line under
    the title and the contents step aside */
 main.thought {
@@ -394,22 +395,18 @@ main.thought .meta > :first-child { color: var(--muted) }
 main.thought article > :not(header, figure, pre, .code, .callout) { max-width: 62ch }
 .toc { display: none }
 @media (min-width: 1152px) {
-  .thought-grid {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 1.25rem;
-  }
-  .thought-grid > main.thought { grid-column: 1 / span 9; grid-row: 1; min-width: 0 }
-  main.thought { padding-block: 8.5rem }
+  .thought-grid,
   main.thought article {
     display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
-    column-gap: 1.25rem;
+    grid-template-columns: minmax(9rem, 1fr) minmax(0, 62ch) minmax(9rem, 1fr);
+    column-gap: 2.5rem;
   }
-  main.thought article > * { grid-column: 3 / span 7; min-width: 0 }
+  .thought-grid > main.thought { grid-column: 1 / -1; grid-row: 1; min-width: 0 }
+  main.thought { padding-block: 8.5rem }
+  main.thought article > * { grid-column: 2; min-width: 0 }
   main.thought article > header { display: contents }
   main.thought article > header p.meta {
-    grid-column: 1 / span 2;
+    grid-column: 1;
     grid-row: 1 / span 2;
     flex-direction: column;
     align-self: start;
@@ -417,11 +414,11 @@ main.thought article > :not(header, figure, pre, .code, .callout) { max-width: 6
     /* its first line centred on the title's first line: (36 - 16.5) / 2 px */
     padding-top: 0.61rem;
   }
-  main.thought article > header h1 { grid-column: 3 / span 7; margin-bottom: 3rem }
+  main.thought article > header h1 { grid-column: 2; margin-bottom: 3rem }
 
   /* the contents: in the gutter under the meta, then pinned while the
      article scrolls past */
-  .toc { display: block; grid-column: 1 / span 2; grid-row: 1; padding-top: 16rem }
+  .toc { display: block; grid-column: 1; grid-row: 1; padding-top: 16rem }
   .toc-in { position: sticky; top: 2.5rem; padding-right: 1rem }
   .toc-label {
     margin-bottom: 0.6rem;
