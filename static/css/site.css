@@ -150,6 +150,10 @@
     color: var(--color-fg);
   }
 
+  a code {
+    color: inherit;
+  }
+
   a {
     color: var(--color-fg);
     text-decoration: none;
@@ -722,9 +726,8 @@
     border: 0;
     overflow: hidden;
     cursor: zoom-out;
-    background: color-mix(in srgb, var(--color-bg) 94%, transparent);
-    opacity: 0;
-    transition: opacity var(--dur-med) var(--ease);
+    background: transparent;
+    transition: background-color var(--dur-med) var(--ease);
   }
 
   .zoom::backdrop {
@@ -732,10 +735,10 @@
   }
 
   .zoom.on {
-    opacity: 1;
+    background: color-mix(in srgb, var(--color-bg) 94%, transparent);
   }
 
-  .zoom.solid {
+  .zoom.solid.on {
     background: var(--color-bg);
   }
 

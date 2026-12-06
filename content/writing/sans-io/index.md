@@ -8,7 +8,10 @@ published = "September 2026"
 seed = 9528
 +++
 
-I've been moving more of my code into deterministic state machines. I want to reproduce a component's state changes from its initial state and the inputs it received. The difficulty is that <mark>a function's arguments often aren't all of its inputs.</mark> It might also read the clock, receive data from a socket, or fetch some state through an RPC.
+Say I want to reproduce a buggy state in my application. I have my component's initial state and the inputs it was given. 
+How do i know that every time those bytes as inputs, that i will recieve the same buggy bytes as output?
+The difficulty is that <mark>a function's arguments often aren't based completely on its inputs.</mark>
+It might also read the clock, receive data from a socket, or fetch some state through an RPC to generate the output i got that first time.
 
 Consider a request we want to retry after ten seconds if we're still waiting for a reply. Whether it needs another attempt depends on the current time and whether a reply has already been processed. If the request code manages the socket and timer itself, reproducing that decision means controlling both operations. A reply that arrived after the timeout on one run might arrive before it on the next.
 
