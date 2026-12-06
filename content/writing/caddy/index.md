@@ -83,18 +83,76 @@ http://example.com {
 }
 ```
 
+this is great. now we have a good system to deploy websites and host them on a server and serve incoming traffic securely over HTTPS.
+
+but what about post-quantum security?
+
+for web pages there are a few things we need to think about with caddy:
+
+- **key exchange** (TLS 1.3): this is how a browser and server agree upon a shared secret. A quantum computer breaks the classic elliptic curve version and someone can record your traffic today and decrypt it later. the fix is a hybrid called `X25519MLKEM768`, which runs X25519 and ML-KEM together. caddy has this on by default since v2.10 !
+- **certificates**: this is how the server proves it's actually `example.com`. the signatures on these are also breakable, but there's nothing to harvest. An attacker needs the quantum computer at the moment they impersonate you and can't use the classic record-now, decrypt-later approach. post-quantum signatures are also huge (~2.4 KB vs 64 bytes) so we don't really have to worry about this (yet)
+
+## why is it cool?
+
+Now that we know how it works and how to serve a webpage with caddy, i wanna talk a bit about why i think it's great and a use case i recently found that led me to writing this piece
+
+I built a project called `sharefs` a few months ago on top of [dufs](https://github.com/sigoden/dufs), a rust file server. This was a 12k LOC rust system that allowed me to share files and view my filesystem in the web easily.
+
+It mostly replaced google drive for me and let me leverage my homelab setup as a central host to quickly share notes with my friends and use my favorite editor (neovim) to jot down `.md` files and generate a web link with a simple `share <filename>` command.
+
+Dufs had a pretty clean web ui, uploads, search and supported the WebDAV protocol so i could mount my spark's filesystem into apple's finder with a simple `command + k`. I added a CLI and HMAC so i could generate a url and share a file from my terminal easily.
+
+I'm not gonna get much more into how it worked cuz it's not very relevant but let's just say my work on it was a lot of Claude slop.
+
+Introducing `share`, a simple bash script that does the same thing in ~150 lines of bash combined with caddy.
+
+The entire server just turns into a single systemd unit running a caddy server that has read-only access to my root filesystem. You can run it with nix using something like this:
+
+```nix,linenos,name=share.nix
+systemd.services.share = {
+  wantedBy = [ "multi-user.target" ];
+  serviceConfig = {
+    User = "rathi";
+    ExecStart = "${pkgs.caddy}/bin/caddy run --adapter caddyfile --config ${./share/caddyfile}";
+    StateDirectory = "share";
+    ProtectSystem = "strict";
+    ProtectHome = "read-only";
+    NoNewPrivileges = true;
+    CapabilityBoundingSet = "";
+  };
+};
+```
+
+I also wrote up a quick man page that shows you how to use it:
+
 <figure>
   <img src="man-share.webp" width="2000" height="1223" alt="the share man page" loading="lazy" decoding="async">
 </figure>
 
-can be used to share a single file with `share <filename>` like so:
+You can serve a file with `share AGENTS.md` like so and it renders perfectly in the browser:
 
 <figure>
   <img src="share-file.webp" width="1052" height="430" alt="a shared file open in the browser" loading="lazy" decoding="async">
 </figure>
 
-or even an entire directory with a snazzy ui with `share <folder>` like so:
+you can even share an entire directory with caddy's built-in ui using `share <folder>` like so:
 
 <figure>
   <img src="share-folder.webp" width="2462" height="1740" alt="a shared folder listing" loading="lazy" decoding="async">
 </figure>
+
+## closing
+
+that's pretty much it.
+
+i lost a few things but something i've come to realize is in the age of ai, less is more.
+
+I spent this last year shipping (a lot) and made almost 22000 commits on github spanning several companies and projects.
+
+i have come to learn that spending a lot more time understanding things on a deeper level as an engineer and steering away from shipping (as much) these past couple months has been an exercise to gain back the things i love about computers.
+
+ai can be good. but as i've talked about before, it dilutes the craft of engineering (by a lot)
+
+Going deeper into concepts makes you appreciate the technology that exists already before you try and create more.
+
+Turns out, most of the things we need already exist.
