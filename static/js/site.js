@@ -279,8 +279,9 @@
       wrap.className = "code";
       const bar = document.createElement("div");
       bar.className = "code-bar";
-      const title = document.createElement("span");
-      title.textContent = name;
+      const labels = pre.closest(".code-tabs")?.querySelector(".tab-labels");
+      const title = labels ? labels.cloneNode(true) : document.createElement("span");
+      if (!labels) title.textContent = name;
       const copy = document.createElement("button");
       copy.type = "button";
       copy.className = "code-copy";
@@ -290,6 +291,7 @@
       pre.replaceWith(wrap);
       wrap.append(bar, pre);
     }
+    for (const row of article.querySelectorAll(".code-tabs > .tab-labels")) row.remove();
   }
 
   function initScrollSpy(article) {
