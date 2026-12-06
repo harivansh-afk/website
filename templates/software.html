@@ -1,27 +1,18 @@
 {% extends "base.html" %}
 
-{% block title %}software{% endblock %}
-{% block og_title %}software{% endblock %}
-{% block description %}creations of the past.{% endblock %}
-{% block og_description %}creations of the past.{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{{ get_url(path="css/software.css", cachebust=true) }}">
-{% endblock %}
-
 {% block content %}
 {% set catalog = load_data(path="data/software.toml") %}
 <main id="main">
-  <header class="blk blk-first" data-blk="header">
-    <h1 class="label label-amber label-title">software</h1>
-    <p class="intro">creations of the past</p>
+  <header class="blk blk-first blk-header">
+    <h1 class="label label-amber label-title">{{ section.title }}</h1>
+    <p class="intro">{{ section.description }}</p>
   </header>
 
   <section class="blk canvas" data-canvas aria-label="software">
     {% for piece in catalog.items %}
     {% set poster = "software/" ~ piece.name ~ ".webp" -%}
     {% set meta = get_image_metadata(path=poster) -%}
-    <figure class="piece{% if piece.phone is defined and piece.phone %} piece-phone{% endif %}" data-piece="{{ piece.name }}"{% if piece.clip is defined and piece.clip %} data-clip="{{ get_url(path="previews/" ~ piece.name ~ ".mp4", cachebust=true) }}"{% endif %}{% if piece.sound is defined and piece.sound %} data-sound="true"{% endif %}>
+    <figure class="piece{% if piece.phone is defined and piece.phone %} piece-phone{% endif %}" data-piece="{{ piece.name }}"{% if piece.clip is defined and piece.clip %} data-clip="{{ get_url(path="software/" ~ piece.name ~ ".mp4", cachebust=true) }}"{% endif %}{% if piece.sound is defined and piece.sound %} data-sound="true"{% endif %}>
       <button class="piece-frame" type="button" aria-label="enlarge {{ piece.name }}">
         <img src="{{ get_url(path=poster, cachebust=true) }}" width="{{ meta.width }}" height="{{ meta.height }}" alt="{{ piece.name }} preview"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
         {% if piece.sound is defined and piece.sound %}<span class="piece-play" aria-hidden="true"></span>{% endif %}

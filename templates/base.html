@@ -1,58 +1,74 @@
+{%- if page is defined -%}
+  {%- set title = page.title -%}
+  {%- set desc = page.description | default(value="") -%}
+  {%- set noindex = false -%}
+{%- elif section is defined -%}
+  {%- set title = section.title -%}
+  {%- set desc = section.description | default(value="") -%}
+  {%- set noindex = section.extra.noindex | default(value=false) -%}
+{%- else -%}
+  {%- set title = "404" -%}
+  {%- set desc = "" -%}
+  {%- set noindex = true -%}
+{%- endif -%}
+{%- set path = current_path | default(value="") -%}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}hari{% endblock %}</title>
-  <meta name="description" content="{% block description %}Harivansh Rathi — compilers, systems, and software.{% endblock %}">
+  <title>{{ title }}</title>
+  {%- if desc %}
+  <meta name="description" content="{{ desc }}">
+  {%- endif %}
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="canonical" href="{{ current_url | default(value=config.base_url ~ '/') }}">
-  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
-  <meta property="og:site_name" content="hari">
-  <meta property="og:title" content="{% block og_title %}hari{% endblock %}">
-  <meta property="og:description" content="{% block og_description %}Harivansh Rathi — compilers, systems, and software.{% endblock %}">
-  <meta property="og:url" content="{{ current_url | default(value=config.base_url ~ '/') }}">
+  {%- if current_url is defined and not noindex %}
+  <link rel="canonical" href="{{ current_url }}">
+  <meta property="og:title" content="{{ title }}">
+  {%- if desc %}
+  <meta property="og:description" content="{{ desc }}">
+  {%- endif %}
+  <meta property="og:url" content="{{ current_url }}">
   <meta property="og:image" content="{{ get_url(path="og.png", cachebust=true) }}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="hari">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:creator" content="@HarivanshRathi">
-  {% block extra_meta %}{% endblock %}
+  {%- endif %}
+  {%- if noindex %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
   <link rel="preload" href="/fonts/SuisseIntl-Light.woff2" as="font" type="font/woff2" crossorigin="anonymous">
   <link rel="preload" href="/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-  <link rel="stylesheet" href="{{ get_url(path="css/tokens.css", cachebust=true) }}">
-  <link rel="stylesheet" href="{{ get_url(path="css/site.css", cachebust=true) }}">
-  {% block extra_css %}{% endblock %}
-  <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
-  <script defer src="{{ get_url(path="js/site.js", cachebust=true) }}"></script>
+  <link rel="stylesheet" href="{{ get_url(path="style.css", cachebust=true) }}">
+  {%- block extra_css %}{% endblock %}
+  <script defer src="{{ get_url(path="site.js", cachebust=true) }}"></script>
 </head>
 <body>
   <a class="skip-link bare" href="#main">Skip to content</a>
   <div class="site">
-    <header class="top{% block header_class %}{% endblock %}">
+    <header class="top">
+      {%- if path != "/" %}
       <a class="who bare" href="/" aria-label="hari" data-who><span class="who-letter">h</span><span class="who-letter">a</span><span class="who-letter">r</span><span class="who-letter">i</span></a>
+      {%- endif %}
       <nav class="top-nav" aria-label="site">
-        <a class="bare" href="/writing/" data-section="writing"{% if current_path is defined and current_path is starting_with(pat="/writing/") %} aria-current="page"{% endif %}>
-          <span class="dots dots-bracket dots-lb" aria-hidden="true"><svg viewBox="0 0 3 8"><circle cx="0.5" cy="0.5" r="0.36"/><circle cx="1.5" cy="0.5" r="0.36"/><circle cx="2.5" cy="0.5" r="0.36"/><circle cx="0.5" cy="1.5" r="0.36"/><circle cx="0.5" cy="2.5" r="0.36"/><circle cx="0.5" cy="3.5" r="0.36"/><circle cx="0.5" cy="4.5" r="0.36"/><circle cx="0.5" cy="5.5" r="0.36"/><circle cx="0.5" cy="6.5" r="0.36"/><circle cx="0.5" cy="7.5" r="0.36"/><circle cx="1.5" cy="7.5" r="0.36"/><circle cx="2.5" cy="7.5" r="0.36"/></svg></span>
-          {% if current_path is defined and current_path is starting_with(pat="/writing/") and current_path != "/writing/" %}<span class="dots dots-back"><svg viewBox="0 0 3 5" aria-hidden="true"><circle cx="2.5" cy="0.5" r="0.36"/><circle cx="1.5" cy="1.5" r="0.36"/><circle cx="0.5" cy="2.5" r="0.36"/><circle cx="1.5" cy="3.5" r="0.36"/><circle cx="2.5" cy="4.5" r="0.36"/></svg><span class="sr-only">back to </span></span>{% endif %}writing<span class="dots dots-bracket dots-rb" aria-hidden="true"><svg viewBox="0 0 3 8"><circle cx="0.5" cy="0.5" r="0.36"/><circle cx="1.5" cy="0.5" r="0.36"/><circle cx="2.5" cy="0.5" r="0.36"/><circle cx="2.5" cy="1.5" r="0.36"/><circle cx="2.5" cy="2.5" r="0.36"/><circle cx="2.5" cy="3.5" r="0.36"/><circle cx="2.5" cy="4.5" r="0.36"/><circle cx="2.5" cy="5.5" r="0.36"/><circle cx="2.5" cy="6.5" r="0.36"/><circle cx="0.5" cy="7.5" r="0.36"/><circle cx="1.5" cy="7.5" r="0.36"/><circle cx="2.5" cy="7.5" r="0.36"/></svg></span>
+        {%- for name in ["writing", "software"] %}
+        {%- set href = "/" ~ name ~ "/" %}
+        <a class="bare" href="{{ href }}" data-section="{{ name }}"{% if path is starting_with(pat=href) %} aria-current="page"{% endif %}>
+          <span class="dots dots-bracket dots-lb" aria-hidden="true"><svg viewBox="0 0 3 8"><circle cx="0.5" cy="0.5" r="0.36"/><circle cx="1.5" cy="0.5" r="0.36"/><circle cx="2.5" cy="0.5" r="0.36"/>{% for y in [1.5, 2.5, 3.5, 4.5, 5.5, 6.5] %}<circle cx="0.5" cy="{{ y }}" r="0.36"/>{% endfor %}<circle cx="0.5" cy="7.5" r="0.36"/><circle cx="1.5" cy="7.5" r="0.36"/><circle cx="2.5" cy="7.5" r="0.36"/></svg></span>
+          {%- if name == "writing" and path is starting_with(pat="/writing/") and path != "/writing/" %}<span class="dots dots-back"><svg viewBox="0 0 3 5" aria-hidden="true"><circle cx="2.5" cy="0.5" r="0.36"/><circle cx="1.5" cy="1.5" r="0.36"/><circle cx="0.5" cy="2.5" r="0.36"/><circle cx="1.5" cy="3.5" r="0.36"/><circle cx="2.5" cy="4.5" r="0.36"/></svg><span class="sr-only">back to </span></span>{% endif %}{{ name }}<span class="dots dots-bracket dots-rb" aria-hidden="true"><svg viewBox="0 0 3 8"><circle cx="0.5" cy="0.5" r="0.36"/><circle cx="1.5" cy="0.5" r="0.36"/><circle cx="2.5" cy="0.5" r="0.36"/>{% for y in [1.5, 2.5, 3.5, 4.5, 5.5, 6.5] %}<circle cx="0.5" cy="{{ y }}" r="0.36"/>{% endfor %}<circle cx="0.5" cy="7.5" r="0.36"/><circle cx="1.5" cy="7.5" r="0.36"/><circle cx="2.5" cy="7.5" r="0.36"/></svg></span>
         </a>
-        <a class="bare" href="/software/" data-section="software"{% if current_path is defined and current_path is starting_with(pat="/software/") %} aria-current="page"{% endif %}>
-          <span class="dots dots-bracket dots-lb" aria-hidden="true"><svg viewBox="0 0 3 8"><circle cx="0.5" cy="0.5" r="0.36"/><circle cx="1.5" cy="0.5" r="0.36"/><circle cx="2.5" cy="0.5" r="0.36"/><circle cx="0.5" cy="1.5" r="0.36"/><circle cx="0.5" cy="2.5" r="0.36"/><circle cx="0.5" cy="3.5" r="0.36"/><circle cx="0.5" cy="4.5" r="0.36"/><circle cx="0.5" cy="5.5" r="0.36"/><circle cx="0.5" cy="6.5" r="0.36"/><circle cx="0.5" cy="7.5" r="0.36"/><circle cx="1.5" cy="7.5" r="0.36"/><circle cx="2.5" cy="7.5" r="0.36"/></svg></span>software<span class="dots dots-bracket dots-rb" aria-hidden="true"><svg viewBox="0 0 3 8"><circle cx="0.5" cy="0.5" r="0.36"/><circle cx="1.5" cy="0.5" r="0.36"/><circle cx="2.5" cy="0.5" r="0.36"/><circle cx="2.5" cy="1.5" r="0.36"/><circle cx="2.5" cy="2.5" r="0.36"/><circle cx="2.5" cy="3.5" r="0.36"/><circle cx="2.5" cy="4.5" r="0.36"/><circle cx="2.5" cy="5.5" r="0.36"/><circle cx="2.5" cy="6.5" r="0.36"/><circle cx="0.5" cy="7.5" r="0.36"/><circle cx="1.5" cy="7.5" r="0.36"/><circle cx="2.5" cy="7.5" r="0.36"/></svg></span>
-        </a>
+        {%- endfor %}
       </nav>
     </header>
 
     {% block content %}{% endblock %}
 
-    <footer class="blk foot" data-blk="footer">
+    <footer class="blk foot">
       <nav class="elsewhere" aria-label="elsewhere">
         <a href="https://github.com/harivansh-afk" target="_blank" rel="noopener noreferrer">github</a>
         <a href="https://linkedin.com/in/harivansh-rathi" target="_blank" rel="noopener noreferrer">linkedin</a>
         <a href="https://x.com/HarivanshRathi" target="_blank" rel="noopener noreferrer">x.com</a>
         <a href="mailto:me@hari.cafe">email</a>
       </nav>
-      <p class="colophon"><span>&copy; 2026</span> {% include "partials/signature.html" %}</p>
+      <p class="colophon"><span>&copy; 2026</span> {% include "signature.html" %}</p>
     </footer>
   </div>
 </body>

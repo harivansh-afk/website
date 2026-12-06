@@ -1,4 +1,4 @@
 +++
-title = "hari"
+title = "Hari"
 template = "index.html"
 +++

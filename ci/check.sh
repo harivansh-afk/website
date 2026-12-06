@@ -27,19 +27,19 @@ check_shell() {
 }
 
 check_css_and_js() {
-  node --check "$ROOT/static/js/site.js"
+  node --check "$ROOT/static/site.js"
 
-  if rg -n '!important|transition:\s*all' "$ROOT/static/css"; then
+  if rg -n '!important|transition:\s*all' "$ROOT/static/style.css"; then
     echo "banned CSS rule found (!important or transition: all)" >&2
     exit 1
   fi
 
-  if rg -n '^[[:space:]]*#[a-zA-Z]' "$ROOT/static/css"; then
+  if rg -n '^[[:space:]]*#[a-zA-Z]' "$ROOT/static/style.css"; then
     echo "ID selector found in CSS" >&2
     exit 1
   fi
 
-  if rg -n '/\*|^[[:space:]]*//' "$ROOT/static/css" "$ROOT/static/js"; then
+  if rg -n '/\*|^[[:space:]]*//' "$ROOT/static/style.css" "$ROOT/static/site.js"; then
     echo "code comment found in CSS or JS" >&2
     exit 1
   fi
@@ -78,8 +78,8 @@ check_html() {
 
 check_budgets() {
   local home_gz js_gz
-  home_gz=$(cat "$STAGE/index.html" "$STAGE/css/tokens.css" "$STAGE/css/site.css" | gzip -9 | wc -c)
-  js_gz=$(gzip -9 -c "$STAGE/js/site.js" | wc -c)
+  home_gz=$(cat "$STAGE/index.html" "$STAGE/style.css" | gzip -9 | wc -c)
+  js_gz=$(gzip -9 -c "$STAGE/site.js" | wc -c)
 
   printf 'budget: / (html+css) = %d B gz (max %d B)\n' "$home_gz" "$MAX_HOME_GZ"
   printf 'budget: site.js      = %d B gz (max %d B)\n' "$js_gz" "$MAX_JS_GZ"

@@ -3,9 +3,7 @@
   const HOVER = matchMedia("(hover: hover)");
 
   function initHit() {
-    const send = () => navigator.sendBeacon(`/counter/hit?p=${encodeURIComponent(location.pathname)}&e=1`);
-    if (document.prerendering) document.addEventListener("prerenderingchange", send, { once: true });
-    else send();
+    navigator.sendBeacon(`/counter/hit?p=${encodeURIComponent(location.pathname)}&e=1`);
   }
 
   function initSignature() {
@@ -35,8 +33,10 @@
   }
 
   function initWho() {
-    const el = document.querySelector("[data-who]");
-    if (!el) return;
+    for (const el of document.querySelectorAll("[data-who]")) bindWho(el);
+  }
+
+  function bindWho(el) {
     const letters = [...el.querySelectorAll(".who-letter")];
     if (!letters.length) return;
 

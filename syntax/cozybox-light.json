@@ -2,14 +2,14 @@
   "name": "cozybox-light",
   "type": "light",
   "colors": {
-    "editor.background": "#f5f4f0",
+    "editor.background": "#f1efe9",
     "editor.foreground": "#282828"
   },
   "tokenColors": [
     {
       "settings": {
         "foreground": "#282828",
-        "background": "#f5f4f0"
+        "background": "#f1efe9"
       }
     },
     {

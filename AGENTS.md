@@ -1,22 +1,21 @@
 # Website
 
-Static site for `hari.cafe` built with `zola`, plain CSS, `static/js/site.js`, and `d2`. No Node, npm, bundler, or frontend framework.
+Static site for `hari.cafe` built with `zola`, plain CSS (`static/style.css`), `static/site.js`, and `d2`.
 
 ## Rules
 
-- Put human-written D2 diagrams in `diagrams/<slug>/*.d2` importing `../theme.d2`. Never write generated `.svg` files into `content/`.
-- Never store view counts in this repo. Counts from before the hits log live in `~/Git/nix/hosts/spark/services/website/baseline.json`.
-- Write tabbed code, glossary terms, photos, and D2 diagrams in posts with the components in `templates/components.html`, not raw HTML.
+- Put D2 diagrams in `diagrams/<slug>/*.d2` importing `../theme.d2`. Never write generated `.svg` files into `content/`.
+- Never store view counts in this repo. Baseline counts live in `~/Git/nix/hosts/spark/services/website/baseline.json`.
+- Use the components in `templates/components.html` for tabbed code, glossary terms, photos, and D2 diagrams in posts.
 - Never edit `dist/` or `static/generated/` by hand.
-- Keep zero code comments in CSS, JS, HTML, and TOML. Shell scripts keep shebangs and `# ===` numbered section headers.
-- Run `./ci/check.sh` and expect exit 0 before finishing any change.
+- No code comments in CSS, JS, HTML, or TOML. Shell scripts keep shebangs and `# ===` section headers.
+- Run `./ci/check.sh` and expect exit 0 before finishing.
 
 ## Layout
 
-- `zola.toml`: site URL, Giallo class-mode dual themes (`themes/cozybox-*.json`), `grammars/baml.tmLanguage.json`.
-- `data/`: `home.toml`, `software.toml`, and `writing.toml` (external posts only; local posts come from `content/writing/`).
-- `content/`: Markdown pages and co-located assets.
-- `templates/`: `base.html`, `components.html`, `index.html`, `writing.html`, `article.html`, `software.html`, `counter.html`, `404.html`.
-- `static/css/`: `tokens.css`, `site.css`, `writing.css`, `software.css`.
-- `static/js/site.js`: hit beacon, signature reveal, letter swell, view counts, lightbox zoom, software hover clips, article TOC scrollspy and copy.
-- Serving and hit counting live in `~/Git/nix/hosts/spark/services/website.nix`. Merges to `main` deploy to `/srv/hari.cafe/dist` via `.forgejo/workflows/ci.yml`.
+- `zola.toml`: site URL and Giallo highlighting (`syntax/`).
+- `content/`: Markdown pages, frontmatter, and co-located assets.
+- `data/`: `home.toml` and `software.toml`.
+- `templates/`: `base.html`, `components.html`, `signature.html`, `index.html`, `writing.html`, `article.html`, `software.html`, `counter.html`, `404.html`.
+- `static/`: `style.css`, `site.js`, `fonts/`, `software/`, `papers/`, `writing/`, `icon.svg`, `og.png`.
+- Serving and hit counting live in `~/Git/nix/hosts/spark/services/website.nix`.

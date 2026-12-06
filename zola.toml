@@ -1,10 +1,8 @@
 base_url = "https://hari.cafe"
-compile_sass = false
-build_search_index = false
 
 [markdown.highlighting]
 light_theme = "cozybox-light"
 dark_theme = "cozybox-dark"
 style = "class"
-extra_grammars = ["grammars/baml.tmLanguage.json"]
-extra_themes = ["themes/cozybox-dark.json", "themes/cozybox-light.json"]
+extra_grammars = ["syntax/baml.tmLanguage.json"]
+extra_themes = ["syntax/cozybox-dark.json", "syntax/cozybox-light.json"]

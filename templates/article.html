@@ -1,44 +1,32 @@
 {% extends "base.html" %}
 
-{% block title %}{{ page.title }}{% endblock %}
-{% block og_title %}{{ page.title }}{% endblock %}
-{% block description %}{{ page.description }}{% endblock %}
-{% block og_description %}{{ page.description }}{% endblock %}
-{% block og_type %}article{% endblock %}
-
 {% block extra_css %}
-<link rel="stylesheet" href="{{ get_url(path="css/writing.css", cachebust=true) }}">
 <link rel="stylesheet" href="/giallo-dark.css" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/giallo-light.css" media="(prefers-color-scheme: light)">
 {% endblock %}
 
 {% block content %}
-<div class="article-grid">
-  <main id="main" class="article">
-    <article data-article>
-      <header>
-        <h1>{{ page.title }}</h1>
-        <p class="article-meta">
-          <span>{{ page.date | date(format="%B %Y") }}</span>
-          <span>~{{ page.reading_time }} min read</span>
-          <span data-views="{{ page.path }}"></span>
-        </p>
-      </header>
-      {{ page.content | safe }}
-    </article>
-  </main>
-
-  {% if page.toc | length > 0 %}
-  <nav class="toc" aria-label="contents">
-    <div class="toc-in">
+<main id="main" class="article">
+  <article data-article>
+    <header>
+      <h1>{{ page.title }}</h1>
+      <p class="article-meta">
+        <span>{{ page.date | date(format="%B %Y") }}</span>
+        <span>~{{ page.reading_time }} min read</span>
+        <span data-views="{{ page.path }}"></span>
+      </p>
+    </header>
+    {% if page.toc | length > 0 %}
+    <nav class="toc" aria-label="contents">
       <p class="toc-label">contents</p>
       <ol role="list">
         {% for h in page.toc %}
         <li><a class="bare" href="#{{ h.id }}">{{ h.title }}</a></li>
         {% endfor %}
       </ol>
-    </div>
-  </nav>
-  {% endif %}
-</div>
+    </nav>
+    {% endif %}
+    {{ page.content | safe }}
+  </article>
+</main>
 {% endblock %}

@@ -1,20 +1,14 @@
 {% extends "base.html" %}
 
-{% block title %}hari{% endblock %}
-{% block og_title %}Harivansh Rathi{% endblock %}
-{% block description %}Harivansh Rathi — compilers, systems, and software.{% endblock %}
-{% block og_description %}Harivansh Rathi — compilers, systems, and software.{% endblock %}
-{% block header_class %} top-home{% endblock %}
-
 {% block content %}
 {% set home = load_data(path="data/home.toml") %}
 <main id="main">
-  <section class="blk blk-first" data-blk="opener">
+  <section class="blk blk-first blk-opener">
     <h1 class="lede">I love carefully designing things of beauty that bring joy to others</h1>
     <p class="aside">i'm currently 20 y/o and a 4th year at <a href="https://www.virginia.edu" target="_blank" rel="noopener noreferrer">UVA</a> where i study <br>computer science and run <a href="https://uva.builders/events" target="_blank" rel="noopener noreferrer">uva.builders</a></p>
   </section>
 
-  <section class="blk" data-blk="work">
+  <section class="blk blk-work">
     <h2 class="label label-red">previously</h2>
     <p class="say">i was a founding engineer at <a href="https://ix.dev" target="_blank" rel="noopener noreferrer">indexable</a> (YC F26), where we tackled <br>the problems of compute overscheduling and VM inefficiency.</p>
     <p class="say">just before that, i was an early employee at <a href="https://www.phia.com" target="_blank" rel="noopener noreferrer">phia</a>, where i led the development <br>of applied ai &amp; automation.<br>in my 9 months there, we went from 0 &rarr; 1M users and raised ~$40M.</p>
@@ -32,13 +26,13 @@
     </div>
   </section>
 
-  <section class="blk" data-blk="about">
+  <section class="blk blk-about">
     <h2 class="label">about</h2>
     <p class="say">i enjoy solving difficult problems</p>
     <p class="aside">lately through compilers and proactive agents</p>
   </section>
 
-  <section class="blk" data-blk="projects">
+  <section class="blk blk-projects">
     <h2 class="label label-amber">projects</h2>
     <ul class="rows" role="list">
       {% for item in home.projects %}
@@ -61,7 +55,7 @@
     </ul>
   </section>
 
-  <section class="blk quiet" data-blk="quiet" aria-label="more about me">
+  <section class="blk blk-quiet quiet" aria-label="more about me">
     <p>i grew up building robots.<br>in 2019 i represented my country at the <a href="https://www.facebook.com/roboclubonline/posts/roboclub-team-supercalifragilisticexpialidocious-at-the-first-lego-league-nation/1565656036804624/" target="_blank" rel="noopener noreferrer">FIRST world championship</a> where my team placed 9th.</p>
   </section>
 </main>
