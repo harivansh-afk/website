@@ -6,8 +6,7 @@
 {% block og_description %}creations of the past.{% endblock %}
 
 {% block extra_css %}
-{% set sw_css_hash = get_hash(path="static/css/software.css", sha_type=256) | truncate(length=10, end="") -%}
-<link rel="stylesheet" href="/css/software.css?h={{ sw_css_hash }}">
+<link rel="stylesheet" href="{{ get_url(path="css/software.css", cachebust=true) }}">
 {% endblock %}
 
 {% block content %}
@@ -20,11 +19,11 @@
 
   <section class="blk canvas" data-canvas aria-label="software">
     {% for piece in catalog.items %}
-    {% set poster_path = "static/software/" ~ piece.name ~ ".webp" -%}
-    {% set poster_hash = get_hash(path=poster_path, sha_type=256) | truncate(length=10, end="") -%}
-    <figure class="piece{% if piece.phone is defined and piece.phone %} piece-phone{% endif %}" data-piece="{{ piece.name }}"{% if piece.clip is defined and piece.clip %}{% set clip_path = "static/previews/" ~ piece.name ~ ".mp4" -%}{% set clip_hash = get_hash(path=clip_path, sha_type=256) | truncate(length=10, end="") -%} data-clip="/previews/{{ piece.name }}.mp4?h={{ clip_hash }}"{% endif %}{% if piece.sound is defined and piece.sound %} data-sound="true"{% endif %}>
+    {% set poster = "software/" ~ piece.name ~ ".webp" -%}
+    {% set meta = get_image_metadata(path=poster) -%}
+    <figure class="piece{% if piece.phone is defined and piece.phone %} piece-phone{% endif %}" data-piece="{{ piece.name }}"{% if piece.clip is defined and piece.clip %} data-clip="{{ get_url(path="previews/" ~ piece.name ~ ".mp4", cachebust=true) }}"{% endif %}{% if piece.sound is defined and piece.sound %} data-sound="true"{% endif %}>
       <button class="piece-frame" type="button" aria-label="enlarge {{ piece.name }}">
-        <img src="/software/{{ piece.name }}.webp?h={{ poster_hash }}" width="{{ piece.w }}" height="{{ piece.h }}" alt="{{ piece.name }} preview"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+        <img src="{{ get_url(path=poster, cachebust=true) }}" width="{{ meta.width }}" height="{{ meta.height }}" alt="{{ piece.name }} preview"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
         {% if piece.sound is defined and piece.sound %}<span class="piece-play" aria-hidden="true"></span>{% endif %}
       </button>
       <figcaption>

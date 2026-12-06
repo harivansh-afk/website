@@ -2,9 +2,6 @@
 title = "caddy is cool"
 date = 2026-12-05
 description = "i've been using caddy for the better part of a year now."
-
-[extra]
-published = "December 2026"
 +++
 
 i've been using [caddy](https://caddyserver.com) for the better part of a year now. i never REALLY knew how it worked if i'm being honest.
@@ -43,9 +40,7 @@ caddy has its own local certificate authority which it uses here to sign a certi
 
 pretty cool isn't it
 
-<figure>
-  <img src="hello-world.webp" width="538" height="240" alt="hello world! served by caddy on localhost" loading="lazy" decoding="async">
-</figure>
+{{ <photo src="hello-world.webp" alt="hello world! served by caddy on localhost" /> }}
 
 you can do some other cool things with it out of the box which u can read about in the [docs](https://caddyserver.com/docs/) that i won't get into in this writeup in the interest of time
 
@@ -67,11 +62,11 @@ I'm not gonna talk too much about DNS in this one but you also need `example.com
 
 the entire flow looks something like this:
 
-<figure>
-  <div class="diagram-scroll" role="region" aria-label="Where TLS ends between the browser and Caddy">
-    <img src="/generated/diagrams/caddy/flow.svg" width="1119" height="179" alt="The browser speaks HTTPS to cloudflare, which holds the certificate, so TLS ends there. Cloudflare sends the request down an encrypted tunnel that cloudflared on spark dialed out, and cloudflared hands it to caddy on port 80 as plain HTTP." loading="lazy" decoding="async">
-  </div>
-</figure>
+{{ <diagram
+  name="flow"
+  label="Where TLS ends between the browser and Caddy"
+  alt="The browser speaks HTTPS to cloudflare, which holds the certificate, so TLS ends there. Cloudflare sends the request down an encrypted tunnel that cloudflared on spark dialed out, and cloudflared hands it to caddy on port 80 as plain HTTP."
+/> }}
 
 and the caddyfile looks pretty simple too:
 
@@ -110,13 +105,9 @@ Introducing [`share`](https://gist.github.com/harivansh-afk/692299c86d8c2bb826e7
 
 The entire server just turns into a single systemd unit running a caddy server that has read-only access to my root filesystem. You can run it with nix using something like this:
 
-<div class="code-tabs">
-<input type="radio" class="tab-input" name="tabs-0" id="tabs-0-0" checked>
-<input type="radio" class="tab-input" name="tabs-0" id="tabs-0-1">
-<div class="tab-labels"><label for="tabs-0-0">share.nix</label><label for="tabs-0-1">Caddyfile</label></div>
-<div class="tab-panel">
+{% <tabs names={["share.nix", "Caddyfile"]}> %}
 
-```nix,linenos,name=share.nix
+```nix,linenos
 systemd.services.share = {
   wantedBy = [ "multi-user.target" ];
   serviceConfig = {
@@ -131,10 +122,7 @@ systemd.services.share = {
 };
 ```
 
-</div>
-<div class="tab-panel">
-
-```text,linenos,name=Caddyfile
+```text,linenos
 http://:39474 {
 	bind 127.0.0.1
 	root * /var/lib/share
@@ -153,28 +141,21 @@ http://:39474 {
 }
 ```
 
-</div>
-</div>
+{% </tabs> %}
 
 each link has its expiry time in the url, so caddy just reads it with a regex and returns a 410 once that time has passed.
 
 I also wrote up a quick man page that shows you how to use it:
 
-<figure>
-  <img src="man-share.webp" width="2000" height="1223" alt="the share man page" loading="lazy" decoding="async">
-</figure>
+{{ <photo src="man-share.webp" alt="the share man page" /> }}
 
 You can serve a file with `share AGENTS.md` like so and it renders perfectly in the browser:
 
-<figure>
-  <img src="share-file.webp" width="1052" height="430" alt="a shared file open in the browser" loading="lazy" decoding="async">
-</figure>
+{{ <photo src="share-file.webp" alt="a shared file open in the browser" /> }}
 
 you can even share an entire directory with caddy's built-in ui using `share <folder>` like so:
 
-<figure>
-  <img src="share-folder.webp" width="2462" height="1740" alt="a shared folder listing" loading="lazy" decoding="async">
-</figure>
+{{ <photo src="share-folder.webp" alt="a shared folder listing" /> }}
 
 Whats cool about share is that it doesn't take a snapshot of the file / directory when i share it. It simply adds a symlink to a directory that caddy can serve. Meaning that if i make edits to that file in my terminal with neovim, it updates on the url in real time.
 

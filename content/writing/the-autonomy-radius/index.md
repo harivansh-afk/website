@@ -2,10 +2,6 @@
 title = "the autonomy radius"
 date = 2026-09-01
 description = "how long can i extend an agent's leash before it needs me to provide feedback?"
-
-[extra]
-published = "September 2026"
-seed = 21738
 +++
 
 Adapted from my talk at the [YC AI unconference](https://x.com/dexhorthy/status/2084319444361503157), August 2026.
@@ -44,12 +40,12 @@ This is where the environment starts to determine how much you can delegate. If 
 
 Better models do help. Asking a stronger model to reread the code still doesn't establish which writes survived a crash. We have to define what the protocol promises and give the agent a way to check it if we expect it to be able to deploy to prod.
 
-<figure>
-  <div class="diagram-scroll" role="region" aria-label="The autonomy radius">
-    <img src="/generated/diagrams/the-autonomy-radius/autonomy-radius.svg" width="361" height="339" alt="Feedback expands the work an agent can evaluate independently: compiler feedback, structural checks, runtime validation, and production evidence surround the agent." loading="lazy" decoding="async">
-  </div>
-  <figcaption>Figure 1. A conceptual boundary, not a measurement. Each added check makes another kind of decision available to the agent.</figcaption>
-</figure>
+{{ <diagram
+  name="autonomy-radius"
+  label="The autonomy radius"
+  alt="Feedback expands the work an agent can evaluate independently: compiler feedback, structural checks, runtime validation, and production evidence surround the agent."
+  caption="Figure 1. A conceptual boundary, not a measurement. Each added check makes another kind of decision available to the agent."
+/> }}
 
 ## stop writing the same review comment
 
@@ -83,12 +79,12 @@ One of those checks is [`uninstrumented_await`](https://github.com/indexable-inc
 
 The lint catches that partial instrumentation. If you've decided that individual awaits need [spans](https://docs.rs/tracing/latest/tracing/span/index.html) in a function, it asks you to finish the job. It doesn't require every function in the program to have them.
 
-<figure>
-  <div class="diagram-scroll" role="region" aria-label="The missing span">
-    <img src="/generated/diagrams/the-autonomy-radius/missing-span.svg" width="689" height="370" alt="Two illustrative traces: an unexplained gap becomes a named receive_body operation." loading="lazy" decoding="async">
-  </div>
-  <figcaption>Figure 2. The same illustrative operation, with and without a span around the wait. Widths are schematic, not measured timings.</figcaption>
-</figure>
+{{ <diagram
+  name="missing-span"
+  label="The missing span"
+  alt="Two illustrative traces: an unexplained gap becomes a named receive_body operation."
+  caption="Figure 2. The same illustrative operation, with and without a span around the wait. Widths are schematic, not measured timings."
+/> }}
 
 It needs type information because the instrumentation may happen before the await:
 
@@ -115,12 +111,12 @@ Writing that comparison is engineering work. You have to decide what counts as a
 
 That is the investment: give the agent a way to evaluate the specific thing you asked it to build. Keep the harness close enough to development that it can run it, inspect the failure, and try again.
 
-<figure>
-  <div class="diagram-scroll" role="region" aria-label="The working loop">
-    <img src="/generated/diagrams/the-autonomy-radius/harness-loop.svg" width="860" height="248" alt="An agent revises a candidate against a harness; failures return evidence and passing work proceeds to the next gate." loading="lazy" decoding="async">
-  </div>
-  <figcaption>Figure 3. The agent can iterate against an existing contract. Humans define the requirements and revise checks that fail to capture them.</figcaption>
-</figure>
+{{ <diagram
+  name="harness-loop"
+  label="The working loop"
+  alt="An agent revises a candidate against a harness; failures return evidence and passing work proceeds to the next gate."
+  caption="Figure 3. The agent can iterate against an existing contract. Humans define the requirements and revise checks that fail to capture them."
+/> }}
 
 We use the same loop for delegated work. Workers get their own snapshot-forked VMs, where they can run the relevant checks without sending every failed attempt back to the coordinating agent. They return the candidate and its validation results. The combined change still needs validation.
 
@@ -134,12 +130,12 @@ One example from the talk involved our block-volume journal. In a simplified ver
 
 A workload that killed the writer and reopened the journal caught exactly that: an acknowledged sequence 0 with the journal already flushed through 4.
 
-<figure>
-  <div class="diagram-scroll" role="region" aria-label="History across a crash">
-    <img src="/generated/diagrams/the-autonomy-radius/journal-history.svg" width="895" height="248" alt="A journal flushes through sequence 4, restarts, and incorrectly acknowledges sequence 0." loading="lazy" decoding="async">
-  </div>
-  <figcaption>Figure 4. A simplified journal showing the recorded failure. The checker retains the durable boundary across the restart.</figcaption>
-</figure>
+{{ <diagram
+  name="journal-history"
+  label="History across a crash"
+  alt="A journal flushes through sequence 4, restarts, and incorrectly acknowledges sequence 0."
+  caption="Figure 4. A simplified journal showing the recorded failure. The checker retains the durable boundary across the restart."
+/> }}
 
 A successful append wouldn't tell you this was wrong. <mark>The checker needed to remember history across the crash.</mark> We had to encode what the sequence numbers meant and what reopening was required to preserve.
 

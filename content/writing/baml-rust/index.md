@@ -2,10 +2,6 @@
 title = "Compiling BAML to Rust"
 date = 2026-11-01
 description = "We wrote a new backend for the BAML compiler that lets us compile all BAML code into Rust."
-
-[extra]
-published = "November 2026"
-seed = 1000
 +++
 
 We wrote a new backend for the BAML compiler that lets us compile all BAML code into Rust. On average the compiled code runs <mark>~3.5x</mark> faster than our interpreter, and up to <mark>34x</mark> faster on tight loops.
@@ -22,37 +18,37 @@ We wrote a new backend for the BAML compiler that lets us compile all BAML code 
   </thead>
   <tbody>
     <tr>
-      <td><button type="button" class="term" popovertarget="term-0">nested loops 500×500</button></td>
+      <td>{{ <term text="nested loops 500×500" def="Two nested loops of 500 iterations each." /> }}</td>
       <td class="num">12.61 ms</td>
       <td class="num">0.38 ms</td>
       <td class="num"><mark>33.6×</mark></td>
     </tr>
     <tr>
-      <td><button type="button" class="term" popovertarget="term-1">tree walk, 262k nodes</button></td>
+      <td>{{ <term text="tree walk, 262k nodes" def="A read-only recursive walk of a live tree of 262,144 nodes." /> }}</td>
       <td class="num">892 ms</td>
       <td class="num">35.8 ms</td>
       <td class="num"><mark>24.9×</mark></td>
     </tr>
     <tr>
-      <td><button type="button" class="term" popovertarget="term-2">array traversal 8k</button></td>
+      <td>{{ <term text="array traversal 8k" def="Iterate, index and rebuild an array of 8,192 integers." /> }}</td>
       <td class="num">10.33 ms</td>
       <td class="num">0.86 ms</td>
       <td class="num"><mark>12.0×</mark></td>
     </tr>
     <tr>
-      <td><button type="button" class="term" popovertarget="term-3">1M function calls</button></td>
+      <td>{{ <term text="1M function calls" def="1,000,000 calls of a one-line function." /> }}</td>
       <td class="num">80.5 ms</td>
       <td class="num">8.1 ms</td>
       <td class="num"><mark>9.9×</mark></td>
     </tr>
     <tr>
-      <td><button type="button" class="term" popovertarget="term-4">Richards scheduler</button></td>
+      <td>{{ <term text="Richards scheduler" def="The Richards benchmark: an OS task-scheduler simulation, run 50 times." /> }}</td>
       <td class="num">578 ms</td>
       <td class="num">114 ms</td>
       <td class="num"><mark>5.1×</mark></td>
     </tr>
     <tr>
-      <td><button type="button" class="term" popovertarget="term-5">agent loop, 300 conversations</button></td>
+      <td>{{ <term text="agent loop, 300 conversations" def="An agent loop over 300 recorded conversations: typed decode into a union, match dispatch and retries." /> }}</td>
       <td class="num">129 ms</td>
       <td class="num">87 ms</td>
       <td class="num"><mark>1.5×</mark></td>
@@ -63,11 +59,11 @@ We wrote a new backend for the BAML compiler that lets us compile all BAML code 
 
 BAML may look like a small language from the outside, but it is extremely feature heavy and provides a lot of runtime guarantees. It reads like TypeScript and is concurrent like Go. Any function can await/pause and there's no `async` keyword. It also profiles every function call it makes down to the nanosecond and automatically tracks where each error started and how it moved up the stack.
 
-<figure>
-  <div class="diagram-scroll" role="region" aria-label="The BAML compiler pipeline">
-    <img src="/generated/diagrams/baml-rust/pipeline.svg" width="1097" height="316" alt="The BAML compiler: source, tokens, CST, AST, HIR, TIR and MIR are shared. From MIR one path emits bytecode for the VM exec loop; the new path emits Rust, built by rustc with fat LTO into compiled functions. Both live in one executable with the heap, GC and BTEL, and call each other." loading="lazy" decoding="async">
-  </div>
-</figure>
+{{ <diagram
+  name="pipeline"
+  label="The BAML compiler pipeline"
+  alt="The BAML compiler: source, tokens, CST, AST, HIR, TIR and MIR are shared. From MIR one path emits bytecode for the VM exec loop; the new path emits Rust, built by rustc with fat LTO into compiled functions. Both live in one executable with the heap, GC and BTEL, and call each other."
+/> }}
 
 This diagram shows the inner workings of the BAML compiler and all of its intermediate representations. We chose to compile from MIR (mid-level intermediate representation), one level above bytecode. Any higher and we would have to redo all of BAML's lowering ourselves and hope we made the same choices as the bytecode compiler.
 
@@ -87,13 +83,9 @@ MIR is basic blocks connected by gotos, and Rust has no `goto`. We must make do 
 
 For reference, here is a `while` loop in BAML and its MIR:
 
-<div class="code-tabs">
-<input type="radio" class="tab-input" name="tabs-0" id="tabs-0-0">
-<input type="radio" class="tab-input" name="tabs-0" id="tabs-0-1" checked>
-<div class="tab-labels"><label for="tabs-0-0">sum.baml</label><label for="tabs-0-1">sum.mir</label></div>
-<div class="tab-panel">
+{% <tabs names={["sum.baml", "sum.mir"]}> %}
 
-```baml,linenos,name=sum.baml
+```baml,linenos
 function sum(xs: int[]) -> int {
   let total = 0;
   let i = 0;
@@ -105,10 +97,7 @@ function sum(xs: int[]) -> int {
 }
 ```
 
-</div>
-<div class="tab-panel">
-
-```rust,linenos,name=sum.mir
+```rust,linenos
 fn user.sum(xs: int[]) -> int {
     bb0: {
         _2 = const 0_i64;
@@ -147,18 +136,17 @@ fn user.sum(xs: int[]) -> int {
 }
 ```
 
-</div>
-</div>
+{% </tabs> %}
 
-<figure>
-  <div class="diagram-scroll" role="region" aria-label="The control-flow graph of sum">
-    <img src="/generated/diagrams/baml-rust/sum-cfg.svg" width="1074" height="262" alt="The control-flow graph of sum: bb0 to bb1 to bb2, which branches to bb5 or bb3; bb5 jumps back to bb1; bb3 goes to bb4 and returns." loading="lazy" decoding="async">
-  </div>
-</figure>
+{{ <diagram
+  name="sum-cfg"
+  label="The control-flow graph of sum"
+  alt="The control-flow graph of sum: bb0 to bb1 to bb2, which branches to bb5 or bb3; bb5 jumps back to bb1; bb3 goes to bb4 and returns."
+/> }}
 
 Note that the arrow from `bb5` back to `bb1` is the only jump that goes backwards.
 
-The naive approach is a loop around a match, with one arm per basic block. This technically works, but LLVM can't reliably find and optimize the loops inside the match. It can't <button type="button" class="term" popovertarget="term-6">vectorize</button> the loop or <button type="button" class="term" popovertarget="term-7">hoist</button> work out of it, so it's pretty slow at runtime.
+The naive approach is a loop around a match, with one arm per basic block. This technically works, but LLVM can't reliably find and optimize the loops inside the match. It can't {{ <term text="vectorize" def="Run several iterations of a loop at once with SIMD instructions, e.g. four adds in one instruction." /> }} the loop or {{ <term text="hoist" def="Move work that gives the same answer every iteration out of the loop, so it runs once." /> }} work out of it, so it's pretty slow at runtime.
 
 ```rust,linenos,name=naive.rs
 let mut block = 0;
@@ -175,7 +163,7 @@ loop {
 }
 ```
 
-We can turn every back edge into a loop and every forward jump into a `break 'label`. This only works if every loop has exactly one entry point (otherwise it's <button type="button" class="term" popovertarget="term-8">irreducible control flow</button>). After a sweep of ~15k BAML functions, we found no exceptions to this. We did not formally verify this finding, so instead we get around it with two rules:
+We can turn every back edge into a loop and every forward jump into a `break 'label`. This only works if every loop has exactly one entry point (otherwise it's {{ <term text="irreducible control flow" def="A loop that can be entered at more than one block. No single block is the way in, so it cannot be written as a structured loop without duplicating code." /> }}). After a sweep of ~15k BAML functions, we found no exceptions to this. We did not formally verify this finding, so instead we get around it with two rules:
 
 1. the only jump allowed to go backwards is a loop jumping to its own header
 2. the only way into a loop is through that same header
@@ -213,17 +201,17 @@ A function pauses by calling `vm.suspend` with a request such as `Await(future)`
 
 To resume, the VM switches the stack pointer back to the fiber and restores the registers. `suspend` then returns the request's result like an ordinary function call.
 
-<figure>
-  <div class="diagram-scroll" role="region" aria-label="Fiber stack pointer swap across running, suspend, and resume">
-    <img src="/generated/diagrams/baml-rust/fiber-switch.svg" width="883" height="360" alt="Three panels: classify runs on the fiber; suspend swaps the stack pointer back to the VM with Await(fut); resume swaps it back into suspend." loading="lazy" decoding="async">
-  </div>
-</figure>
+{{ <diagram
+  name="fiber-switch"
+  label="Fiber stack pointer swap across running, suspend, and resume"
+  alt="Three panels: classify runs on the fiber; suspend swaps the stack pointer back to the VM with Await(fut); resume swaps it back into suspend."
+/> }}
 
 Functions that never suspend pay almost nothing. A suspended task occupies ~3.7 KB in memory (depending on object being a generic or growing container like array).
 
 ## Garbage collection
 
-BAML's GC is a <button type="button" class="term" popovertarget="term-9">generational</button>, <button type="button" class="term" popovertarget="term-10">stop-the-world</button> <button type="button" class="term" popovertarget="term-11">copying</button> collector. When it runs, every VM is stopped and the live objects (anything still reachable) in the generation being collected are copied into an older one. The source generation is then wiped by the collector.
+BAML's GC is a {{ <term text="generational" def="Objects are grouped by age. New objects start in a young generation that's collected often, and the few that survive move to older generations that are collected rarely." /> }}, {{ <term text="stop-the-world" def="Every VM pauses while the collector runs, so no code touches the heap mid-collection." /> }} {{ <term text="copying" def="Live objects are copied out to a new region instead of freeing dead ones one by one, so the old region can be reset all at once." /> }} collector. When it runs, every VM is stopped and the live objects (anything still reachable) in the generation being collected are copied into an older one. The source generation is then wiped by the collector.
 
 Since every live object moves to a new address, every pointer to it has to be updated. The interpreter can do this since all of its pointers live in VM frame slots, but Rust doesn't expose the pointers a compiled function holds in its locals/registers.
 
@@ -242,16 +230,3 @@ This was a great project and we ended up with a backend that is able to compile 
 Compiled code still goes through the VM for every field read, allocation and container access, so data-heavy programs (like our agent loop) only got ~1.5x faster.
 
 Our goal is to be as fast as, if not faster than, Node.js and V8. We are working on a v2 runtime with typed object layouts for the heap.
-
-<div id="term-0" class="term-pop" popover>Two nested loops of 500 iterations each.</div>
-<div id="term-1" class="term-pop" popover>A read-only recursive walk of a live tree of 262,144 nodes.</div>
-<div id="term-2" class="term-pop" popover>Iterate, index and rebuild an array of 8,192 integers.</div>
-<div id="term-3" class="term-pop" popover>1,000,000 calls of a one-line function.</div>
-<div id="term-4" class="term-pop" popover>The Richards benchmark: an OS task-scheduler simulation, run 50 times.</div>
-<div id="term-5" class="term-pop" popover>An agent loop over 300 recorded conversations: typed decode into a union, match dispatch and retries.</div>
-<div id="term-6" class="term-pop" popover>Run several iterations of a loop at once with SIMD instructions, e.g. four adds in one instruction.</div>
-<div id="term-7" class="term-pop" popover>Move work that gives the same answer every iteration out of the loop, so it runs once.</div>
-<div id="term-8" class="term-pop" popover>A loop that can be entered at more than one block. No single block is the way in, so it cannot be written as a structured loop without duplicating code.</div>
-<div id="term-9" class="term-pop" popover>Objects are grouped by age. New objects start in a young generation that's collected often, and the few that survive move to older generations that are collected rarely.</div>
-<div id="term-10" class="term-pop" popover>Every VM pauses while the collector runs, so no code touches the heap mid-collection.</div>
-<div id="term-11" class="term-pop" popover>Live objects are copied out to a new region instead of freeing dead ones one by one, so the old region can be reset all at once.</div>

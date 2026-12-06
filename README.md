@@ -12,10 +12,10 @@ Static site for `https://hari.cafe`, built with `zola`
 ## Layout
 
 - `zola.toml` configures Giallo dual-theme highlighting (`themes/cozybox-dark.json`, `themes/cozybox-light.json`) and `grammars/baml.tmLanguage.json`.
-- `data/` holds `home.toml`, `software.toml`, and `writing.toml`, read by templates with `load_data()`.
+- `data/` holds `home.toml`, `software.toml`, and `writing.toml` (external posts), read by templates with `load_data()`.
 - `content/` holds Markdown pages and co-located images or source files.
 - `diagrams/` holds D2 sources importing `diagrams/theme.d2`.
-- `templates/` holds Tera layouts extending `templates/base.html`.
+- `templates/` holds Tera layouts extending `templates/base.html`, and `components.html` for the components posts use.
 - `static/css/` holds `tokens.css`, `site.css`, `writing.css`, and `software.css`.
 - `static/js/site.js` holds all client enhancements.
 - `.forgejo/workflows/ci.yml` runs `./ci/check.sh` on PRs and deploys `main` to `/srv/hari.cafe/dist`.

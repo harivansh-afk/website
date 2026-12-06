@@ -51,7 +51,7 @@
     color: var(--color-muted);
   }
 
-  .article article > :not(header, figure, pre, .code, .callout, .code-tabs, .table-scroll) {
+  .article article > :not(header, figure, pre, .code, .table-scroll) {
     max-inline-size: 62ch;
   }
 
@@ -308,42 +308,6 @@
     color: var(--color-code-nr);
   }
 
-  .code-fold-toggle {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .code-fold:not(:has(.code-fold-toggle:checked)) pre.giallo {
-    max-block-size: 26rem;
-    overflow: hidden;
-    mask-image: linear-gradient(var(--color-on-scrim) 72%, transparent);
-  }
-
-  .code-expand {
-    display: block;
-    padding-block: var(--space-xs);
-    padding-inline: var(--space-m);
-    border-block-start: 1px solid var(--color-code-line);
-    font-family: var(--font-pixel);
-    font-size: var(--text-xs);
-    text-align: center;
-    color: var(--color-code-nr);
-    cursor: pointer;
-  }
-
-  .code-expand:hover {
-    color: var(--color-code-fg);
-  }
-
-  .code-fold:has(.code-fold-toggle:checked) .code-expand {
-    display: none;
-  }
-
-  .code-tabs {
-    margin-block: var(--space-ml);
-  }
-
   .tab-input {
     position: absolute;
     opacity: 0;
@@ -353,12 +317,6 @@
   .tab-labels {
     display: flex;
     gap: var(--space-ml);
-    font-family: var(--font-pixel);
-    font-size: var(--text-xs);
-  }
-
-  .code-tabs > .tab-labels {
-    margin-block-end: var(--space-xs);
   }
 
   .tab-labels label {
@@ -372,21 +330,17 @@
     color: var(--color-code-fg);
   }
 
-  .tab-panel {
+  .code-tabs pre.giallo {
     display: none;
   }
 
-  .tab-panel pre.giallo {
-    margin-block-start: 0;
-  }
-
-  .tab-input:nth-of-type(1):checked ~ .tab-panel:nth-child(1 of .tab-panel),
-  .tab-input:nth-of-type(2):checked ~ .tab-panel:nth-child(2 of .tab-panel) {
+  .tab-input:nth-of-type(1):checked ~ pre:nth-of-type(1),
+  .tab-input:nth-of-type(2):checked ~ pre:nth-of-type(2) {
     display: block;
   }
 
-  .tab-input:nth-of-type(1):checked ~ :is(.tab-labels, .tab-panel) label:nth-of-type(1),
-  .tab-input:nth-of-type(2):checked ~ :is(.tab-labels, .tab-panel) label:nth-of-type(2) {
+  .tab-input:nth-of-type(1):checked ~ .code-bar label:nth-of-type(1),
+  .tab-input:nth-of-type(2):checked ~ .code-bar label:nth-of-type(2) {
     color: var(--color-code-fg);
     text-decoration: underline;
     text-underline-offset: 0.35em;
@@ -461,11 +415,5 @@
       position-area: block-end span-inline-end;
       position-try-fallbacks: flip-block, flip-inline;
     }
-  }
-
-  .callout {
-    margin-block: var(--space-ml);
-    padding-inline-start: var(--space-m);
-    border-inline-start: 2px solid var(--color-line);
   }
 }

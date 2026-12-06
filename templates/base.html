@@ -1,7 +1,3 @@
-{% set tokens_hash = get_hash(path="static/css/tokens.css", sha_type=256) | truncate(length=10, end="") -%}
-{% set site_css_hash = get_hash(path="static/css/site.css", sha_type=256) | truncate(length=10, end="") -%}
-{% set js_hash = get_hash(path="static/js/site.js", sha_type=256) | truncate(length=10, end="") -%}
-{% set og_hash = get_hash(path="static/og.png", sha_type=256) | truncate(length=10, end="") -%}
 <!doctype html>
 <html lang="en">
 <head>
@@ -16,7 +12,7 @@
   <meta property="og:title" content="{% block og_title %}hari{% endblock %}">
   <meta property="og:description" content="{% block og_description %}Harivansh Rathi — compilers, systems, and software.{% endblock %}">
   <meta property="og:url" content="{{ current_url | default(value=config.base_url ~ '/') }}">
-  <meta property="og:image" content="{{ config.base_url }}/og.png?h={{ og_hash }}">
+  <meta property="og:image" content="{{ get_url(path="og.png", cachebust=true) }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="hari">
@@ -25,11 +21,11 @@
   {% block extra_meta %}{% endblock %}
   <link rel="preload" href="/fonts/SuisseIntl-Light.woff2" as="font" type="font/woff2" crossorigin="anonymous">
   <link rel="preload" href="/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-  <link rel="stylesheet" href="/css/tokens.css?h={{ tokens_hash }}">
-  <link rel="stylesheet" href="/css/site.css?h={{ site_css_hash }}">
+  <link rel="stylesheet" href="{{ get_url(path="css/tokens.css", cachebust=true) }}">
+  <link rel="stylesheet" href="{{ get_url(path="css/site.css", cachebust=true) }}">
   {% block extra_css %}{% endblock %}
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
-  <script defer src="/js/site.js?h={{ js_hash }}"></script>
+  <script defer src="{{ get_url(path="js/site.js", cachebust=true) }}"></script>
 </head>
 <body>
   <a class="skip-link bare" href="#main">Skip to content</a>

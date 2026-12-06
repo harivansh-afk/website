@@ -1,0 +1,37 @@
+{% component tabs(names) %}
+{%- set group = names | join(sep="-") | slugify -%}
+<div class="code code-tabs">
+{%- for name in names %}
+<input type="radio" class="tab-input" name="{{ group }}" id="{{ group }}-{{ loop.index }}"{% if loop.first %} checked{% endif %}>
+{%- endfor %}
+<div class="code-bar"><span class="tab-labels">{% for name in names %}<label for="{{ group }}-{{ loop.index }}">{{ name }}</label>{% endfor %}</span><button type="button" class="code-copy" data-copy>copy</button></div>
+
+{{ body | safe }}
+
+</div>
+{%- endcomponent tabs %}
+
+{% component term(text, def) %}
+{%- set id = text | slugify -%}
+<button type="button" class="term" popovertarget="term-{{ id }}">{{ text }}</button><span id="term-{{ id }}" class="term-pop" popover>{{ def }}</span>
+{%- endcomponent term %}
+
+{% component photo(src, alt, @page) %}
+{%- set meta = get_image_metadata(path=page.colocated_path ~ src) -%}
+<figure>
+  <img src="{{ src }}" width="{{ meta.width }}" height="{{ meta.height }}" alt="{{ alt }}" loading="lazy" decoding="async">
+</figure>
+{%- endcomponent photo %}
+
+{% component diagram(name, label, alt, caption="", @page) %}
+{%- set src = "generated/diagrams/" ~ page.slug ~ "/" ~ name ~ ".svg" -%}
+{%- set meta = get_image_metadata(path=src) -%}
+<figure>
+  <div class="diagram-scroll" role="region" aria-label="{{ label }}">
+    <img src="/{{ src }}" width="{{ meta.width }}" height="{{ meta.height }}" alt="{{ alt }}" loading="lazy" decoding="async">
+  </div>
+  {%- if caption %}
+  <figcaption>{{ caption | safe }}</figcaption>
+  {%- endif %}
+</figure>
+{%- endcomponent diagram %}

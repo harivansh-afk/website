@@ -2,10 +2,6 @@
 title = "deterministic state machines"
 date = 2026-09-15
 description = "I've been moving more of my code into deterministic state machines."
-
-[extra]
-published = "September 2026"
-seed = 9528
 +++
 
 Say I want to reproduce a buggy state in my application. I have my component's initial state and the inputs it was given. 
@@ -17,12 +13,12 @@ Consider a request we want to retry after ten seconds if we're still waiting for
 
 I separate the retry logic from those operations by having the caller supply the time and any replies. The request keeps its deadline and completion flag, so it can decide whether another attempt is due. <mark>If it needs to retry, it returns a `Send` action and the caller sends the request.</mark> The caller can use async to wait for the socket, while the request's methods finish updating its fields before the next input is handled. This is the [Sans I/O](https://sans-io.readthedocs.io/how-to-sans-io.html) pattern used in protocol libraries.
 
-<figure>
-  <div class="diagram-scroll" role="region" aria-label="I/O and request state">
-    <img src="/generated/diagrams/sans-io/request-boundary.svg" width="779" height="153" alt="The caller reads the clock and socket, then calls tick(now) or on_reply(). Request owns its state and returns Send or Complete actions for the caller to perform." loading="lazy" decoding="async">
-  </div>
-  <figcaption>If <code>tick(now)</code> returns <code>Send</code>, the caller sends the request. When a reply arrives, it calls <code>on_reply()</code>.</figcaption>
-</figure>
+{{ <diagram
+  name="request-boundary"
+  label="I/O and request state"
+  alt="The caller reads the clock and socket, then calls tick(now) or on_reply(). Request owns its state and returns Send or Complete actions for the caller to perform."
+  caption="If <code>tick(now)</code> returns <code>Send</code>, the caller sends the request. When a reply arrives, it calls <code>on_reply()</code>."
+/> }}
 
 ## State transitions
 
@@ -62,12 +58,12 @@ If a failed socket write should change the retry deadline, the caller would pass
 
 A test can deliver the reply before checking the deadline, or call `tick` at the deadline before delivering the reply. Both cases exercise the same implementation without opening a socket or waiting for a timeout.
 
-<figure>
-  <div class="diagram-scroll" role="region" aria-label="Reply and timeout delivery orders">
-    <img src="/generated/diagrams/sans-io/retry-order.svg" width="676" height="398" alt="Both histories start with request 7 pending. Reply then tick at ten seconds returns Complete then no action. Tick at ten seconds then reply returns Send then Complete. Both complete once, but only the second ordering requests a retry." loading="lazy" decoding="async">
-  </div>
-  <figcaption>Processing the reply before <code>tick(10s)</code> prevents a <code>Send</code> action.</figcaption>
-</figure>
+{{ <diagram
+  name="retry-order"
+  label="Reply and timeout delivery orders"
+  alt="Both histories start with request 7 pending. Reply then tick at ten seconds returns Complete then no action. Tick at ten seconds then reply returns Send then Complete. Both complete once, but only the second ordering requests a retry."
+  caption="Processing the reply before <code>tick(10s)</code> prevents a <code>Send</code> action."
+/> }}
 
 Here, `pending_request()` constructs that initial state, with the first retry due at ten seconds.
 

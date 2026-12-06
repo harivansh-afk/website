@@ -3,13 +3,9 @@
   const HOVER = matchMedia("(hover: hover)");
 
   function initHit() {
-    const send = () => {
-      const url = `/counter/hit?p=${encodeURIComponent(location.pathname)}&e=1`;
-      if (navigator.sendBeacon?.(url)) return;
-      fetch(url, { method: "POST", credentials: "same-origin", keepalive: true }).catch(() => {});
-    };
-    if (document.readyState === "complete") send();
-    else addEventListener("load", send, { once: true });
+    const send = () => navigator.sendBeacon(`/counter/hit?p=${encodeURIComponent(location.pathname)}&e=1`);
+    if (document.prerendering) document.addEventListener("prerenderingchange", send, { once: true });
+    else send();
   }
 
   function initSignature() {
@@ -25,22 +21,17 @@
   }
 
   function initViews() {
-    const targets = [...document.querySelectorAll("[data-views]")];
+    const targets = document.querySelectorAll("[data-views]");
     if (!targets.length) return;
-    const render = (views) => {
-      for (const el of targets) {
-        const seed = Number(el.dataset.seed || 0);
-        const hits = views[el.dataset.views];
-        if (!seed && typeof hits !== "number") continue;
-        const count = seed + (typeof hits === "number" ? hits : 0);
-        const label = count === 1 ? "view" : "views";
-        el.textContent = `${count.toLocaleString("en-US")} ${label}`;
-      }
-    };
     fetch("/views.json")
-      .then((res) => (res.ok ? res.json() : Promise.reject()))
-      .then((data) => render(data.views ?? {}))
-      .catch(() => render({}));
+      .then((res) => res.json())
+      .then(({ views }) => {
+        for (const el of targets) {
+          const count = views[el.dataset.views];
+          if (count) el.textContent = `${count.toLocaleString("en-US")} ${count === 1 ? "view" : "views"}`;
+        }
+      })
+      .catch(() => {});
   }
 
   function initWho() {
@@ -279,9 +270,8 @@
       wrap.className = "code";
       const bar = document.createElement("div");
       bar.className = "code-bar";
-      const labels = pre.closest(".code-tabs")?.querySelector(".tab-labels");
-      const title = labels ? labels.cloneNode(true) : document.createElement("span");
-      if (!labels) title.textContent = name;
+      const title = document.createElement("span");
+      title.textContent = name;
       const copy = document.createElement("button");
       copy.type = "button";
       copy.className = "code-copy";
@@ -291,7 +281,6 @@
       pre.replaceWith(wrap);
       wrap.append(bar, pre);
     }
-    for (const row of article.querySelectorAll(".code-tabs > .tab-labels")) row.remove();
   }
 
   function initScrollSpy(article) {
@@ -320,10 +309,10 @@
   }
 
   async function copyCode(button) {
-    const pre = button.closest(".code")?.querySelector("pre");
-    if (!pre) return;
+    const pre = [...button.closest(".code").querySelectorAll("pre")].find((el) => el.checkVisibility()).cloneNode(true);
+    for (const number of pre.querySelectorAll(".giallo-ln")) number.remove();
     try {
-      await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ""));
+      await navigator.clipboard.writeText(pre.textContent.replace(/\n$/, ""));
       button.textContent = "copied";
     } catch {
       button.textContent = "failed";

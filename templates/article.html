@@ -7,8 +7,7 @@
 {% block og_type %}article{% endblock %}
 
 {% block extra_css %}
-{% set writing_css_hash = get_hash(path="static/css/writing.css", sha_type=256) | truncate(length=10, end="") -%}
-<link rel="stylesheet" href="/css/writing.css?h={{ writing_css_hash }}">
+<link rel="stylesheet" href="{{ get_url(path="css/writing.css", cachebust=true) }}">
 <link rel="stylesheet" href="/giallo-dark.css" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/giallo-light.css" media="(prefers-color-scheme: light)">
 {% endblock %}
@@ -20,9 +19,9 @@
       <header>
         <h1>{{ page.title }}</h1>
         <p class="article-meta">
-          <span>{{ page.extra.published }}</span>
+          <span>{{ page.date | date(format="%B %Y") }}</span>
           <span>~{{ page.reading_time }} min read</span>
-          <span data-views="{{ page.path }}" data-seed="{{ page.extra.seed | default(value=0) }}"></span>
+          <span data-views="{{ page.path }}"></span>
         </p>
       </header>
       {{ page.content | safe }}

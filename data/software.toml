@@ -2,8 +2,6 @@
 name = "mixbridge"
 href = "https://mixbridge.app/ios"
 note = "a beautiful listening experience"
-w = 590
-h = 1280
 phone = true
 clip = true
 
@@ -11,8 +9,6 @@ clip = true
 name = "touchtips"
 href = "https://touchtips.app/ios"
 note = "never forget when where and who you met"
-w = 1280
-h = 720
 clip = true
 sound = true
 
@@ -21,23 +17,17 @@ name = "einstein"
 href = "https://www.cnet.com/tech/services-and-software/companion-einstein-ai-tool/"
 note = "ai that does your homework"
 status = "cease and desisted :("
-w = 640
-h = 400
 
 [[items]]
 name = "draw"
 href = "https://github.com/harivansh-afk/draw"
 note = "self-hosted excalidraw with real-time collaboration"
-w = 1280
-h = 536
 clip = true
 
 [[items]]
 name = "roomcast"
 href = "https://github.com/harivansh-afk/roomcast"
 note = "play any movie, tv-show or music video under the sun"
-w = 720
-h = 1280
 phone = true
 clip = true
 
@@ -46,8 +36,6 @@ name = "mux"
 href = "https://github.com/harivansh-afk/mux"
 note = "a stateless, host-agnostic, macos-native terminal multiplexing client for libghostty"
 status = "no longer maintained"
-w = 1184
-h = 780
 clip = true
 
 [[items]]
@@ -55,16 +43,12 @@ name = "deskctl"
 href = "https://deskctl.dev"
 note = "non-interactive x11 cli for agents"
 status = "no longer maintained"
-w = 1280
-h = 652
 clip = true
 
 [[items]]
 name = "nap"
 href = "https://github.com/harivansh-afk/nap"
 note = "extend your mac's display to a linux machine's monitor (realtime)"
-w = 360
-h = 640
 phone = true
 clip = true
 
@@ -73,16 +57,12 @@ name = "betternas"
 href = "https://betternas.com"
 note = "macos-native filesystem admin over http"
 status = "no longer maintained"
-w = 1280
-h = 800
 clip = true
 
 [[items]]
 name = "pierrejo"
 href = "https://github.com/harivansh-afk/pierrejo"
 note = "beautiful and instantaneous diff viewing for forgejo"
-w = 1280
-h = 894
 clip = true
 
 [[items]]
@@ -90,6 +70,4 @@ name = "agentcomputer"
 href = "https://github.com/AgentComputerAI"
 note = "isolated cloud computers for ai-agents"
 status = "no longer maintained"
-w = 1280
-h = 782
 clip = true
