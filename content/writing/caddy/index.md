@@ -110,6 +110,12 @@ Introducing [`share`](https://gist.github.com/harivansh-afk/692299c86d8c2bb826e7
 
 The entire server just turns into a single systemd unit running a caddy server that has read-only access to my root filesystem. You can run it with nix using something like this:
 
+<div class="code-tabs">
+<input type="radio" class="tab-input" name="tabs-0" id="tabs-0-0" checked>
+<input type="radio" class="tab-input" name="tabs-0" id="tabs-0-1">
+<div class="tab-labels"><label for="tabs-0-0">share.nix</label><label for="tabs-0-1">Caddyfile</label></div>
+<div class="tab-panel">
+
 ```nix,linenos,name=share.nix
 systemd.services.share = {
   wantedBy = [ "multi-user.target" ];
@@ -125,9 +131,10 @@ systemd.services.share = {
 };
 ```
 
-and the caddyfile it runs:
+</div>
+<div class="tab-panel">
 
-```text,name=Caddyfile
+```text,linenos,name=Caddyfile
 http://:39474 {
 	bind 127.0.0.1
 	root * /var/lib/share
@@ -145,6 +152,9 @@ http://:39474 {
 	respond 404
 }
 ```
+
+</div>
+</div>
 
 the expiry time lives in the url itself. caddy pulls it out with a regex and returns a 410 once it's passed. no database, no cron.
 
