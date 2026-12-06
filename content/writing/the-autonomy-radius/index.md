@@ -1,7 +1,6 @@
 +++
 title = "the autonomy radius"
 date = 2026-09-01
-description = "how long can i extend an agent's leash before it needs me to provide feedback?"
 +++
 
 Adapted from my talk at the [YC AI unconference](https://x.com/dexhorthy/status/2084319444361503157), August 2026.

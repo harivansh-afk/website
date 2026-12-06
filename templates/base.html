@@ -1,14 +1,11 @@
 {%- if page is defined -%}
   {%- set title = page.title -%}
-  {%- set desc = page.description | default(value="") -%}
   {%- set noindex = false -%}
 {%- elif section is defined -%}
   {%- set title = section.title -%}
-  {%- set desc = section.description | default(value="") -%}
   {%- set noindex = section.extra.noindex | default(value=false) -%}
 {%- else -%}
   {%- set title = "404" -%}
-  {%- set desc = "" -%}
   {%- set noindex = true -%}
 {%- endif -%}
 {%- set path = current_path | default(value="") -%}
@@ -18,18 +15,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }}</title>
-  {%- if desc %}
-  <meta name="description" content="{{ desc }}">
-  {%- endif %}
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   {%- if current_url is defined and not noindex %}
   <link rel="canonical" href="{{ current_url }}">
-  <meta property="og:title" content="{{ title }}">
-  {%- if desc %}
-  <meta property="og:description" content="{{ desc }}">
+  {%- if page is defined %}
+  <meta property="og:type" content="article">
   {%- endif %}
+  <meta property="og:title" content="{{ title }}">
   <meta property="og:url" content="{{ current_url }}">
   <meta property="og:image" content="{{ get_url(path="og.png", cachebust=true) }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   {%- endif %}
   {%- if noindex %}

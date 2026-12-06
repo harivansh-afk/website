@@ -1,6 +1,5 @@
 +++
 title = "writing"
-description = "on systems, agents and life"
 template = "writing.html"
 page_template = "article.html"
 sort_by = "date"

@@ -1,7 +1,6 @@
 +++
 title = "core principles"
 date = 2025-05-01
-description = "As someone in pursuit of an extraordinary life, I live by some core principles adapted from the behavior of my grandparents."
 +++
 
 1. Think for yourself, never conform to general opinion. Your mind is all you have.

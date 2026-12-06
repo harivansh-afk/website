@@ -13,7 +13,7 @@
       <p class="article-meta">
         <span>{{ page.date | date(format="%B %Y") }}</span>
         <span>~{{ page.reading_time }} min read</span>
-        <span data-views="{{ page.path }}"></span>
+        <span data-views="{{ page.path }}">- views</span>
       </p>
     </header>
     {% if page.toc | length > 0 %}

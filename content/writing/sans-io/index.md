@@ -1,7 +1,6 @@
 +++
 title = "deterministic state machines"
 date = 2026-09-15
-description = "I've been moving more of my code into deterministic state machines."
 +++
 
 Say I want to reproduce a buggy state in my application. I have my component's initial state and the inputs it was given. 

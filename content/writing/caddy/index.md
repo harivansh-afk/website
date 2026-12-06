@@ -1,7 +1,6 @@
 +++
 title = "caddy is cool"
 date = 2026-12-05
-description = "i've been using caddy for the better part of a year now."
 +++
 
 i've been using [caddy](https://caddyserver.com) for the better part of a year now. i never REALLY knew how it worked if i'm being honest.
