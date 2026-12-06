@@ -9,6 +9,8 @@ published = "December 2026"
 
 i've been using [caddy](https://caddyserver.com) for the better part of a year now. i never REALLY knew how it worked if i'm being honest.
 
+i wanna dive into some of the cool things i learned about caddy and how it replaced a 12k LOC project that i had built a couple months ago
+
 i first learned about it when i bought a [dgx spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/) and started building the first version of my homelab. i asked claude how i could deploy my website from my spark instead of having it on vercel. it set up a quick [Caddyfile](https://caddyserver.com/docs/caddyfile) and used something called an '[ACME](https://datatracker.ietf.org/doc/html/rfc8555) certificate' + a [tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) into cloudflare so it should serve the website to my domain
 
 it did the job pretty well. i had some issues with let's encrypt's rate limits which i dealt with later on again, using claude.
@@ -16,8 +18,6 @@ it did the job pretty well. i had some issues with let's encrypt's rate limits w
 I recently decided to stop using claude for my [nix](https://nixos.org/guides/how-nix-works/) repo (my dotfiles which control my homelab - mac server, spark and my personal macbook pro). I spent about 2 full days rewriting the repo from scratch and removed more than half of my claude slop dotfiles to get it to a point of human readability and maintainability.
 
 This was a really fun exercise and i learned a lot about the tools i use every day such as nix, [nixos](https://nixos.org), [tailscale](https://tailscale.com), [neovim](https://neovim.io) and caddy.
-
-i wanna dive into some of the cool things i learned about caddy and how it replaced a 12k LOC project that i had built a couple months ago
 
 ## what is caddy?
 
