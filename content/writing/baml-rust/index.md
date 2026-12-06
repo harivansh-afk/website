@@ -22,37 +22,37 @@ We wrote a new backend for the BAML compiler that lets us compile all BAML code 
   </thead>
   <tbody>
     <tr>
-      <td><button type="button" class="term" popovertarget="term-0">nested loops 500×500</button></td>
+      <td><button type="button" class="term" popovertarget="term-0" interestfor="term-0">nested loops 500×500</button></td>
       <td class="num">12.61 ms</td>
       <td class="num">0.38 ms</td>
       <td class="num"><mark>33.6×</mark></td>
     </tr>
     <tr>
-      <td><button type="button" class="term" popovertarget="term-1">tree walk, 262k nodes</button></td>
+      <td><button type="button" class="term" popovertarget="term-1" interestfor="term-1">tree walk, 262k nodes</button></td>
       <td class="num">892 ms</td>
       <td class="num">35.8 ms</td>
       <td class="num"><mark>24.9×</mark></td>
     </tr>
     <tr>
-      <td><button type="button" class="term" popovertarget="term-2">array traversal 8k</button></td>
+      <td><button type="button" class="term" popovertarget="term-2" interestfor="term-2">array traversal 8k</button></td>
       <td class="num">10.33 ms</td>
       <td class="num">0.86 ms</td>
       <td class="num"><mark>12.0×</mark></td>
     </tr>
     <tr>
-      <td><button type="button" class="term" popovertarget="term-3">1M function calls</button></td>
+      <td><button type="button" class="term" popovertarget="term-3" interestfor="term-3">1M function calls</button></td>
       <td class="num">80.5 ms</td>
       <td class="num">8.1 ms</td>
       <td class="num"><mark>9.9×</mark></td>
     </tr>
     <tr>
-      <td><button type="button" class="term" popovertarget="term-4">Richards scheduler</button></td>
+      <td><button type="button" class="term" popovertarget="term-4" interestfor="term-4">Richards scheduler</button></td>
       <td class="num">578 ms</td>
       <td class="num">114 ms</td>
       <td class="num"><mark>5.1×</mark></td>
     </tr>
     <tr>
-      <td><button type="button" class="term" popovertarget="term-5">agent loop, 300 conversations</button></td>
+      <td><button type="button" class="term" popovertarget="term-5" interestfor="term-5">agent loop, 300 conversations</button></td>
       <td class="num">129 ms</td>
       <td class="num">87 ms</td>
       <td class="num"><mark>1.5×</mark></td>
@@ -158,7 +158,7 @@ fn user.sum(xs: int[]) -> int {
 
 Note that the arrow from `bb5` back to `bb1` is the only jump that goes backwards.
 
-The naive approach is a loop around a match, with one arm per basic block. This technically works, but LLVM can't reliably find and optimize the loops inside the match. It can't <button type="button" class="term" popovertarget="term-6">vectorize</button> the loop or <button type="button" class="term" popovertarget="term-7">hoist</button> work out of it, so it's pretty slow at runtime.
+The naive approach is a loop around a match, with one arm per basic block. This technically works, but LLVM can't reliably find and optimize the loops inside the match. It can't <button type="button" class="term" popovertarget="term-6" interestfor="term-6">vectorize</button> the loop or <button type="button" class="term" popovertarget="term-7" interestfor="term-7">hoist</button> work out of it, so it's pretty slow at runtime.
 
 ```rust,linenos,name=naive.rs
 let mut block = 0;
@@ -175,7 +175,7 @@ loop {
 }
 ```
 
-We can turn every back edge into a loop and every forward jump into a `break 'label`. This only works if every loop has exactly one entry point (otherwise it's <button type="button" class="term" popovertarget="term-8">irreducible control flow</button>). After a sweep of ~15k BAML functions, we found no exceptions to this. We did not formally verify this finding, so instead we get around it with two rules:
+We can turn every back edge into a loop and every forward jump into a `break 'label`. This only works if every loop has exactly one entry point (otherwise it's <button type="button" class="term" popovertarget="term-8" interestfor="term-8">irreducible control flow</button>). After a sweep of ~15k BAML functions, we found no exceptions to this. We did not formally verify this finding, so instead we get around it with two rules:
 
 1. the only jump allowed to go backwards is a loop jumping to its own header
 2. the only way into a loop is through that same header
@@ -223,7 +223,7 @@ Functions that never suspend pay almost nothing. A suspended task occupies ~3.7 
 
 ## Garbage collection
 
-BAML's GC is a <button type="button" class="term" popovertarget="term-9">generational</button>, <button type="button" class="term" popovertarget="term-10">stop-the-world</button> <button type="button" class="term" popovertarget="term-11">copying</button> collector. When it runs, every VM is stopped and the live objects (anything still reachable) in the generation being collected are copied into an older one. The source generation is then wiped by the collector.
+BAML's GC is a <button type="button" class="term" popovertarget="term-9" interestfor="term-9">generational</button>, <button type="button" class="term" popovertarget="term-10" interestfor="term-10">stop-the-world</button> <button type="button" class="term" popovertarget="term-11" interestfor="term-11">copying</button> collector. When it runs, every VM is stopped and the live objects (anything still reachable) in the generation being collected are copied into an older one. The source generation is then wiped by the collector.
 
 Since every live object moves to a new address, every pointer to it has to be updated. The interpreter can do this since all of its pointers live in VM frame slots, but Rust doesn't expose the pointers a compiled function holds in its locals/registers.
 
