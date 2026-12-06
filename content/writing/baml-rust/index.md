@@ -1,10 +1,10 @@
 +++
 title = "compiling BAML to Rust"
 date = 2026-11-01
-description = "We wrote a new backend for the BAML compiler that lets us compile all BAML code into Rust."
+description = "I wrote a new backend for the BAML compiler that lets you compile all BAML code into Rust."
 +++
 
-We wrote a new backend for the BAML compiler that lets us compile all BAML code into Rust. On average the compiled code runs <mark>~3.5x</mark> faster than our interpreter, and up to <mark>34x</mark> faster on tight loops.
+I wrote a new backend for the BAML compiler that lets you compile all BAML code into Rust. On average the compiled code runs <mark>~3.5x</mark> faster than our interpreter, and up to <mark>34x</mark> faster on tight loops.
 
 <div class="table-scroll" role="region" aria-label="benchmark results">
 <table>
