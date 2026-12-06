@@ -1,27 +1,8 @@
-// everything i've built, in one place. /software draws the entries that have
-// a `canvas` placement as the canvas, in this order; /developer lists every
-// entry under its `group`.
-//
-// an entry: `name`, `href`, a one-line `note`, `status` (null while it still
-// runs, else how it ended) and `lang`, its main language. `repo` is the source when `href` is a
-// product page. `canvas` places it on the 24-column canvas: `col` (grid
-// columns; tools/grid.mjs edits them on the page), `drop` (rem from the row above), `x` (an optional sideways
-// nudge in rem, for less than a column), and the poster's `w` x `h`
-// (static/software/<name>.webp). `clip` plays static/previews/<name>.mp4 on
-// hover; `sound` makes it a film in a plain player instead; `phone` gives a phone recording a narrower frame with an iphone's corners
 const GIT = "https://github.com/harivansh-afk";
-
-export const groups = {
-  software: "things people use",
-  tools: "for my own workflow",
-  experiments: "built to learn, or to see if it works",
-};
 
 export const software = [
   {
     name: "mixbridge",
-    lang: "swift",
-    group: "software",
     href: "https://mixbridge.app/ios",
     note: "a beautiful listening experience",
     status: null,
@@ -30,8 +11,6 @@ export const software = [
   },
   {
     name: "touchtips",
-    lang: "swift",
-    group: "software",
     href: "https://touchtips.app/ios",
     note: "never forget when where and who you met",
     status: null,
@@ -40,7 +19,6 @@ export const software = [
   },
   {
     name: "einstein",
-    group: "software",
     href: "https://www.cnet.com/tech/services-and-software/companion-einstein-ai-tool/",
     note: "ai that does your homework",
     status: "cease and desisted :(",
@@ -49,8 +27,6 @@ export const software = [
   },
   {
     name: "draw",
-    lang: "go",
-    group: "software",
     href: `${GIT}/draw`,
     note: "self-hosted excalidraw with real-time collaboration",
     status: null,
@@ -59,8 +35,6 @@ export const software = [
   },
   {
     name: "roomcast",
-    lang: "python",
-    group: "software",
     href: `${GIT}/roomcast`,
     note: "play any movie, tv-show or music video under the sun",
     status: null,
@@ -69,8 +43,6 @@ export const software = [
   },
   {
     name: "mux",
-    lang: "rust",
-    group: "software",
     href: `${GIT}/mux`,
     note: "a stateless, host-agnostic, macos-native terminal multiplexing client for libghostty",
     status: "no longer maintained",
@@ -79,10 +51,7 @@ export const software = [
   },
   {
     name: "deskctl",
-    lang: "rust",
-    group: "software",
     href: "https://deskctl.dev",
-    repo: `${GIT}/deskctl`,
     note: "non-interactive x11 cli for agents",
     status: "no longer maintained",
     canvas: { col: "13 / span 10", drop: 0.5, w: 1280, h: 652, clip: true },
@@ -90,8 +59,6 @@ export const software = [
   },
   {
     name: "nap",
-    lang: "rust",
-    group: "software",
     href: `${GIT}/nap`,
     note: "extend your mac's display to a linux machine's monitor (realtime)",
     status: null,
@@ -100,10 +67,7 @@ export const software = [
   },
   {
     name: "betternas",
-    lang: "go",
-    group: "software",
     href: "https://betternas.com",
-    repo: `${GIT}/betterNAS`,
     note: "macos-native filesystem admin over http",
     status: "no longer maintained",
     canvas: { col: "4 / span 10", drop: -27.75, x: 3, w: 1280, h: 800, clip: true },
@@ -111,8 +75,6 @@ export const software = [
   },
   {
     name: "pierrejo",
-    lang: "javascript",
-    group: "software",
     href: `${GIT}/pierrejo`,
     note: "beautiful and instantaneous diff viewing for forgejo",
     status: null,
@@ -120,141 +82,11 @@ export const software = [
     alt: "",
   },
   {
-    name: "sharefs",
-    lang: "rust",
-    group: "software",
-    href: `${GIT}/sharefs`,
-    note: "share files seamlessly & securely",
-    status: null,
-  },
-  {
     name: "agentcomputer",
-    group: "software",
     href: "https://github.com/AgentComputerAI",
     note: "isolated cloud computers for ai-agents",
     status: "no longer maintained",
     canvas: { col: "14 / span 8", drop: -2.5, w: 1280, h: 782, clip: true },
     alt: "",
-  },
-  {
-    name: "airplay-at-the-crib",
-    lang: "swift",
-    group: "software",
-    href: `${GIT}/airplay-at-the-crib`,
-    note: "a workaround to airplay through modern subnet blockers on residential networks",
-    status: null,
-  },
-
-  {
-    name: "cozybox.nvim",
-    lang: "lua",
-    group: "tools",
-    href: `${GIT}/cozybox.nvim`,
-    note: "my neovim theme",
-    status: null,
-  },
-  {
-    name: "pr.nvim",
-    lang: "lua",
-    group: "tools",
-    href: `${GIT}/pr.nvim`,
-    note: "review pull requests in neovim.",
-    status: null,
-  },
-  {
-    name: "sketchybar-feed",
-    lang: "objective-c",
-    group: "tools",
-    href: `${GIT}/nix/src/branch/main/hosts/macbook/sketchybar-feed`,
-    note: "replace the macos menubar with something better",
-    status: null,
-  },
-  {
-    name: "linearjo",
-    lang: "typescript",
-    group: "tools",
-    href: `${GIT}/linearjo`,
-    note: "first-class linear integration for forgejo.",
-    status: null,
-  },
-  {
-    name: "sim",
-    lang: "typescript",
-    group: "tools",
-    href: `${GIT}/sim`,
-    note: "render markdown and html in the terminal.",
-    status: null,
-  },
-  {
-    name: "tmux-subagents",
-    lang: "shell",
-    group: "tools",
-    href: `${GIT}/tmux-subagents`,
-    note: "orchestrates cli subagents through tmux windows.",
-    status: null,
-  },
-
-  {
-    name: "cas",
-    lang: "rust",
-    group: "experiments",
-    href: `${GIT}/cas`,
-    note: "content-addressed storage for QEMU.",
-    status: null,
-  },
-  {
-    name: "jarvis",
-    lang: "go",
-    group: "experiments",
-    href: `${GIT}/jarvis`,
-    note: "yes.",
-    status: null,
-  },
-  {
-    name: "game-theory",
-    lang: "python",
-    group: "experiments",
-    href: `${GIT}/game-theory`,
-    note: "a personal game-theory decision tool, version zero. no llm in the loop, deliberately.",
-    status: null,
-  },
-  {
-    name: "llt",
-    lang: "svelte",
-    group: "experiments",
-    href: `${GIT}/llt`,
-    note: "prediction-market gateway.",
-    status: null,
-  },
-  {
-    name: "agentikube",
-    lang: "go",
-    group: "experiments",
-    href: `${GIT}/agentikube`,
-    note: "stateful kubernetes pods for ai agents.",
-    status: null,
-  },
-  {
-    name: "computer-runtime",
-    lang: "shell",
-    group: "experiments",
-    href: `${GIT}/computer-runtime`,
-    note: "a nix bootstrap for declarative agent deployments on agentcomputer.",
-    status: null,
-  },
-  {
-    name: "url-shortner",
-    lang: "python",
-    group: "experiments",
-    href: `${GIT}/url-shortner`,
-    note: "a distributed url shortener, written by hand to practice programming in a world of ai slop.",
-    status: null,
-  },
-  {
-    name: "distributed-systems",
-    group: "experiments",
-    href: `${GIT}/distributed-systems`,
-    note: "learning distributed systems through hands-on projects.",
-    status: null,
   },
 ];

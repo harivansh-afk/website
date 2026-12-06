@@ -1,6 +1,3 @@
-// cache busters for static/ media, which the CDN caches immutably: bump
-// VIDEO_V when the clips in static/previews/ are regenerated and POSTER_V when
-// the software posters in static/software/ are
 export const VIDEO_V = "20";
 export const POSTER_V = "2";
 

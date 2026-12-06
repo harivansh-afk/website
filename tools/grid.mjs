@@ -1,16 +1,3 @@
-// a 1:1 editor for the /software canvas: the built page (its exact css and
-// markup, scripts stripped, fonts inlined so it renders the same from a
-// file) with its 24 columns drawn over it and every piece draggable. it
-// prints each piece's `canvas` placement for src/lib/software.js.
-//
-//   ./build.sh && node tools/grid.mjs     writes grid.html (gitignored)
-//
-// drag a piece to move it: across snaps its start column, down sets its
-// drop (rem). drag either edge to resize it by columns (the cursor turns); the
-// other edge stays put. shift-drag across sets x (rem) instead. alt makes
-// any drag free (no snapping).
-// keys on the selected piece: ← → column, ↑ ↓ drop, shift+← → x,
-// [ ] span. g toggles the columns, h the panel.
 import { readFile, writeFile } from "node:fs/promises";
 
 const root = new URL("../", import.meta.url);
@@ -19,24 +6,20 @@ const html = await readFile(new URL("dist/software/index.html", root), "utf8");
 const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
 const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/)[1].replace(/<script[\s\S]*?<\/script>/g, "");
 
-// fonts can't load cross-origin from a file, so the faces this page shows go
-// in as data; the rest are dropped
 const EMBED = ["SuisseIntl-Light.woff2", "SuisseIntl-Medium.woff2", "DepartureMono-Regular.woff2"];
 const fonts = {};
 for (const f of EMBED) fonts[f] = (await readFile(new URL(`static/fonts/${f}`, root))).toString("base64");
 const pageCss = css.replace(/url\(\/fonts\/([^)?]+)[^)]*\)/g, (_, f) =>
   fonts[f] ? `url(data:font/woff2;base64,${fonts[f]})` : "url(about:blank)",
 );
-// images load fine cross-origin
 const pageBody = body.replace(/(src|srcset)="\//g, '$1="https://hari.cafe/').replace(/ loading="lazy"/g, "");
 
-const editor = /* html */ `
+const editor = `
 <style>
   .g-cols { position: absolute; pointer-events: none; z-index: 30; display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); }
   .g-cols div { border-inline: 1px solid rgb(255 70 70 / 0.5); }
   .g-cols div span { position: absolute; top: -1.4rem; font: 11px ui-monospace, monospace; color: rgb(255 120 120); }
   .g-off .g-cols { display: none }
-  /* nothing drawn on the pieces: the page looks as it does live */
   .canvas > .piece { cursor: grab; position: relative; pointer-events: auto }
   .g-edge { position: absolute; top: 0; bottom: 0; width: 14px; z-index: 32; cursor: ew-resize; }
   .g-edge.l { left: -7px } .g-edge.r { right: -7px }
@@ -70,7 +53,6 @@ const editor = /* html */ `
   const round = (v, step) => Math.round(v / step) * step;
   const fmt = (v) => +v.toFixed(3);
 
-  // the columns, laid over the canvas with its own gap
   const cols = document.createElement("div");
   cols.className = "g-cols";
   for (let i = 1; i <= 24; i++) cols.insertAdjacentHTML("beforeend", '<div style="position:relative"><span>' + i + "</span></div>");
@@ -112,7 +94,6 @@ const editor = /* html */ `
   function select(el) { pieces.forEach((e) => e.classList.toggle("g-sel", e === el)); sel = el; out(); }
   pieces.forEach(apply);
 
-  // links stay put
   canvas.addEventListener("click", (e) => e.target.closest("a") && e.preventDefault(), true);
 
   canvas.addEventListener("pointerdown", (e) => {
@@ -130,7 +111,6 @@ const editor = /* html */ `
       const free = m.altKey;
       if (edge === "r") p.span = Math.max(1, from.span + Math.round(dx / pitch));
       else if (edge === "l") {
-        // the right edge stays where it is
         const d = Math.min(from.span - 1, Math.max(1 - from.start, Math.round(dx / pitch)));
         p.start = from.start + d;
         p.span = from.span - d;

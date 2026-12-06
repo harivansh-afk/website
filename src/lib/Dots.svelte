@@ -1,14 +1,10 @@
 <script module>
-  // dot-matrix punctuation, after stallboerger.com's dotted glyphs: each mark
-  // is a small bitmap drawn as svg dots in currentColor. `#` is a dot; rows run
-  // top to bottom. `lift` raises the mark off the baseline, in em
   const GLYPHS = {
     lb: { rows: ["###", "#..", "#..", "#..", "#..", "#..", "#..", "###"], lift: -0.12 },
     rb: { rows: ["###", "..#", "..#", "..#", "..#", "..#", "..#", "###"], lift: -0.12 },
-    // a dotted ‹, before "writing" when inside a thought
     back: { rows: ["..#", ".#.", "#..", ".#.", "..#"], lift: -0.19 },
   };
-  const PITCH = 0.115; // em between dot centres
+  const PITCH = 0.115;
 
   const DOTS = Object.fromEntries(
     Object.entries(GLYPHS).map(([name, { rows }]) => [
@@ -19,7 +15,6 @@
 </script>
 
 <script>
-  // `label` is read out in place of the mark; without one the mark is decoration
   let { glyph, label } = $props();
 
   const g = $derived(GLYPHS[glyph]);

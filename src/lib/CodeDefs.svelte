@@ -1,11 +1,4 @@
 <script>
-  // code definitions: hover (or focus) a name in a code block, get its
-  // definition the way an editor shows it. The markup is built at prerender by
-  // #lib/highlight.server.js: names are `[data-def=key]` spans and each block
-  // carries `<template data-def-key=key>` popover content. On touch screens a
-  // tap toggles the popover and a tap elsewhere closes it. `#def=<key>` pins
-  // one open for screenshots. Hover vs tap is decided per pointer event, so
-  // hybrid devices get both.
   import { onMount } from "svelte";
   import { afterNavigate } from "$app/navigation";
 
@@ -13,12 +6,12 @@
   const GAP = 4;
   const EDGE = 12;
 
-  let pop = $state(); // the popover element
+  let pop = $state();
   let enabled = $state(false);
   let visible = $state(false);
-  let passive = $state(false); // opened by mouse hover: ignore the pointer
-  let anchor = null; // the name the popover belongs to
-  let pointer = "mouse"; // type of the last pointer: mice hover, touch and pens tap
+  let passive = $state(false);
+  let anchor = null;
+  let pointer = "mouse";
   let pinned = false;
   let lingerTimer = 0;
 
@@ -37,8 +30,6 @@
     lingerTimer = setTimeout(hide, LINGER_MS);
   }
 
-  // Below the name, flipped above when it does not fit, clamped to the viewport.
-  // The popover is fixed at the layout root, so code-block scrolling cannot clip it.
   function place(el) {
     const p = pop.getBoundingClientRect();
     const r = el.getBoundingClientRect();
@@ -58,7 +49,6 @@
     anchor?.removeAttribute("aria-describedby");
     anchor = el;
     pop.replaceChildren(tpl.content.cloneNode(true));
-    // match the code the name sits in, whatever size that block renders at
     pop.style.fontSize = getComputedStyle(el).fontSize;
     el.setAttribute("aria-describedby", "code-def");
     visible = true;
@@ -68,8 +58,6 @@
   const target = (e) => e.target.closest?.("[data-def]");
   const inPop = (node) => node && pop?.contains(node);
 
-  // A mouse-opened popover is click-through: the pointer passes over it to
-  // the code underneath, and leaving the name closes it.
   function over(e) {
     if (e.pointerType !== "mouse") return;
     const el = target(e);
@@ -121,7 +109,6 @@
     if (!pinned && anchor) hide();
   }
 
-  // the first load is an "enter" navigation; closing then would drop a #def= pin
   afterNavigate(({ type }) => type !== "enter" && hide());
 
   onMount(() => {
@@ -143,7 +130,6 @@
   });
 </script>
 
-<!-- capture: a code block's own horizontal scroll does not bubble -->
 <svelte:window onscrollcapture={scrolled} onresize={scrolled} />
 <svelte:document
   onpointerover={enabled ? over : undefined}
@@ -155,5 +141,4 @@
   onkeydown={enabled ? keydown : undefined}
 />
 
-<!-- always rendered (empty and hidden) so a #def= pin can fill it during onMount -->
 <div id="code-def" class="def-pop" class:on={visible} class:passive role="tooltip" bind:this={pop}></div>

@@ -1,11 +1,4 @@
 <script>
-  // one piece of the software canvas (a catalog entry, see software.js): a
-  // full-colour poster (the clip's first frame) that plays its clip while
-  // hovered or focused. the clip fetches on hover only and is dropped when
-  // the pointer leaves. the name links out; the poster zooms (`onzoom`,
-  // see Zoom.svelte), playing the clip big. a `sound` clip is a film: a
-  // play button on the poster, and the zoom plays it with the browser's
-  // own player
   import { POSTER_V, clipSrc } from "#lib/media.js";
 
   let { piece, onzoom } = $props();
@@ -73,9 +66,6 @@
 </figure>
 
 <style>
-  /* only what's drawn takes the pointer: the poster and the caption's text.
-     a piece's box spans its columns and can reach over a neighbour (a
-     negative drop), and its empty parts mustn't steal that one's hover */
   .piece {
     margin: 0;
     min-width: 0;
@@ -85,9 +75,6 @@
   figcaption > :is(a, span) {
     pointer-events: auto;
   }
-  /* every piece is the same kind of window: one corner radius (phones get
-     an iphone's), and a hairline inside the edge so dark posters keep their
-     frame on the page */
   .frame {
     position: relative;
     display: block;
@@ -110,10 +97,6 @@
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 12%, transparent);
     pointer-events: none;
   }
-  /* a phone recording is narrower (--fw, the frame's share of the piece)
-     and gets an iphone's corners: the screen's radius as a share of its
-     width and height. its caption steps in past the curve, so it sits under
-     the screen's straight edge rather than its rounded corner */
   .phone {
     --fw: 62%;
   }
@@ -124,7 +107,6 @@
   .phone figcaption {
     padding-left: calc(var(--fw) * 0.07);
   }
-  /* a dark disc with a triangle cut from borders, on the poster's middle */
   .play {
     position: absolute;
     top: 50%;
@@ -167,8 +149,6 @@
   .frame video.on {
     opacity: 1;
   }
-  /* name and status share a line while they fit; on a narrow piece the
-     status wraps under the name instead of colliding with it */
   figcaption {
     display: flex;
     flex-wrap: wrap;
@@ -179,7 +159,6 @@
   figcaption .fig {
     margin-left: auto;
   }
-  /* the note always starts its own line, at its own measure */
   .break {
     flex-basis: 100%;
     height: 0;

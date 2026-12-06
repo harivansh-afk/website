@@ -1,9 +1,3 @@
-// Shiki themes for code blocks: cozybox, the Neovim colorscheme
-// (github.com/harivansh-afk/cozybox.nvim), dark. Colors are the
-// plugin's resolved palette; scope roles follow its treesitter links for Rust
-// (nvim-treesitter's rust highlights.scm). TextMate scopes cannot tell some of
-// those captures apart, so `cozyboxTransformer` repaints them from context.
-
 const PALETTE = {
   bg: "#101010",
   fg1: "#ebdbb2",
@@ -18,21 +12,19 @@ const PALETTE = {
   orange: "#fe8019",
 };
 
-// role -> [palette color, font style]; the nvim group each one stands for is
-// noted where it isn't obvious
 const ROLES = {
-  plain: ["fg1"], // @variable, @variable.parameter, @module, Operator
-  punct: ["fg3"], // Delimiter
+  plain: ["fg1"],
+  punct: ["fg3"],
   comment: ["gray", "italic"],
   string: ["green", "italic"],
   keyword: ["red"],
-  import: ["aqua"], // @keyword.import (use, mod)
-  macro: ["aqua"], // Macro, PreProc (attributes, lifetimes)
-  func: ["blue", "bold"], // Function
+  import: ["aqua"],
+  macro: ["aqua"],
+  func: ["blue", "bold"],
   type: ["yellow"],
-  constant: ["purple"], // Constant, Number, Boolean, Character
-  special: ["orange"], // Special: self, Some/None/Ok/Err, escapes, `_`
-  member: ["blue"], // @variable.member, @property
+  constant: ["purple"],
+  special: ["orange"],
+  member: ["blue"],
 };
 
 const SCOPES = [
@@ -70,20 +62,11 @@ const paintOf = (role) => ({ color: PALETTE[ROLES[role][0]], fontStyle: FONT_STY
 const signature = (t) => `${t.color?.toLowerCase()}|${t.fontStyle}`;
 const ROLE_OF = new Map(Object.keys(ROLES).map((role) => [signature(paintOf(role)), role]));
 
-// Words treesitter captures differently from the TextMate scopes they get.
 const WORDS = { mod: "import", move: "keyword", await: "keyword", Self: "type", _: "special" };
-// `Name {` opens a struct body, literal or pattern only after these
 const LITERAL_BEFORE = new Set([undefined, "struct", "union", "let", "return", "(", "[", "]", "{", "}", ",", ";", ":", "=", "=>", "|"]);
 const upper = (w) => /^[A-Z]/.test(w);
 const ident = (w) => /^[A-Za-z_]\w*$/.test(w ?? "");
 
-/**
- * Repaints Rust tokens after the TextMate pass, the way nvim-treesitter
- * captures them: fields (`x.field`, `Struct { field: .. }`) as members, enum
- * variants (`Enum::Variant`, variants in an `enum` body) as constants, type
- * paths (`Type::f`) as types, `{ .. }` rest patterns as special, and the
- * keyword-ish words in WORDS.
- */
 export function cozyboxTransformer() {
   return {
     name: "cozybox",
@@ -102,16 +85,15 @@ export function cozyboxTransformer() {
         return t && ROLE_OF.get(signature(t));
       };
 
-      // significant words of the source, outside comments and strings
       const words = [];
       for (const m of this.source.matchAll(/[A-Za-z_]\w*|::|\.\.=?|->|=>|\S/g)) {
         const role = roleAt(m.index);
         if (role !== "comment" && role !== "string") words.push({ text: m[0], start: m.index, role });
       }
 
-      const paints = new Map(); // start offset -> [end, role]
+      const paints = new Map();
       const paint = (w, role, from) => from.includes(w.role) && paints.set(w.start, [w.start + w.text.length, role]);
-      const stack = []; // kind of each open bracket: "enum", "fields" or null
+      const stack = [];
       words.forEach((w, i) => {
         const prev = words[i - 1]?.text;
         const next = words[i + 1]?.text;

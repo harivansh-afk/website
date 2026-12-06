@@ -1,22 +1,9 @@
 <script>
-  // a picture or clip zoomed to fill the window, flip-style, in a modal
-  // dialog over the window (so it sits above everything, takes escape, and
-  // leaves the page inert; a scroll closes it rather than moving the page
-  // under it): a copy is laid out where it ends up, starts transformed back
-  // onto the original, and is released. closing runs it back and then drops
-  // the dialog, by its transition's end or a timer, whichever comes first,
-  // so nothing can be left over the page.
-  //
-  // `zoom(el, media)` opens it from `el`, whose box it flies from. media is
-  // { src, alt } for a picture, or adds `video` (a clip, muted and looping
-  // over `src` as its poster), `sound` (the clip is a film: the browser's
-  // player, playing), and `radius` (the frame's corners). `solid` hides the
-  // page under it entirely; `finish()` drops it at once
   import { prefersReducedMotion } from "svelte/motion";
 
   let { solid = false } = $props();
 
-  let shot = $state(null); // media plus { box, back, el }
+  let shot = $state(null);
   let open = $state(false);
   let settle = 0;
 
@@ -44,8 +31,6 @@
     open = false;
   }
 
-  // mounts the dialog, then lets the copy go on the frame after its start
-  // is painted
   function show(dialog) {
     dialog.showModal();
     const raf = requestAnimationFrame(() => requestAnimationFrame(() => (open = true)));

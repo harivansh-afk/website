@@ -1,12 +1,9 @@
 import { test, expect } from "@playwright/test";
 
-// the site's own regressions: the header going dead, the name not swelling,
-// a figure's zoom left over the page, and css zoom geometry
 test.beforeEach(async ({ page }) => {
   await page.route("**/counter/hit**", (route) => route.fulfill({ status: 204 }));
 });
 
-// every header link is what a press at its centre lands on
 async function headerAlive(page) {
   const dead = await page.evaluate(() =>
     [...document.querySelectorAll(".top a")]
@@ -66,11 +63,9 @@ test("a zoomed figure always goes away", async ({ page }) => {
   await img.scrollIntoViewIfNeeded();
   const b = await img.boundingBox();
   const at = [b.x + b.width / 2, b.y + b.height / 2];
-  // open then close at once, before the opening has painted
   await page.mouse.click(...at);
   await page.mouse.click(...at);
   await expect(page.locator("dialog[open]")).toHaveCount(0);
-  // escape, and leaving the page while it's open
   await page.mouse.click(...at);
   await expect(page.locator("dialog.zoom.on")).toHaveCount(1);
   await page.keyboard.press("Escape");
@@ -87,19 +82,4 @@ test("no css zoom: desktop scales by the root size", async ({ page }) => {
   const html = page.locator("html");
   await expect(html).toHaveCSS("zoom", "1");
   await expect(html).toHaveCSS("font-size", "20px");
-});
-
-test("the developer screen fits the window at every size", async ({ page }) => {
-  await page.goto("/developer/");
-  await page.locator(".screen.ready").waitFor();
-  for (const [width, height] of [[1400, 900], [800, 700], [390, 844]]) {
-    await page.setViewportSize({ width, height });
-    const over = () =>
-      page.evaluate(() => {
-        const s = document.querySelector(".screen");
-        const right = Math.max(...[...s.querySelectorAll(".pane, .line")].map((e) => e.getBoundingClientRect().right));
-        return right - innerWidth;
-      });
-    await expect.poll(over).toBeLessThanOrEqual(0.5);
-  }
 });

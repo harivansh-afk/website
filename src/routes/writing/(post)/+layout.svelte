@@ -1,10 +1,4 @@
 <script>
-  // every thought sits in this grid, after benja.dev's articles: the page's
-  // own <main> (date and views in its gutter, prose beside them) takes nine
-  // twelfths, and "contents" sits in that gutter under the date, sticky, with the
-  // section being read in full colour. it
-  // also wires what the prerendered markup can't do alone: the copy buttons
-  // on code blocks, and figures that zoom to fill the window when clicked
   import { afterNavigate } from "$app/navigation";
   import Zoom from "#lib/Zoom.svelte";
 
@@ -15,7 +9,6 @@
   let active = $state(null);
   let headings = [];
 
-  // the reading line sits a quarter of the way down the window
   const LINE = 0.25;
   const docTop = (el) => el.getBoundingClientRect().top + scrollY;
 
@@ -27,7 +20,6 @@
     active = headings[i].id;
   }
 
-  // scroll and resize fire faster than frames; measure once per frame
   let frame = 0;
   const schedule = () => (frame ||= requestAnimationFrame(() => ((frame = 0), spy())));
 

@@ -1,23 +1,9 @@
-// Build-time code blocks: Shiki highlighting plus editor-style hover
-// definitions. Rust sources are scanned for their items (structs, enums,
-// variants, fields, fns, methods, traits, consts, type aliases) and every
-// identifier in the displayed code that names one of them, or an entry in the
-// glossary, becomes `<span data-def="key">`. Each block carries hidden
-// `<template data-def-key="key">` elements with the popover content, which
-// CodeDefs.svelte clones on hover. With JS off the block renders as plain
-// highlighted code.
-//
-// A source can show only one `// #region name` ... `// #endregion` of itself;
-// the rest is hidden context whose definitions still feed hovers. Marker lines
-// are never shown and the shown lines are dedented.
 import { createHighlighter } from "shiki";
 import { glossary } from "./code-glossary.js";
 import { cozybox, cozyboxTransformer } from "./code-theme.js";
-// BAML's own grammar, copied from the BAML repo (typescript2/pkg-grammar)
 import baml from "./grammars/baml.tmLanguage.json" with { type: "json" };
 
 const LANGS = ["rust", "baml"];
-// languages without a grammar of their own, colored by a close one (no hovers)
 const ALIAS = { mir: "rust" };
 const highlighter = createHighlighter({ themes: [cozybox], langs: ["rust", { ...baml, name: "baml" }] });
 
@@ -38,10 +24,6 @@ function hash(s) {
   return (h >>> 0).toString(36);
 }
 
-// ---------------------------------------------------------------- lexing
-
-// Rust tokens with source offsets. Whitespace and plain comments are dropped;
-// `///` doc comments are kept (they attach to the next item).
 function lex(src) {
   const out = [];
   let i = 0;
@@ -64,7 +46,6 @@ function lex(src) {
         else i++;
       } while (depth > 0 && i < n);
     } else if (/^(?:b?r#*"|b")/.test(src.slice(i, i + 12))) {
-      // raw / byte strings: r"..", r#".."#, b"..", br#".."#
       const [open, prefix, hashes] = src.slice(i).match(/^(b?r?)(#*)"/);
       const start = i;
       i += open.length;
@@ -78,7 +59,6 @@ function lex(src) {
       i = stringEnd(src, i + 1);
       push("string", start, i);
     } else if (c === "'") {
-      // char literal or lifetime
       const m = src.slice(i).match(/^'(?:\\(?:x[0-9a-fA-F]{2}|u\{[0-9a-fA-F]+\}|.)|[^\\'])'/);
       if (m) {
         push("char", i, i + m[0].length);
@@ -111,14 +91,6 @@ function stringEnd(src, i) {
   return i + 1;
 }
 
-// ---------------------------------------------------------------- items
-
-// Scan the items of a Rust source. Returns
-//   defs:  Map key -> { name, owner, kind, code, doc }
-//          keys: `Request`, `Request.retry_at`, `Request::tick`,
-//                `Action::Send`, `Action::Send.request_id`
-//   sites: Map token index -> key, for the name token of each definition
-//   bodies: Map `{` token index -> owner, for impl/trait bodies (Self type)
 function scanItems(src, toks) {
   const defs = new Map();
   const sites = new Map();
@@ -138,7 +110,6 @@ function scanItems(src, toks) {
     sites.set(i, key);
   };
 
-  // Skip to the end of a type/expression: stops before `stop` tokens at depth 0.
   function skipTo(i, end, stops) {
     let angle = 0;
     while (i < end) {
@@ -157,7 +128,6 @@ function scanItems(src, toks) {
     return i;
   }
 
-  // Named fields between `{` at `open` and its match.
   function fields(open, owner) {
     const end = close.get(open);
     let i = open + 1;
@@ -252,8 +222,6 @@ function scanItems(src, toks) {
         i = e + 1;
       } else if (kw === "impl") {
         const j = skipTo(i + 1, end, ["{"]);
-        // `impl<T> Trait for Type<T>`: the self type is the last path segment
-        // after `for`, or of the whole header when there is no `for`.
         let from = i + 1;
         if (is(from, "<")) from = skipTo(from + 1, j, [">"]) + 1;
         for (let k = from; k < j; k++) if (is(k, "for")) from = k + 1;
@@ -277,7 +245,6 @@ function scanItems(src, toks) {
         items(nameAt + 2, close.get(nameAt + 1), owner);
         i = close.get(nameAt + 1) + 1;
       } else {
-        // use, macro_rules!, anything else: skip one statement or block
         const j = skipTo(i, end, [";", "{"]);
         i = is(j, "{") ? close.get(j) + 1 : j + 1;
       }
@@ -303,16 +270,12 @@ function matchBrackets(toks) {
   return close;
 }
 
-// ---------------------------------------------------------------- references
-
-// Resolve every identifier in the source to a definition key (local, or
-// `g:<glossary name>`). Returns Map source offset -> { key, len }.
 function resolve(src) {
   const toks = lex(src);
   const { defs, sites, bodies, close } = scanItems(src, toks);
   const refs = new Map();
 
-  const fieldsNamed = new Map(); // struct field name -> keys
+  const fieldsNamed = new Map();
   const methodsNamed = new Map();
   for (const [key, d] of defs) {
     const bucket = d.kind === "field" && !d.owner.includes("::") ? fieldsNamed : d.kind === "method" ? methodsNamed : null;
@@ -322,13 +285,11 @@ function resolve(src) {
   const topLevel = (name) => (defs.has(name) && !defs.get(name).owner ? name : null);
   const gloss = (name, uses) => (glossary[name] && uses.includes(glossary[name].use) ? `g:${name}` : null);
 
-  // brace frames: { self: impl owner, literal: struct/variant key }
   const frames = [];
   const closers = new Map([...close].filter(([o]) => toks[o].text === "{").map(([o, c]) => [c, o]));
   const selfType = () => [...frames].reverse().find((f) => f.self)?.self ?? null;
   const at = (i) => (toks[i]?.type === "punct" ? toks[i].text : null);
 
-  // the path ending at ident i, as a local key (`Action::Send`, `Request`, `Self`)
   function pathKey(i) {
     if (toks[i]?.type !== "ident" || at(i - 1) === ".") return null;
     const name = toks[i].text === "Self" ? selfType() : toks[i].text;
@@ -387,7 +348,6 @@ function resolve(src) {
         key = (owner && defs.has(`${owner}.${name}`) ? `${owner}.${name}` : null) ?? unique(fieldsNamed, name);
       }
     } else {
-      // `Path { name: .. }` / `Path { name, .. }`: a field of that struct or variant
       const frame = frames[frames.length - 1];
       if (frame?.literal && (prev === "{" || prev === ",") && (next === ":" || next === "," || next === "}")) {
         key = defs.has(`${frame.literal}.${name}`) ? `${frame.literal}.${name}` : null;
@@ -401,11 +361,8 @@ function resolve(src) {
   return { defs, refs };
 }
 
-// ---------------------------------------------------------------- display
-
 const REGION = /^\s*\/\/\s*#(region|endregion)\b\s*(\S*)/;
 
-// Which source lines are shown: indices into src.split("\n").
 function shownLines(lines, region) {
   let picked;
   if (region) {
@@ -435,22 +392,13 @@ function markdownDoc(doc) {
     .join("");
 }
 
-// A page's code renderer. Templates are emitted once per page, so create one
-// renderer per `load` and render every block of the page through it.
-// a block longer than this folds to its first FOLD_SHOW lines behind an
-// "expand" label; past NUMBER_FROM lines it gets line numbers
 const FOLD_AT = 24;
 const FOLD_SHOW = 16;
 const NUMBER_FROM = 3;
 
-// the language's glyph in nonicons, the icon font from my editor (see
-// #lib/tui/icons.js for the codepoints the subset carries)
 const LANG_ICON = { rust: 61881 };
 const CODE_ICON = 61734;
 
-// the frame around every block: a bar with its name and a copy button, the
-// code, and for long blocks a fold. the fold is a checkbox and its label, so
-// it opens without scripts; copy is wired by the thoughts layout
 function frame(html, { name, lang, lines, id, open }) {
   const fold = lines > FOLD_AT && !open;
   const cls = ["code", fold && "fold", lines >= NUMBER_FROM && "numbered"].filter(Boolean).join(" ");
@@ -482,7 +430,6 @@ export async function createCodeRenderer() {
   function template(domKey, key, def, lang) {
     const g = key.startsWith("g:") ? glossary[key.slice(2)] : null;
     const owner = g ? g.owner : def.kind === "field" || def.kind === "variant" || def.kind === "method" ? def.owner : null;
-    // inner `///` lines are dropped: each field or variant shows its own doc on hover
     const code = g ? g.code : def.code.replace(/^[ \t]*\/\/\/.*\n/gm, "");
     const doc = g ? g.doc : def.doc;
     return (
@@ -495,11 +442,6 @@ export async function createCodeRenderer() {
     );
   }
 
-  /**
-   * Render a code block. `region` shows one `// #region` of the source;
-   * without it, the source shows whole. `name` labels the block's bar (a
-   * file name); it defaults to the language.
-   */
   return function render(source, { lang = "rust", region, name, open = false } = {}) {
     const src = source.replace(/\r\n/g, "\n");
     const lines = src.split("\n");
@@ -513,7 +455,6 @@ export async function createCodeRenderer() {
       frame(html, { name: name ?? lang, lang, lines: shown.split("\n").length, id: `code-${hash(src)}-${blocks++}`, open });
     if (lang !== "rust") return framed(highlight(shown, lang));
 
-    // map resolved source offsets onto the shown text
     const { defs, refs } = resolve(src);
     const lineStart = [];
     for (let k = 0, o = 0; k < lines.length; o += lines[k].length + 1, k++) lineStart.push(o);
@@ -534,8 +475,6 @@ export async function createCodeRenderer() {
 
     const html = highlight(shown, "rust", [
       {
-        // split tokens around resolved names so each gets its own span;
-        // everything else keeps Shiki's token boundaries
         tokens(lines) {
           return lines.map((line) =>
             line.flatMap((t) => {
@@ -556,7 +495,6 @@ export async function createCodeRenderer() {
           const key = domKey(ref.key);
           used.set(key, ref.key);
           node.properties["data-def"] = key;
-          // one tab stop per definition per block
           if (!focusable.has(key)) {
             focusable.add(key);
             node.properties.tabindex = "0";

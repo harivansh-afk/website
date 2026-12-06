@@ -9,7 +9,7 @@ export default defineConfig({
   },
   webServer: {
     command: "vite preview --host 127.0.0.1 --port 47811 --strictPort",
-    url: "http://127.0.0.1:47811/developer/",
+    url: "http://127.0.0.1:47811/",
     reuseExistingServer: true,
   },
 });

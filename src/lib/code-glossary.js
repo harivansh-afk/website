@@ -1,14 +1,3 @@
-// Hover definitions for std/crate items that code snippets use but do not
-// define. Signatures and doc lines are checked against the linked docs; keep
-// it that way when adding entries.
-//
-// `use` decides where a name resolves:
-//   type    bare name or last path segment (`Duration`, `std::time::Duration`)
-//   variant bare name (`Some`, `None`)
-//   assoc   after `::` (`u16::try_from`, `Duration::from_secs`)
-//   method  after `.` (`.unwrap_or_default()`)
-// Keys with `::` (`Duration::from_secs`) match that exact path first.
-
 const STD = "https://doc.rust-lang.org/std";
 
 export const glossary = {

@@ -2,10 +2,6 @@
   import { page } from "$app/state";
   import { CAFE } from "#lib/site.js";
 
-  // `url` overrides the canonical address (the developer screen's is
-  // harivan.sh); every other page's is its path on hari.cafe. a thought is
-  // an `article`, everything else a `website`. descriptions are his own
-  // words from the page, never a summary of it
   let { title, description, ogTitle = title, url: canonical, type = "website" } = $props();
 
   const url = $derived(canonical ?? `${CAFE}${page.url.pathname}`);

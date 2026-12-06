@@ -3,7 +3,6 @@
   import Views from "#lib/Views.svelte";
   import { thoughts } from "#lib/thoughts.js";
 
-  // newest year first; the year sits in the gutter beside its first row
   const years = [...new Set(thoughts.map((t) => t.year))].map((year) => ({
     year,
     items: thoughts.filter((t) => t.year === year),

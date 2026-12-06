@@ -70,7 +70,6 @@
   article :global(figure img) { min-width: 0; }
   article :global(figcaption) { max-width: 65ch; }
 
-
   @media (max-width: 640px) {
     article :global(pre) { font-size: 0.82em; padding: 0.75rem; }
   }

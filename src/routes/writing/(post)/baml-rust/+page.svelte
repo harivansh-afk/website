@@ -127,7 +127,6 @@
     <p>This was a great project and we ended up with a backend that is able to compile 100% of BAML into native Rust code. To keep the scope of this experiment small, we kept the VM's data model as-is.</p>
     <p>Compiled code still goes through the VM for every field read, allocation and container access, so data-heavy programs (like our agent loop) only got ~1.5x faster.</p>
     <p>Our goal is to be as fast as, if not faster than, Node.js and V8. We are working on a v2 runtime with typed object layouts for the heap.</p>
-    <!-- hover definitions for the underlined terms (CodeDefs finds them by key) -->
     <template data-def-key="term:0"><div class="def-doc"><p>Two nested loops of 500 iterations each.</p>
     </div></template>
     <template data-def-key="term:1"><div class="def-doc"><p>A read-only recursive walk of a live tree of 262,144 nodes.</p>
@@ -161,8 +160,6 @@
   article :global(figcaption) { max-width: 65ch; }
   article :global(.draft) { white-space: pre-line; opacity: 0.75; }
 
-  /* benchmark tables: mono figures, hairline rows, labels in the pixel face */
-  /* like figures and code, a table keeps its shape and scrolls in its own box on narrow screens */
   article :global(.table-scroll) { margin-block: 1.75rem; overflow-x: auto; }
   article :global(.table-scroll:focus-visible) { outline: 1px solid var(--fg); outline-offset: 0.25rem; }
   article :global(table) { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: 0.9em; }
@@ -176,11 +173,9 @@
   article :global(td[align="right"]) { font-family: var(--mono); font-size: 0.875em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   article :global(td mark) { padding: 0.1em 0.35em; }
 
-  /* hover terms in prose: a dotted underline, the code popover on hover */
   article :global(.term) { text-decoration: underline dotted color-mix(in srgb, currentColor 55%, transparent); text-underline-offset: 0.2em; cursor: help; outline: none; }
   article :global(.term:focus-visible) { outline: 1px solid var(--fg); outline-offset: 0.125rem; }
 
-  /* code tabs: neighbouring blocks share a frame; their names are tabs in its bar */
   article :global(.code-tabs) { position: relative; margin-block: 1.5rem; }
   article :global(.code-tabs .tab-input) { position: absolute; opacity: 0; pointer-events: none; }
   article :global(.code-tabs .tab-panel) { display: none; }
@@ -205,7 +200,6 @@
   article :global(.code-tabs .tab-input:nth-of-type(4):checked ~ .tab-panel:nth-of-type(4)) { display: block; }
   article :global(.code-tabs .tab-input:nth-of-type(4):checked ~ .tab-labels label:nth-of-type(4)) { color: var(--code-fg); text-decoration: underline; text-underline-offset: 0.35em; }
   article :global(.code-tabs .tab-input:nth-of-type(4):focus-visible ~ .tab-labels label:nth-of-type(4)) { outline: 1px solid var(--code-fg); outline-offset: 0.2rem; }
-
 
   @media (max-width: 640px) {
     article :global(pre) { font-size: 0.82em; padding: 0.75rem; }

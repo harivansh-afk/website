@@ -1,51 +1,29 @@
 <script>
-  // the name in the header. the letters swell as the cursor passes
-  // over them, so a sweep across the header rolls a bulge through the
-  // name. Suisse isn't variable, so the weight is a text stroke growing from
-  // REST (style.css draws the same at rest) by up to PEAK, with a slight scale.
-  // the i is drawn twice from its own glyph, cut through the gap between dot
-  // and stem: as it swells, its dot drifts up off it instead of the stroke
-  // closing the gap. at rest, on touch, or with reduced motion it's just the
-  // name.
-  //
-  // a frame never reads layout: where each letter sits at rest is measured
-  // once (and again on resize), and a frame works out where the swell has
-  // pushed it from the margins it gave the letters before it
   import { onMount } from "svelte";
   import { MediaQuery } from "svelte/reactivity";
 
-  const REST = 0.015; // em of stroke at rest, as style.css has it
-  const PEAK = 0.04; // em of stroke added at the bulge's centre
-  const GROW = 0.3; // how much bigger a letter gets at the bulge's centre
-  const LIFT = 0.2; // em the i's dot drifts up at the bulge's centre
-  const REACH = 1.2; // the bulge's half-width, in em
-  const EASE = 0.22; // how far each frame closes on the target
-  const BAND = 80; // px above or below the name inside which it reacts
-  // em of margin each side of a letter at full swell: room for the stroke,
-  // which grows outward, and for the letter, which grows from its baseline
+  const REST = 0.015;
+  const PEAK = 0.04;
+  const GROW = 0.3;
+  const LIFT = 0.2;
+  const REACH = 1.2;
+  const EASE = 0.22;
+  const BAND = 80;
   const ROOM = PEAK / 2 + GROW * 0.26;
-  // the middle of the gap between the i's dot and stem, in em above the
-  // baseline: Suisse Light's stem tops out at 0.538, its dot starts at 0.626
   const GAP = 0.582;
 
   const motion = new MediaQuery("(hover: hover) and (prefers-reduced-motion: no-preference)");
 
-  // `text` swaps the name for other words (the 404); only an i gets the dot
   let { text = "hari", class: cls = "who" } = $props();
   let link, dot = $state(), base = $state();
   const letters = $derived([...text]);
   const spans = [];
-  const k = $derived(letters.map(() => 0)); // each letter's swell, 0 to 1
+  const k = $derived(letters.map(() => 0));
 
-  // at rest: each letter's centre (client x) and the name's middle (page y)
   let rest = null;
   let cursor = null;
   let raf = 0;
 
-  // where the baseline sits in the i's line box is the engine's choice (it
-  // reads different metrics per platform), so the cut is placed from a
-  // marker on the baseline. ratios of rects, so a swell's scale doesn't
-  // skew it
   function cut() {
     const i = spans[spans.length - 1];
     const r = i.getBoundingClientRect();
@@ -107,7 +85,6 @@
     cursor = { x: e.clientX, y: e.clientY };
     wake();
   }
-  // the pointer left the window
   function onpointerout(e) {
     if (e.relatedTarget || !cursor) return;
     cursor = null;
@@ -138,9 +115,6 @@
     line-height: 1;
     transform-origin: 50% 78%;
   }
-  /* the i, twice: the stem below the cut, the dot above it. --cut is
-     measured on mount (cut() above); this is its usual value, close enough
-     to land in the gap anywhere until then */
   .i {
     --cut: 0.174em;
   }
@@ -154,7 +128,6 @@
     top: 0;
     clip-path: inset(-0.2em -0.2em calc(100% - var(--cut)) -0.2em);
   }
-  /* a point on the baseline, for placing the cut */
   .base {
     display: inline-block;
     width: 0;

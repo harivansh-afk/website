@@ -1,5 +1,5 @@
 {
-  "name": "harivan.sh",
+  "name": "website",
   "private": true,
   "type": "module",
   "imports": {
@@ -9,7 +9,6 @@
     "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test \"src/**/*.test.js\"",
     "e2e": "playwright test"
   },
   "devDependencies": {
