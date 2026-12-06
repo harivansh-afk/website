@@ -1,6 +1,0 @@
-{
-  "extends": "$app/tsconfig",
-  // plain js, untyped: svelte-check reports svelte's own diagnostics only
-  "compilerOptions": { "checkJs": false },
-  "include": ["src", "tests", "*"]
-}
