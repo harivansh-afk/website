@@ -1,5 +1,5 @@
 +++
-title = "Compiling BAML to Rust"
+title = "compiling BAML to Rust"
 date = 2026-11-01
 description = "We wrote a new backend for the BAML compiler that lets us compile all BAML code into Rust."
 +++
