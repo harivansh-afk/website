@@ -156,7 +156,7 @@ http://:39474 {
 </div>
 </div>
 
-the expiry time lives in the url itself. caddy pulls it out with a regex and returns a 410 once it's passed. no database, no cron.
+each link has its expiry time in the url, so caddy just reads it with a regex and returns a 410 once that time has passed.
 
 I also wrote up a quick man page that shows you how to use it:
 
