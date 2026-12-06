@@ -1,0 +1,14 @@
+...@../theme.d2
+
+direction: right
+
+caller: "caller (I/O)\nread clock\nread socket\nsend bytes\nreport completion"
+
+request: "Request (state)\nid = 7\ndone = false\nretry_at = 10s"
+
+caller -> request: "tick(now), on_reply()" {
+  style.animated: true
+}
+request -> caller: "Send / Complete" {
+  style.animated: true
+}

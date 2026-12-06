@@ -1,0 +1,67 @@
+[[work]]
+name = "boundary"
+href = "https://boundaryml.com/"
+when = "2026"
+
+[[work]]
+name = "indexable"
+href = "https://ix.dev"
+when = "2026"
+
+[[work]]
+name = "phia"
+href = "https://www.phia.com"
+when = "2025"
+
+[[work]]
+name = "dueflow"
+href = "https://www.dueflow.co/"
+when = "2025"
+
+[[work]]
+name = "unikove"
+href = "https://unikove.com/"
+when = "2023"
+
+[[work]]
+name = "moglix"
+href = "https://www.moglix.com/"
+when = "2022"
+
+[[projects]]
+name = "uva.builders"
+href = "https://uva.builders"
+
+[[projects]]
+name = "BAML to Rust"
+href = "https://boundaryml.com/blog/compiling-baml-to-rust"
+repo = "https://github.com/BoundaryML/baml/pulls?q=is%3Apr+state%3Amerged+author%3Aharivansh-afk"
+
+[[projects]]
+name = "agent-computer"
+href = "https://agentcomputer.ai"
+repo = "https://github.com/AgentComputerAI"
+
+[[projects]]
+name = "touchtips"
+tag = "iOS"
+href = "https://touchtips.app/ios"
+repo = "https://github.com/harivansh-afk/TouchTips"
+
+[[projects]]
+name = "mixbridge"
+tag = "iOS"
+href = "https://apps.apple.com/us/app/mixbridge/id6755342141"
+repo = "https://github.com/harivansh-afk/mixbridge-ios"
+
+[[projects]]
+name = "crypto prediction"
+tag = "Research"
+href = "/papers/crypto-lstm"
+repo = "https://github.com/harivansh-afk/CryptoCurrencyPredictionLSTM"
+
+[[projects]]
+name = "deduplicating vm disks"
+tag = "Research"
+href = "/writing/the-costs-and-benefits-of-deduplicating-vm-disks"
+repo = "https://github.com/harivansh-afk/cas"

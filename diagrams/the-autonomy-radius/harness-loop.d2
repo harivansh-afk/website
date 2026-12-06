@@ -1,0 +1,20 @@
+...@../theme.d2
+
+direction: right
+
+human: "human\nchecks"
+agent: "agent\ncandidate"
+harness: "harness\nevaluate"
+result: "result +\nevidence"
+next: "next\ngate"
+
+human -> harness: revise {
+  style.stroke-dash: 4
+}
+agent -> harness -> result
+result -> agent: fail {
+  style.animated: true
+}
+result -> next: pass {
+  style.animated: true
+}

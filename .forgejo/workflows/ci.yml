@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: spark
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./ci/check.sh
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: spark
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: SITE_OUT=/srv/hari.cafe/dist ./build.sh

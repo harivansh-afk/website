@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}hari{% endblock %}
+{% block og_title %}Harivansh Rathi{% endblock %}
+{% block description %}Harivansh Rathi — compilers, systems, and software.{% endblock %}
+{% block og_description %}Harivansh Rathi — compilers, systems, and software.{% endblock %}
+{% block header_class %} top-home{% endblock %}
+
+{% block content %}
+{% set home = load_data(path="data/home.toml") %}
+<main id="main">
+  <section class="blk blk-first" data-blk="opener">
+    <h1 class="lede">I love carefully designing things of beauty that bring joy to others</h1>
+    <p class="aside">i'm currently 20 y/o and a 4th year at <a href="https://www.virginia.edu" target="_blank" rel="noopener noreferrer">UVA</a> where i study <br>computer science</p>
+  </section>
+
+  <section class="blk" data-blk="work">
+    <h2 class="label label-red">previously</h2>
+    <p class="say">i was a founding engineer at <a href="https://ix.dev" target="_blank" rel="noopener noreferrer">indexable</a> (YC F26), where we tackled <br>the problems of compute overscheduling and VM inefficiency.</p>
+    <p class="say">just before that, i was an early employee at <a href="https://www.phia.com" target="_blank" rel="noopener noreferrer">phia</a>, where i led the development <br>of applied ai &amp; automation.<br>in my 9 months there, we went from 0 &rarr; 1M users and raised ~$40M.</p>
+    <div class="attached">
+      <ul class="rows" role="list">
+        {% for item in home.work %}
+        <li>
+          <a class="row bare" href="{{ item.href }}" target="_blank" rel="noopener noreferrer">
+            <span class="row-name">{{ item.name }}</span>
+            <span class="fig">{{ item.when }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="blk" data-blk="about">
+    <h2 class="label">about</h2>
+    <p class="say">i enjoy solving difficult problems and building impactful products</p>
+    <p class="aside">lately through compilers and proactive agents</p>
+  </section>
+
+  <section class="blk" data-blk="projects">
+    <h2 class="label label-amber">projects</h2>
+    <ul class="rows" role="list">
+      {% for item in home.projects %}
+      <li>
+        {% if item.repo is defined %}
+        <div class="row">
+          <span class="row-name"><a class="bare row-site" href="{{ item.href }}" target="_blank" rel="noopener noreferrer">{{ item.name }}</a></span>
+          <span class="row-end">
+            {% if item.tag is defined %}<span class="tag">{{ item.tag }}</span>{% endif %}
+            <a class="bare row-gh" href="{{ item.repo }}" aria-label="{{ item.name }} on github" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+          </span>
+        </div>
+        {% else %}
+        <a class="row bare" href="{{ item.href }}" target="_blank" rel="noopener noreferrer">
+          <span class="row-name">{{ item.name }}</span>
+        </a>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="blk quiet" data-blk="quiet" aria-label="more about me">
+    <p>i grew up building robots.<br>in 2019 i represented my country at the <a href="https://www.facebook.com/roboclubonline/posts/roboclub-team-supercalifragilisticexpialidocious-at-the-first-lego-league-nation/1565656036804624/" target="_blank" rel="noopener noreferrer">FIRST world championship</a> where my team placed 9th.</p>
+  </section>
+</main>
+{% endblock %}

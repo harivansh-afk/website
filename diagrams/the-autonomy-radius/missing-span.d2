@@ -1,0 +1,25 @@
+...@../theme.d2
+
+direction: right
+
+partial: {
+  label: "partial instrumentation"
+  direction: right
+  p1: "prepare"
+  gap: "unexplained wait" {
+    style.stroke-dash: 4
+  }
+  p2: "complete"
+  p1 -> gap -> p2
+}
+
+instrumented: {
+  label: "wait instrumented"
+  direction: right
+  i1: "prepare"
+  body: "receive_body"
+  i2: "complete"
+  i1 -> body -> i2 {
+    style.animated: true
+  }
+}

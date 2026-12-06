@@ -1,0 +1,31 @@
+...@../theme.d2
+
+direction: right
+
+frontend: "frontend\nsource -> MIR"
+
+backends: {
+  label: "backends"
+  direction: down
+  bytecode: "bytecode"
+  rust: "Rust -> rustc\n(fat LTO)"
+}
+
+runtime: {
+  label: "runtime (heap, GC, BTEL)"
+  direction: down
+  vm: "VM loop"
+  compiled: "compiled fns"
+  vm <-> compiled: call {
+    style.animated: true
+  }
+}
+
+frontend -> backends.bytecode
+frontend -> backends.rust {
+  style.animated: true
+}
+backends.bytecode -> runtime.vm
+backends.rust -> runtime.compiled {
+  style.animated: true
+}

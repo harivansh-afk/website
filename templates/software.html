@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}software{% endblock %}
+{% block og_title %}software{% endblock %}
+{% block description %}creations of the past.{% endblock %}
+{% block og_description %}creations of the past.{% endblock %}
+
+{% block extra_css %}
+{% set sw_css_hash = get_hash(path="static/css/software.css", sha_type=256) | truncate(length=10, end="") -%}
+<link rel="stylesheet" href="/css/software.css?h={{ sw_css_hash }}">
+{% endblock %}
+
+{% block content %}
+{% set catalog = load_data(path="data/software.toml") %}
+<main id="main">
+  <header class="blk blk-first" data-blk="header">
+    <h1 class="label label-amber label-title">software</h1>
+    <p class="intro">creations of the past</p>
+  </header>
+
+  <section class="blk canvas" data-canvas aria-label="software">
+    {% for piece in catalog.items %}
+    {% set poster_path = "static/software/" ~ piece.name ~ ".webp" -%}
+    {% set poster_hash = get_hash(path=poster_path, sha_type=256) | truncate(length=10, end="") -%}
+    <figure class="piece{% if piece.phone is defined and piece.phone %} piece-phone{% endif %}" data-piece="{{ piece.name }}"{% if piece.clip is defined and piece.clip %}{% set clip_path = "static/previews/" ~ piece.name ~ ".mp4" -%}{% set clip_hash = get_hash(path=clip_path, sha_type=256) | truncate(length=10, end="") -%} data-clip="/previews/{{ piece.name }}.mp4?h={{ clip_hash }}"{% endif %}{% if piece.sound is defined and piece.sound %} data-sound="true"{% endif %}>
+      <button class="piece-frame" type="button" aria-label="enlarge {{ piece.name }}">
+        <img src="/software/{{ piece.name }}.webp?h={{ poster_hash }}" width="{{ piece.w }}" height="{{ piece.h }}" alt="{{ piece.name }} preview"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+        {% if piece.sound is defined and piece.sound %}<span class="piece-play" aria-hidden="true"></span>{% endif %}
+      </button>
+      <figcaption>
+        <a href="{{ piece.href }}" target="_blank" rel="noopener noreferrer">{{ piece.name }}</a>
+        {% if piece.status is defined %}<span class="fig">{{ piece.status }}</span>{% endif %}
+        <span class="piece-break"></span>
+        <span class="piece-note">{{ piece.note }}</span>
+      </figcaption>
+    </figure>
+    {% endfor %}
+  </section>
+</main>
+{% endblock %}

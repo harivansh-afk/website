@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }}{% endblock %}
+{% block og_title %}{{ page.title }}{% endblock %}
+{% block description %}{{ page.description }}{% endblock %}
+{% block og_description %}{{ page.description }}{% endblock %}
+{% block og_type %}article{% endblock %}
+
+{% block extra_css %}
+{% set writing_css_hash = get_hash(path="static/css/writing.css", sha_type=256) | truncate(length=10, end="") -%}
+<link rel="stylesheet" href="/css/writing.css?h={{ writing_css_hash }}">
+<link rel="stylesheet" href="/giallo-dark.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/giallo-light.css" media="(prefers-color-scheme: light)">
+{% endblock %}
+
+{% block content %}
+<div class="article-grid">
+  <main id="main" class="article">
+    <article data-article>
+      <header>
+        <h1>{{ page.title }}</h1>
+        <p class="article-meta">
+          <span>{{ page.extra.published }}</span>
+          <span>~{{ page.reading_time }} min read</span>
+          <span data-views="{{ page.path }}" data-seed="{{ page.extra.seed | default(value=0) }}"></span>
+        </p>
+      </header>
+      {{ page.content | safe }}
+    </article>
+  </main>
+
+  {% if page.toc | length > 0 %}
+  <nav class="toc" aria-label="contents">
+    <div class="toc-in">
+      <p class="toc-label">contents</p>
+      <ol role="list">
+        {% for h in page.toc %}
+        <li><a class="bare" href="#{{ h.id }}">{{ h.title }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}
