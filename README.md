@@ -1,6 +1,6 @@
 # website
 
-Static site for `https://hari.cafe`, built with `zola` and `d2`.
+Static site for `https://hari.cafe`, built with `zola`
 
 ## Commands
 
