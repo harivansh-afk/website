@@ -141,6 +141,12 @@ you can even share an entire directory with caddy's built-in ui using `share <fo
   <img src="share-folder.webp" width="2462" height="1740" alt="a shared folder listing" loading="lazy" decoding="async">
 </figure>
 
+Whats cool about share is thaat im not taking a snapshot of the file when / directory when i share it. Im simply adding a symlink 
+to a directory that caddy can serve. 
+Meaning that if i make edits to that file in my terminal with neovim, it updates on the url in real time.
+
+Like i said before. This solves all my document sharing needs.
+
 ## closing
 
 that's pretty much it.
