@@ -11,9 +11,11 @@ I first learned about it when I bought a [DGX Spark](https://www.nvidia.com/en-u
 
 It did the job pretty well. I hit Let's Encrypt's rate limits at some point, which I also fixed with Claude.
 
-I recently decided to stop using Claude for my [Nix](https://nixos.org/guides/how-nix-works/) repo (the dotfiles that control my homelab: my Mac server, my Spark and my personal MacBook Pro). I spent about two full days rewriting it from scratch and removed more than half of my Claude slop dotfiles to get it to a point where a human can read and maintain it.
+I recently decided to stop using Claude for my [Nix](https://nixos.org/guides/how-nix-works/) repo (the dotfiles that control my homelab: my Mac server, my Spark and my personal MacBook Pro). I spent about two full days rewriting it from scratch and removed more than half of my slop dotfiles to get it to a point where I can manually read and maintain them.
 
 This was a really fun exercise, and I learned a lot about the tools I use every day, such as Nix, [NixOS](https://nixos.org), [Tailscale](https://tailscale.com), [Neovim](https://neovim.io) and Caddy.
+
+I'm going to dive deep into Caddy and a few adjacent topics in this essay to get across my learnings on why depth is important with software and how to avoid a descent into the slop-hole with AI.
 
 ## What is Caddy?
 
@@ -160,19 +162,17 @@ You can even share an entire directory with Caddy's built-in UI using `share <fo
 
 What's cool about `share` is that it doesn't snapshot the file or directory when I share it. It just adds a symlink to a directory that Caddy serves, so if I edit that file in Neovim, the link always serves the latest version.
 
-It covers all my document-sharing needs.
+It basically covers all my document-sharing needs.
 
 ## Closing
 
 That's pretty much it.
 
-I lost a few things, but I've come to realize that in the age of AI, less is more.
+I lost a few features, but I've come to realize that in the age of AI, less is more.
 
-I spent this last year shipping (a lot) and made almost 22,000 commits on GitHub across several companies and projects.
+I spent this last year shipping (a lot) and made almost 22,000 commits on GitHub across several projects.
 
-These past couple of months I've spent a lot more time understanding things deeply and less time shipping, and it's been a way to win back the things I love about computers.
-
-AI can be good, but as I've talked about [before](https://x.com/HarivanshRathi/status/2105361997776794095), it dilutes the craft of engineering (by a lot).
+These past couple of months I've spent a lot more time understanding things deeply and less time shipping, and it's been a way to win back the things I love about computers. AI can be good, but as I've talked about [before](https://x.com/HarivanshRathi/status/2105361997776794095), it often dilutes the craft of engineering.
 
 Going deeper into concepts makes you appreciate the technology that already exists before you try to create more.
 
