@@ -3,25 +3,25 @@ title = "caddy is cool"
 date = 2026-12-05
 +++
 
-i've been using [caddy](https://caddyserver.com) for the better part of a year now. i never REALLY knew how it worked if i'm being honest.
+I've been using [Caddy](https://caddyserver.com) for the better part of a year now. If I'm being honest, I never *really* knew how it worked.
 
-i wanna dive into some of the cool things i learned about caddy and how it replaced a 12k LOC project that i had built a couple months ago
+I want to dive into some of the cool things I learned about Caddy and how it replaced a 12k LOC project I built a couple of months ago.
 
-i first learned about it when i bought a [dgx spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/) and started building the first version of my homelab. i asked claude how i could deploy my website from my spark instead of having it on vercel. it set up a quick [Caddyfile](https://caddyserver.com/docs/caddyfile) and used something called an '[ACME](https://datatracker.ietf.org/doc/html/rfc8555) certificate' + a [tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) into cloudflare so it should serve the website to my domain
+I first learned about it when I bought a [DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/) and started building the first version of my homelab. I asked Claude how I could serve my website from my Spark instead of Vercel. It set up a quick [`Caddyfile`](https://caddyserver.com/docs/caddyfile) and used something called an '[ACME](https://datatracker.ietf.org/doc/html/rfc8555) certificate' plus a [tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) into Cloudflare so the website would be served on my domain.
 
-it did the job pretty well. i had some issues with let's encrypt's rate limits which i dealt with later on again, using claude.
+It did the job pretty well. I hit Let's Encrypt's rate limits at some point, which I also fixed with Claude.
 
-I recently decided to stop using claude for my [nix](https://nixos.org/guides/how-nix-works/) repo (my dotfiles which control my homelab - mac server, spark and my personal macbook pro). I spent about 2 full days rewriting the repo from scratch and removed more than half of my claude slop dotfiles to get it to a point of human readability and maintainability.
+I recently decided to stop using Claude for my [Nix](https://nixos.org/guides/how-nix-works/) repo (the dotfiles that control my homelab: my Mac server, my Spark and my personal MacBook Pro). I spent about two full days rewriting it from scratch and removed more than half of my Claude slop dotfiles to get it to a point where a human can read and maintain it.
 
-This was a really fun exercise and i learned a lot about the tools i use every day such as nix, [nixos](https://nixos.org), [tailscale](https://tailscale.com), [neovim](https://neovim.io) and caddy.
+This was a really fun exercise, and I learned a lot about the tools I use every day, such as Nix, [NixOS](https://nixos.org), [Tailscale](https://tailscale.com), [Neovim](https://neovim.io) and Caddy.
 
-## what is caddy?
+## What is Caddy?
 
-It was originally built by [matthew holt](https://github.com/mholt) in 2015 as a side project because he wanted a way to quickly spin up and down websites during a tough semester.
+Caddy was originally built by [Matthew Holt](https://github.com/mholt) in 2015 as a side project because he wanted a way to quickly spin websites up and down during a tough semester.
 
-the core of caddy is only about 8k lines of Go (small in today's world) excluding its modules like HTTP which give it most of its functionality for use cases such as mine.
+The core of Caddy is only about 8k lines of Go (small in today's world). Most of its functionality, including everything I use it for, lives in modules like the HTTP app.
 
-and is easily configurable via something called a Caddyfile like so:
+It's easily configured with a file called a `Caddyfile`, like so:
 
 ```text,name=Caddyfile
 localhost {
@@ -29,45 +29,47 @@ localhost {
 }
 ```
 
-it has a simple CLI with commands such as `caddy run`, `start`, `stop`, `reload` etc
+It has a simple CLI with commands such as `caddy run`, `start`, `stop` and `reload`.
 
-you can use `caddy start` to start the caddyfile we just configured which it will automatically find in your cwd, turn it into caddy's json config and instantiate the required modules to start an http server in the background
+Running `caddy start` finds the `Caddyfile` we just wrote in your current directory, adapts it into Caddy's JSON config and instantiates the modules needed to start an HTTP server in the background.
 
-now if i visit `http://localhost:80` on my machine, i will be redirected to `https://localhost` and be shown the "hello world" loaded into my webpage
+Now if I visit `http://localhost:80` on my machine, I get redirected to `https://localhost` and see "hello world!" on the page.
 
-caddy has its own local certificate authority which it uses here to sign a certificate for `localhost` so my browser trusts the page
+Caddy has its own local certificate authority, which it uses here to sign a certificate for `localhost` so my browser trusts the page.
 
-pretty cool isn't it
+Pretty cool, isn't it?
 
-{{ <photo src="hello-world.webp" alt="hello world! served by caddy on localhost" /> }}
+{{ <photo src="hello-world.webp" alt="Hello world! served by Caddy on localhost" /> }}
 
-you can do some other cool things with it out of the box which u can read about in the [docs](https://caddyserver.com/docs/) that i won't get into in this writeup in the interest of time
+You can do some other cool things with it out of the box, which you can read about in the [docs](https://caddyserver.com/docs/). I won't get into them here in the interest of time.
 
-## how does it work?
+## How does it work?
 
-well now we know we can serve websites from any machine (linux/macos/windows) on `localhost`. With caddy's HTTP module u can do a lot more than this ! you can serve websites to the public web and use ACME to get a certificate on your machine itself which lets you securely use HTTPS on the pages you serve.
+Now we know we can serve websites on `localhost` from any machine (Linux, macOS or Windows). With Caddy's HTTP module you can do a lot more than this! You can serve websites to the public web and use ACME to get a certificate on the machine itself, which lets you serve your pages securely over HTTPS.
 
-i just said a bunch of words here. let's go from first principles.
+I just said a bunch of words here. Let's go from first principles.
 
-let's say i own `example.com`. How does a certificate authority like [let's encrypt](https://letsencrypt.org) know that i actually own this domain and can serve content on it?
+Let's say I own `example.com`. How does a certificate authority like [Let's Encrypt](https://letsencrypt.org) know that I actually own this domain and can serve content on it?
 
-this is where ACME comes in *(Automatic Certificate Management Environment).* it's a protocol that allows a server to automatically request and renew TLS certificates without having to manually go through a provider. A TLS certificate is what binds a domain to a public cryptographic key.
+This is where ACME *(Automatic Certificate Management Environment)* comes in. A TLS certificate is what binds a domain to a public cryptographic key, and ACME is a protocol that lets a server request and renew those certificates automatically, with no manual steps.
 
-the certificate authority checks ownership with a challenge: it hands my server a random token and checks that i can publish it on my website (HTTP-01) or as a DNS TXT record (DNS-01).
+The certificate authority checks ownership with a challenge: it hands my server a random token and checks that I can publish it on my website (HTTP-01) or as a DNS TXT record (DNS-01).
 
-When Caddy starts, it sees that you've configured a domain that needs HTTPS. It automatically initiates an ACME workflow with the certificate authority (by default let's encrypt), gets that TLS certificate and is able to serve the website to that domain directly off of your server ! in my setup caddy never does this. cloudflare holds the cert for my public sites, and my tailnet-only sites get theirs from let's encrypt through a DNS challenge, so i never have to open a port.
+When Caddy starts, it sees that you've configured a domain that needs HTTPS. It automatically starts an ACME workflow with the certificate authority (Let's Encrypt by default), gets a TLS certificate and serves the website on that domain directly from your server!
 
-I'm not gonna talk too much about DNS in this one but you also need `example.com` to resolve to an IP address first to be able to find your server at all which is where cloudflare comes in. I personally use a cloudflare tunnel ([cloudflared](https://github.com/cloudflare/cloudflared)) to map my `localhost:80` to the domain record, so the domain resolves to cloudflare instead of my server.
+In my setup Caddy never does this. Cloudflare holds the certificate for my public sites, and NixOS's ACME module gets the certificates for my tailnet-only sites from Let's Encrypt through a DNS challenge, so I never have to open a port.
 
-the entire flow looks something like this:
+I'm not going to talk much about DNS in this one, but `example.com` also has to resolve to an IP address before anyone can find your server at all. This is where Cloudflare comes in. I use a Cloudflare Tunnel ([cloudflared](https://github.com/cloudflare/cloudflared)) to point the domain at my `localhost:80`, so the domain resolves to Cloudflare instead of my server.
+
+The entire flow looks something like this:
 
 {{ <diagram
   name="flow"
   label="Where TLS ends between the browser and Caddy"
-  alt="The browser speaks HTTPS to cloudflare, which holds the certificate, so TLS ends there. Cloudflare sends the request down an encrypted tunnel that cloudflared on spark dialed out, and cloudflared hands it to caddy on port 80 as plain HTTP."
+  alt="The browser speaks HTTPS to Cloudflare, which holds the certificate, so TLS ends there. Cloudflare sends the request down an encrypted tunnel that cloudflared on the Spark dialed out, and cloudflared hands it to Caddy on port 80 as plain HTTP."
 /> }}
 
-and the caddyfile looks pretty simple too:
+And the `Caddyfile` looks pretty simple too:
 
 ```text,name=Caddyfile
 http://example.com {
@@ -77,34 +79,34 @@ http://example.com {
 }
 ```
 
-this is great. now we have a good system to deploy websites and host them on a server and serve incoming traffic securely over HTTPS.
+This is great. Now we have a simple way to host websites on a server and serve incoming traffic securely over HTTPS.
 
-but what about post-quantum security?
+But what about post-quantum security?
 
-for web pages there are a few things we need to think about with caddy:
+For web pages there are two things we need to think about with Caddy:
 
-- **key exchange** (TLS 1.3): this is how a browser and server agree upon a shared secret. A quantum computer breaks the classic elliptic curve version and someone can record your traffic today and decrypt it later. the fix is a hybrid called `X25519MLKEM768`, which runs X25519 and ML-KEM together. caddy has this on by default since v2.10 !
-- **certificates**: this is how the server proves it's actually `example.com`. the signatures on these are also breakable, but there's nothing to harvest. An attacker needs the quantum computer at the moment they impersonate you and can't use the classic record-now, decrypt-later approach. post-quantum signatures are also huge (~2.4 KB vs 64 bytes) so nobody ships them yet. and since there's nothing to harvest, we don't really have to worry (yet)
+- **Key exchange** (TLS 1.3): this is how a browser and server agree on a shared secret. A quantum computer breaks the classic elliptic-curve exchange, so someone can record your traffic today and decrypt it later. The fix is a hybrid called `X25519MLKEM768`, which runs X25519 and ML-KEM together. Caddy has had this on by default since v2.10!
+- **Certificates**: this is how the server proves it's actually `example.com`. The signatures on these are also breakable, but there's nothing to harvest: an attacker needs a quantum computer at the moment they impersonate you, so record-now, decrypt-later doesn't apply. Post-quantum signatures are also huge (~2.4 KB vs 64 bytes), so nobody ships them yet. We don't really have to worry about this one (yet).
 
-fun fact: for my public sites none of this is caddy's job, since TLS ends at cloudflare. it only matters for the stuff i serve over tailscale.
+Fun fact: for my public sites none of this is Caddy's job, since TLS ends at Cloudflare. It only matters for the stuff I serve over Tailscale.
 
-## why is it cool?
+## Why is it cool?
 
-Now that we know how it works and how to serve a webpage with caddy, i wanna talk a bit about why i think it's great and a use case i recently found that led me to writing this piece
+Now that we know how Caddy works and how to serve a webpage with it, I want to talk a bit about why I think it's great, and the use case I recently found that led me to write this piece.
 
-I built a project called [`sharefs`](https://github.com/harivansh-afk/sharefs) a few months ago on top of [dufs](https://github.com/sigoden/dufs), a rust file server. This was a 12k LOC rust system that allowed me to share files and view my filesystem in the web easily.
+I built a project called [`sharefs`](https://github.com/harivansh-afk/sharefs) a few months ago on top of [dufs](https://github.com/sigoden/dufs), a Rust file server. It was a 12k LOC Rust system that let me share files and browse my filesystem on the web.
 
-It mostly replaced google drive for me and let me leverage my homelab setup as a central host to quickly share notes with my friends and use my favorite editor (neovim) to jot down `.md` files and generate a web link with a simple `share <filename>` command.
+It mostly replaced Google Drive for me. It let me use my homelab as a central host to quickly share notes with my friends: I could jot down `.md` files in my favorite editor (Neovim) and generate a web link with a simple `share <filename>` command.
 
-Dufs had a pretty clean web ui, uploads, search and supported the WebDAV protocol so i could mount my spark's filesystem into apple's finder with a simple `command + k`. I added a CLI and HMAC so i could generate a url and share a file from my terminal easily.
+Dufs had a pretty clean web UI, uploads and search, and it supported WebDAV, so I could mount my Spark's filesystem in Apple's Finder with a simple `Command + K`. I added a CLI and HMAC-signed links so I could share a file straight from my terminal.
 
-I'm not gonna get much more into how it worked cuz it's not very relevant but let's just say my work on it was a lot of Claude slop.
+I'm not going to get much more into how it worked since it's not very relevant, but let's just say my work on it was a lot of Claude slop.
 
-Introducing [`share`](https://gist.github.com/harivansh-afk/692299c86d8c2bb826e7630522bd8c18), a simple bash script that does most of the same thing in ~200 lines of bash combined with caddy.
+Introducing [`share`](https://gist.github.com/harivansh-afk/692299c86d8c2bb826e7630522bd8c18), a simple Bash script that does most of the same things in ~200 lines on top of Caddy.
 
-The entire server just turns into a single systemd unit running a caddy server that has read-only access to my root filesystem. You can run it with nix using something like this:
+The entire server turns into a single systemd unit running Caddy with read-only access to my root filesystem. You can run it with Nix using something like this:
 
-{% <tabs names={["share.nix", "Caddyfile"]}> %}
+{% <tabs names={["share.nix", "caddyfile"]}> %}
 
 ```nix,linenos
 systemd.services.share = {
@@ -142,36 +144,36 @@ http://:39474 {
 
 {% </tabs> %}
 
-each link has its expiry time in the url, so caddy just reads it with a regex and returns a 410 once that time has passed.
+Each link has its expiry time in the URL, so Caddy reads it with a regex and returns a 410 once that time has passed.
 
-I also wrote up a quick man page that shows you how to use it:
+I also wrote a quick man page that shows how to use it:
 
-{{ <photo src="man-share.webp" alt="the share man page" /> }}
+{{ <photo src="man-share.webp" alt="The share man page" /> }}
 
-You can serve a file with `share AGENTS.md` like so and it renders perfectly in the browser:
+You can serve a file with `share AGENTS.md`, and it renders perfectly in the browser:
 
-{{ <photo src="share-file.webp" alt="a shared file open in the browser" /> }}
+{{ <photo src="share-file.webp" alt="A shared file open in the browser" /> }}
 
-you can even share an entire directory with caddy's built-in ui using `share <folder>` like so:
+You can even share an entire directory with Caddy's built-in UI using `share <folder>`:
 
-{{ <photo src="share-folder.webp" alt="a shared folder listing" /> }}
+{{ <photo src="share-folder.webp" alt="A shared folder listing" /> }}
 
-Whats cool about share is that it doesn't take a snapshot of the file / directory when i share it. It simply adds a symlink to a directory that caddy can serve. Meaning that if i make edits to that file in my terminal with neovim, it updates on the url in real time.
+What's cool about `share` is that it doesn't snapshot the file or directory when I share it. It just adds a symlink to a directory that Caddy serves, so if I edit that file in Neovim, the link always serves the latest version.
 
-Like i said before. This solves all my document sharing needs.
+It covers all my document-sharing needs.
 
-## closing
+## Closing
 
-that's pretty much it.
+That's pretty much it.
 
-i lost a few things but something i've come to realize is in the age of ai, less is more.
+I lost a few things, but I've come to realize that in the age of AI, less is more.
 
-I spent this last year shipping (a lot) and made almost 22000 commits on github spanning several companies and projects.
+I spent this last year shipping (a lot) and made almost 22,000 commits on GitHub across several companies and projects.
 
-i have come to learn that spending a lot more time understanding things on a deeper level as an engineer and steering away from shipping (as much) these past couple months has been an exercise to gain back the things i love about computers.
+These past couple of months I've spent a lot more time understanding things deeply and less time shipping, and it's been a way to win back the things I love about computers.
 
-ai can be good. but as i've talked about [before](https://x.com/HarivanshRathi/status/2105361997776794095), it dilutes the craft of engineering (by a lot)
+AI can be good, but as I've talked about [before](https://x.com/HarivanshRathi/status/2105361997776794095), it dilutes the craft of engineering (by a lot).
 
-Going deeper into concepts makes you appreciate the technology that exists already before you try and create more.
+Going deeper into concepts makes you appreciate the technology that already exists before you try to create more.
 
 Turns out, a lot of the things we need already exist.
