@@ -2,7 +2,7 @@
 
 Static site for `https://hari.cafe`, built with `zola` and `d2`.
 
-## Commands
+## Run
 
 1. `./build.sh diagrams` compiles `diagrams/<slug>/*.d2` into `static/generated/diagrams/`.
 2. `zola serve` runs local preview with live reload.
