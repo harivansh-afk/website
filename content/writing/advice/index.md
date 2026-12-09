@@ -1,5 +1,5 @@
 +++
-title = "on giving advice"
+title = "advice"
 date = 2026-12-09
 +++
 
