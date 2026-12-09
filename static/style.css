@@ -970,6 +970,13 @@ main > .blk:last-child {
   margin: 1.1rem 0;
 }
 
+.article blockquote {
+  margin: 1.75rem 0;
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--line);
+  color: var(--fg);
+}
+
 .article article > :last-child {
   margin-bottom: 0;
 }
