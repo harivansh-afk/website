@@ -15,7 +15,7 @@ readonly MAX_JS_GZ=4096
 # 2. CHECKS
 # ==============================================================================
 check_build() {
-  SITE_OUT="$STAGE" "$ROOT/build.sh" diagrams
+  "$ROOT/build.sh" diagrams
   rm -rf "$STAGE"
   zola --root "$ROOT" build --base-url http://127.0.0.1:4173 --output-dir "$STAGE"
   zola --root "$ROOT" check --skip-external-links
@@ -78,10 +78,15 @@ check_html() {
 
 check_budgets() {
   local home_gz js_gz
-  home_gz=$(cat "$STAGE/index.html" "$STAGE/style.css" | gzip -9 | wc -c)
+  if rg -l '<link rel="stylesheet"' "$STAGE" --glob '*.html'; then
+    echo "stylesheet link found; CSS must be inlined" >&2
+    exit 1
+  fi
+
+  home_gz=$(gzip -9 -c "$STAGE/index.html" | wc -c)
   js_gz=$(gzip -9 -c "$STAGE/site.js" | wc -c)
 
-  printf 'budget: / (html+css) = %d B gz (max %d B)\n' "$home_gz" "$MAX_HOME_GZ"
+  printf 'budget: / (inline css) = %d B gz (max %d B)\n' "$home_gz" "$MAX_HOME_GZ"
   printf 'budget: site.js      = %d B gz (max %d B)\n' "$js_gz" "$MAX_JS_GZ"
 
   if ((home_gz > MAX_HOME_GZ)); then

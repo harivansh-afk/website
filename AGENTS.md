@@ -17,5 +17,5 @@ Static site for `hari.cafe` built with `zola`, plain CSS (`static/style.css`), `
 - `content/`: Markdown pages, frontmatter, and co-located assets.
 - `data/`: `home.toml` and `software.toml`.
 - `templates/`: `base.html`, `components.html`, `signature.html`, `index.html`, `writing.html`, `article.html`, `software.html`, `counter.html`, `404.html`.
-- `static/`: `style.css`, `site.js`, `fonts/`, `software/`, `papers/`, `icon.svg`, `og.png`.
-- Serving and hit counting live in `~/Git/nix/hosts/spark/services/website.nix`.
+- `static/`: `style.css` (inlined into every page), `site.js`, `fonts/`, `software/`, `papers/`, `icon.svg`, `og.png`.
+- Cloudflare serves `dist/` through the `hari-cafe` Worker (`wrangler.toml`). Hit counting lives in `~/Git/nix/hosts/spark/services/website/`.

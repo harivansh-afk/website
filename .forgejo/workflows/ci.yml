@@ -26,4 +26,5 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: SITE_OUT=/srv/hari.cafe/dist ./build.sh
+      - run: ./build.sh
+      - run: CLOUDFLARE_API_TOKEN="$(cat /run/credentials/forgejo-runner-spark.service/cloudflare-api-token)" wrangler deploy

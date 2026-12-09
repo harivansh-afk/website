@@ -337,8 +337,12 @@
   }
 
   const zoom = createZoom();
-  initHit();
-  initSignature();
+  const shown = () => {
+    initHit();
+    initSignature();
+  };
+  if (document.prerendering) document.addEventListener("prerenderingchange", shown, { once: true });
+  else shown();
   initViews();
   initWho();
   initSoftware(zoom);
