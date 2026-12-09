@@ -7,8 +7,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly ROOT
-readonly OUT="${SITE_OUT:-$ROOT/dist}"
-readonly STAGE="${OUT}.next"
+readonly OUT="$ROOT/dist"
 readonly GENERATED="$ROOT/static/generated/diagrams"
 
 # ==============================================================================
@@ -26,19 +25,7 @@ build_diagrams() {
 }
 
 build_site() {
-  rm -rf "$STAGE"
-  zola --root "$ROOT" build --output-dir "$STAGE"
-  chmod -R a+rX "$STAGE"
-}
-
-swap_output() {
-  if [[ -d "$OUT" ]]; then
-    mv --exchange -T "$STAGE" "$OUT"
-    rm -rf "$STAGE"
-  else
-    mkdir -p "$(dirname "$OUT")"
-    mv "$STAGE" "$OUT"
-  fi
+  zola --root "$ROOT" build --force --output-dir "$OUT"
 }
 
 # ==============================================================================
@@ -50,7 +37,6 @@ main() {
     return 0
   fi
   build_site
-  swap_output
 }
 
 main "$@"

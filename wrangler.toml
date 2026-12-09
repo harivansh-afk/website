@@ -1,0 +1,17 @@
+name = "hari-cafe"
+account_id = "d73a984743f8be9a3de0aed322e5f005"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+send_metrics = false
+
+routes = [
+  { pattern = "hari.cafe/*", zone_name = "hari.cafe" },
+  { pattern = "www.hari.cafe/*", zone_name = "hari.cafe" },
+]
+
+[assets]
+directory = "dist"
+not_found_handling = "404-page"
+run_worker_first = ["/counter/hit", "/views.json"]

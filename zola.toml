@@ -1,4 +1,5 @@
 base_url = "https://hari.cafe"
+ignored_static = ["style.css"]
 
 [markdown.highlighting]
 light_theme = "cozybox-light"
