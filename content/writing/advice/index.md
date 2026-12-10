@@ -35,7 +35,7 @@ There are some cases where simple advice like this does not work well. And there
 
 If you think of a person as a function of their experiences evolving over time, its easy to grasp that advice is not always reasonable to someone at a certain point in their life. Advice is merely an input to this function. The same input will often yield very different outputs depending on the predefined parameters of this function. It takes great courage to blindly follow in someones footsteps or even to internalize certain advice when you're not at a point of time in your life where it completely resonates with you.
 
-{{ <photo src="just-build.webp"/> }}
+{{ <photo src="just-build.webp" alt="Bell curve meme: both ends say just build something cool"/> }}
 
 Time can be a forgiving obstacle. Someone for whom advice arrives too early may yet grow into it at a later moment in their life. We often refer to such a moment in modern times as 'clarity'. It is simply some experience or event spurring the gears in your head to make sense of a pieceof information you got a while ago.
 
@@ -54,7 +54,7 @@ If i cannot see past my own temperament, I think its valid to assume that neithe
 
 This, in my opinion, is why its quite important to know when and when not to take advice. You must be very careful as the downside of taking bad advice is consequential not just to your time but to how you live your life as a whole in some cases. A general rule of thumb is usually to not take advice from someone who you wouldn’t trade lives with. Simple as it is, this will likely filter most of the bad advice out pretty quickly.
 
-{{ <photo src="helix.svg"/> }}
+{{ <photo src="helix.svg" alt="Two lives by age: at your age, they were at a low"/> }}
 
 Something to remember is that most people have only done one or two great things in their life. The probability that one of them is exactly what you should be doing with your life is very low, and they probably know next to nothing about everything else. Coming back to my previous definition of a person, its hard to imagine that the stars somehow align and that your advisor has had just the right experiences and at the same time is completely aware of where you are on your own journey. This is not a requirement to good advice, just some perspective on how human opinion is usually formed/shared.
 
