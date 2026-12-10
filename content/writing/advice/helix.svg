@@ -1,31 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 255" width="760" height="255" font-family="ui-monospace, Menlo, monospace" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 224" width="760" height="224" font-family="ui-monospace, Menlo, monospace" font-size="14">
 <style>
 .band{fill:#dedad0;opacity:.55}
 .r{stroke:#c9c4b8;stroke-width:1}
 .them{stroke:#a9443c;fill:none;stroke-width:2}
 .hi{stroke:#a9443c;fill:none;stroke-width:5;stroke-linecap:round}
 .you{stroke:#3f6274;fill:none;stroke-width:2}
-.adv{stroke:#67655e;fill:none;stroke-width:1;stroke-dasharray:4 4}
+.adv{stroke:#67655e;fill:none;stroke-width:1.5;stroke-dasharray:4 4;animation:flow .6s linear infinite}
+.head{fill:#67655e}
 .t{fill:#4a4842}
 .tt,.dt{fill:#a9443c}
 .ty,.dy{fill:#3f6274}
+@keyframes flow{from{stroke-dashoffset:8}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.adv{animation:none}}
 @media (prefers-color-scheme: dark){
 .band{fill:#23221f;opacity:1}
 .r{stroke:#383733}
 .them,.hi{stroke:#cf8078}
 .you{stroke:#8daab9}
 .adv{stroke:#9e9b93}
+.head{fill:#9e9b93}
 .t{fill:#9e9b93}
 .tt,.dt{fill:#cf8078}
 .ty,.dy{fill:#8daab9}
 }
 </style>
+<defs><marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="band" x="350" y="72" width="100" height="116" rx="4"/>
 <line class="r" x1="90" y1="170.7" x2="90" y2="89.3"/><line class="r" x1="110" y1="146.8" x2="110" y2="113.2"/><line class="r" x1="130" y1="113.2" x2="130" y2="146.8"/><line class="r" x1="150" y1="89.3" x2="150" y2="170.7"/><line class="r" x1="170" y1="89.3" x2="170" y2="170.7"/><line class="r" x1="190" y1="113.2" x2="190" y2="146.8"/><line class="r" x1="210" y1="146.8" x2="210" y2="113.2"/><line class="r" x1="230" y1="170.7" x2="230" y2="89.3"/><line class="r" x1="250" y1="170.7" x2="250" y2="89.3"/><line class="r" x1="270" y1="146.8" x2="270" y2="113.2"/><line class="r" x1="290" y1="113.2" x2="290" y2="146.8"/><line class="r" x1="310" y1="89.3" x2="310" y2="170.7"/><line class="r" x1="330" y1="89.3" x2="330" y2="170.7"/><line class="r" x1="350" y1="113.2" x2="350" y2="146.8"/><line class="r" x1="370" y1="146.8" x2="370" y2="113.2"/><line class="r" x1="390" y1="170.7" x2="390" y2="89.3"/>
 <path class="them" d="M80,174.0 L84,173.5 L88,171.8 L92,169.2 L96,165.6 L100,161.1 L104,155.9 L108,150.0 L112,143.6 L116,136.9 L120,130.0 L124,123.1 L128,116.4 L132,110.0 L136,104.1 L140,98.9 L144,94.4 L148,90.8 L152,88.2 L156,86.5 L160,86.0 L164,86.5 L168,88.2 L172,90.8 L176,94.4 L180,98.9 L184,104.1 L188,110.0 L192,116.4 L196,123.1 L200,130.0 L204,136.9 L208,143.6 L212,150.0 L216,155.9 L220,161.1 L224,165.6 L228,169.2 L232,171.8 L236,173.5 L240,174.0 L244,173.5 L248,171.8 L252,169.2 L256,165.6 L260,161.1 L264,155.9 L268,150.0 L272,143.6 L276,136.9 L280,130.0 L284,123.1 L288,116.4 L292,110.0 L296,104.1 L300,98.9 L304,94.4 L308,90.8 L312,88.2 L316,86.5 L320,86.0 L324,86.5 L328,88.2 L332,90.8 L336,94.4 L340,98.9 L344,104.1 L348,110.0 L352,116.4 L356,123.1 L360,130.0 L364,136.9 L368,143.6 L372,150.0 L376,155.9 L380,161.1 L384,165.6 L388,169.2 L392,171.8 L396,173.5 L400,174.0 L404,173.5 L408,171.8 L412,169.2 L416,165.6 L420,161.1 L424,155.9 L428,150.0 L432,143.6 L436,136.9 L440,130.0 L444,123.1 L448,116.4 L452,110.0 L456,104.1 L460,98.9 L464,94.4 L468,90.8 L472,88.2 L476,86.5 L480,86.0 L484,86.5 L488,88.2 L492,90.8 L496,94.4 L500,98.9 L504,104.1 L508,110.0 L512,116.4 L516,123.1 L520,130.0 L524,136.9 L528,143.6 L532,150.0 L536,155.9 L540,161.1 L544,165.6 L548,169.2 L552,171.8 L556,173.5 L560,174.0 L564,173.5 L568,171.8 L572,169.2 L576,165.6 L580,161.1 L584,155.9 L588,150.0 L592,143.6 L596,136.9 L600,130.0 L604,123.1 L608,116.4 L612,110.0 L616,104.1 L620,98.9 L624,94.4 L628,90.8 L632,88.2 L636,86.5 L640,86.0"/>
 <path class="hi" d="M350,113.2 L354,119.7 L358,126.5 L362,133.5 L366,140.3 L370,146.8 L374,153.0 L378,158.6 L382,163.5 L386,167.5 L390,170.7 L394,172.8 L398,173.9 L402,173.9 L406,172.8 L410,170.7 L414,167.5 L418,163.5 L422,158.6 L426,153.0 L430,146.8 L434,140.3 L438,133.5 L442,126.5 L446,119.7 L450,113.2"/>
 <path class="you" d="M80,86.0 L84,86.5 L88,88.2 L92,90.8 L96,94.4 L100,98.9 L104,104.1 L108,110.0 L112,116.4 L116,123.1 L120,130.0 L124,136.9 L128,143.6 L132,150.0 L136,155.9 L140,161.1 L144,165.6 L148,169.2 L152,171.8 L156,173.5 L160,174.0 L164,173.5 L168,171.8 L172,169.2 L176,165.6 L180,161.1 L184,155.9 L188,150.0 L192,143.6 L196,136.9 L200,130.0 L204,123.1 L208,116.4 L212,110.0 L216,104.1 L220,98.9 L224,94.4 L228,90.8 L232,88.2 L236,86.5 L240,86.0 L244,86.5 L248,88.2 L252,90.8 L256,94.4 L260,98.9 L264,104.1 L268,110.0 L272,116.4 L276,123.1 L280,130.0 L284,136.9 L288,143.6 L292,150.0 L296,155.9 L300,161.1 L304,165.6 L308,169.2 L312,171.8 L316,173.5 L320,174.0 L324,173.5 L328,171.8 L332,169.2 L336,165.6 L340,161.1 L344,155.9 L348,150.0 L352,143.6 L356,136.9 L360,130.0 L364,123.1 L368,116.4 L372,110.0 L376,104.1 L380,98.9 L384,94.4 L388,90.8 L392,88.2 L396,86.5 L400,86.0"/>
-<path class="adv" d="M636,76 Q520.0,-4 406,76"/>
+<path class="adv" marker-end="url(#h)" d="M636,76 Q520.0,-4 408,77"/>
 <text class="t" x="520.0" y="26" text-anchor="middle">advice</text>
 <circle class="dy" cx="400" cy="86" r="5"/>
 <circle class="dt" cx="640" cy="86" r="5"/>
@@ -34,5 +39,5 @@
 <text class="tt" x="400" y="208" text-anchor="middle">them at your age</text>
 <text class="tt" x="68" y="179.0" text-anchor="end">them</text>
 <text class="ty" x="68" y="91.0" text-anchor="end">you</text>
-<text class="t" x="360.0" y="246" text-anchor="middle">age →</text>
+<text class="t" x="68" y="208" text-anchor="end">time →</text>
 </svg>

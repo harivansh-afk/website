@@ -1006,6 +1006,7 @@ main > .blk:last-child {
 }
 
 .article figure img {
+  margin-inline: auto;
   cursor: zoom-in;
   border-radius: 4px;
 }
