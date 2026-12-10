@@ -1,25 +1,25 @@
 [[work]]
-name = "indexable"
+name = "Indexable"
 href = "https://ix.dev"
 when = "2026"
 
 [[work]]
-name = "phia"
+name = "Phia"
 href = "https://www.phia.com"
 when = "2025"
 
 [[work]]
-name = "dueflow"
+name = "Dueflow"
 href = "https://www.dueflow.co/"
 when = "2025"
 
 [[work]]
-name = "unikove"
+name = "Unikove"
 href = "https://unikove.com/"
 when = "2023"
 
 [[work]]
-name = "moglix"
+name = "Moglix"
 href = "https://www.moglix.com/"
 when = "2022"
 
@@ -33,30 +33,30 @@ href = "https://boundaryml.com/blog/compiling-baml-to-rust"
 repo = "https://github.com/BoundaryML/baml/pulls?q=is%3Apr+state%3Amerged+author%3Aharivansh-afk"
 
 [[projects]]
-name = "agent-computer"
+name = "Agent computer"
 href = "https://agentcomputer.ai"
 repo = "https://github.com/AgentComputerAI"
 
 [[projects]]
-name = "touchtips"
+name = "Touchtips"
 tag = "iOS"
 href = "https://touchtips.app/ios"
 repo = "https://github.com/harivansh-afk/TouchTips"
 
 [[projects]]
-name = "mixbridge"
+name = "Mixbridge"
 tag = "iOS"
 href = "https://apps.apple.com/us/app/mixbridge/id6755342141"
 repo = "https://github.com/harivansh-afk/mixbridge-ios"
 
 [[projects]]
-name = "crypto prediction"
+name = "Crypto prediction"
 tag = "Research"
 href = "/papers/crypto-lstm"
 repo = "https://github.com/harivansh-afk/CryptoCurrencyPredictionLSTM"
 
 [[projects]]
-name = "deduplicating vm disks"
+name = "Deduplicating VM disks"
 tag = "Research"
 href = "/papers/the-costs-and-benefits-of-deduplicating-vm-disks"
 repo = "https://github.com/harivansh-afk/cas"
