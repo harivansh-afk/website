@@ -61,7 +61,7 @@ BAML may look like a small language from the outside, but it is extremely featur
 {{ <diagram
   name="pipeline"
   label="The BAML compiler pipeline"
-  alt="The BAML compiler: source, tokens, CST, AST, HIR, TIR and MIR are shared. From MIR one path emits bytecode for the VM exec loop; the new path emits Rust, built by rustc with fat LTO into compiled functions. Both live in one executable with the heap, GC and BTEL, and call each other."
+  alt=""
 /> }}
 
 This diagram shows the inner workings of the BAML compiler and all of its intermediate representations. We chose to compile from MIR (mid-level intermediate representation), one level above bytecode. Any higher and we would have to redo all of BAML's lowering ourselves and hope we made the same choices as the bytecode compiler.
@@ -140,7 +140,7 @@ fn user.sum(xs: int[]) -> int {
 {{ <diagram
   name="sum-cfg"
   label="The control-flow graph of sum"
-  alt="The control-flow graph of sum: bb0 to bb1 to bb2, which branches to bb5 or bb3; bb5 jumps back to bb1; bb3 goes to bb4 and returns."
+  alt=""
 /> }}
 
 Note that the arrow from `bb5` back to `bb1` is the only jump that goes backwards.
@@ -203,7 +203,7 @@ To resume, the VM switches the stack pointer back to the fiber and restores the 
 {{ <diagram
   name="fiber-switch"
   label="Fiber stack pointer swap across running, suspend, and resume"
-  alt="Three panels: classify runs on the fiber; suspend swaps the stack pointer back to the VM with Await(fut); resume swaps it back into suspend."
+  alt=""
 /> }}
 
 Functions that never suspend pay almost nothing. A suspended task occupies ~3.7 KB in memory (depending on object being a generic or growing container like array).

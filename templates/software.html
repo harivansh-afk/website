@@ -14,7 +14,7 @@
     {% set meta = get_image_metadata(path=poster) -%}
     <figure class="piece{% if piece.phone is defined and piece.phone %} piece-phone{% endif %}" data-piece="{{ piece.name }}"{% if piece.clip is defined and piece.clip %} data-clip="{{ get_url(path="software/" ~ piece.name ~ ".mp4", cachebust=true) }}"{% endif %}{% if piece.sound is defined and piece.sound %} data-sound="true"{% endif %}>
       <button class="piece-frame" type="button" aria-label="enlarge {{ piece.name }}">
-        <img src="{{ get_url(path=poster, cachebust=true) }}" width="{{ meta.width }}" height="{{ meta.height }}" alt="{{ piece.name }} preview"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+        <img src="{{ get_url(path=poster, cachebust=true) }}" width="{{ meta.width }}" height="{{ meta.height }}" alt=""{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
         {% if piece.sound is defined and piece.sound %}<span class="piece-play" aria-hidden="true"></span>{% endif %}
       </button>
       <figcaption>

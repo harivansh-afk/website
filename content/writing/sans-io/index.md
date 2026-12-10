@@ -15,7 +15,7 @@ I separate the retry logic from those operations by having the caller supply the
 {{ <diagram
   name="request-boundary"
   label="I/O and request state"
-  alt="The caller reads the clock and socket, then calls tick(now) or on_reply(). Request owns its state and returns Send or Complete actions for the caller to perform."
+  alt=""
   caption="If <code>tick(now)</code> returns <code>Send</code>, the caller sends the request. When a reply arrives, it calls <code>on_reply()</code>."
 /> }}
 
@@ -60,7 +60,7 @@ A test can deliver the reply before checking the deadline, or call `tick` at the
 {{ <diagram
   name="retry-order"
   label="Reply and timeout delivery orders"
-  alt="Both histories start with request 7 pending. Reply then tick at ten seconds returns Complete then no action. Tick at ten seconds then reply returns Send then Complete. Both complete once, but only the second ordering requests a retry."
+  alt=""
   caption="Processing the reply before <code>tick(10s)</code> prevents a <code>Send</code> action."
 /> }}
 

@@ -41,7 +41,7 @@ Caddy has its own local certificate authority, which it uses here to sign a cert
 
 Pretty cool, isn't it?
 
-{{ <photo src="hello-world.webp" alt="Hello world! served by Caddy on localhost" /> }}
+{{ <photo src="hello-world.webp" alt="" /> }}
 
 You can do some other cool things with it out of the box, which you can read about in the [docs](https://caddyserver.com/docs/). I won't get into them here in the interest of time.
 
@@ -68,7 +68,7 @@ The entire flow looks something like this:
 {{ <diagram
   name="flow"
   label="Where TLS ends between the browser and Caddy"
-  alt="The browser speaks HTTPS to Cloudflare, which holds the certificate, so TLS ends there. Cloudflare sends the request down an encrypted tunnel that cloudflared on the Spark dialed out, and cloudflared hands it to Caddy on port 80 as plain HTTP."
+  alt=""
 /> }}
 
 And the `Caddyfile` looks pretty simple too:
@@ -150,15 +150,15 @@ Each link has its expiry time in the URL, so Caddy reads it with a regex and ret
 
 I also wrote a quick man page that shows how to use it:
 
-{{ <photo src="man-share.webp" alt="The share man page" /> }}
+{{ <photo src="man-share.webp" alt="" /> }}
 
 You can serve a file with `share AGENTS.md`, and it renders perfectly in the browser:
 
-{{ <photo src="share-file.webp" alt="A shared file open in the browser" /> }}
+{{ <photo src="share-file.webp" alt="" /> }}
 
 You can even share an entire directory with Caddy's built-in UI using `share <folder>`:
 
-{{ <photo src="share-folder.webp" alt="A shared folder listing" /> }}
+{{ <photo src="share-folder.webp" alt="" /> }}
 
 What's cool about `share` is that it doesn't snapshot the file or directory when I share it. It just adds a symlink to a directory that Caddy serves, so if I edit that file in Neovim, the link always serves the latest version.
 

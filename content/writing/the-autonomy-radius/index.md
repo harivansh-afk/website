@@ -42,7 +42,7 @@ Better models do help. Asking a stronger model to reread the code still doesn't 
 {{ <diagram
   name="autonomy-radius"
   label="The autonomy radius"
-  alt="Feedback expands the work an agent can evaluate independently: compiler feedback, structural checks, runtime validation, and production evidence surround the agent."
+  alt=""
   caption="Figure 1. A conceptual boundary, not a measurement. Each added check makes another kind of decision available to the agent."
 /> }}
 
@@ -81,7 +81,7 @@ The lint catches that partial instrumentation. If you've decided that individual
 {{ <diagram
   name="missing-span"
   label="The missing span"
-  alt="Two illustrative traces: an unexplained gap becomes a named receive_body operation."
+  alt=""
   caption="Figure 2. The same illustrative operation, with and without a span around the wait. Widths are schematic, not measured timings."
 /> }}
 
@@ -113,7 +113,7 @@ That is the investment: give the agent a way to evaluate the specific thing you 
 {{ <diagram
   name="harness-loop"
   label="The working loop"
-  alt="An agent revises a candidate against a harness; failures return evidence and passing work proceeds to the next gate."
+  alt=""
   caption="Figure 3. The agent can iterate against an existing contract. Humans define the requirements and revise checks that fail to capture them."
 /> }}
 
@@ -132,7 +132,7 @@ A workload that killed the writer and reopened the journal caught exactly that: 
 {{ <diagram
   name="journal-history"
   label="History across a crash"
-  alt="A journal flushes through sequence 4, restarts, and incorrectly acknowledges sequence 0."
+  alt=""
   caption="Figure 4. A simplified journal showing the recorded failure. The checker retains the durable boundary across the restart."
 /> }}
 
