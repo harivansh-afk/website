@@ -41,8 +41,6 @@ Caddy has its own local certificate authority, which it uses here to sign a cert
 
 Pretty cool, isn't it?
 
-{{ <photo src="hello-world.webp" alt="" /> }}
-
 You can do some other cool things with it out of the box, which you can read about in the [docs](https://caddyserver.com/docs/). I won't get into them here in the interest of time.
 
 ## How does it work?
