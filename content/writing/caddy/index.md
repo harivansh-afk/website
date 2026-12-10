@@ -1,5 +1,5 @@
 +++
-title = "Caddy is cool"
+title = "caddy is cool"
 date = 2026-12-05
 +++
 
