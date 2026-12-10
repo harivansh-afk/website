@@ -3,7 +3,7 @@ title = "the autonomy radius"
 date = 2026-09-01
 +++
 
-Adapted from my talk at the [YC AI unconference](https://x.com/dexhorthy/status/2084319444361503157), August 2026.
+Adapted from my talk at the [YC AI unconference](https://x.com/dexhorthy/status/2084319444361503157), August 2026 (written with Claude-Fable-5)
 
 At [Indexable](https://ix.dev/), we're a team of three maintaining a monorepo with over 1.5 million lines of [Rust](https://www.rust-lang.org/).
 
