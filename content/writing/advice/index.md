@@ -17,7 +17,8 @@ I went proceeded to go heads down for 3 months in my dorm at the time and built 
 
 In hindsight advice such as this can be quite intimidating to someone who has never built something. To someone coming from the corporate world for example, this sounds super difficult and they, in their mind, immediately have the following thoughts -
 
-How can i find something ‘cool’, go 0→1 on it in only a few weeks and have the courage to show off my shitty little project to others? 
+How can i find something ‘cool’, go 0→1 on it in only a few weeks and have the courage to show off my shitty little project to others?
+
 How do i know its impressive on a technical level? How do i know the idea itself isnt invalid to start with? How embarrassing ! How pitiful !
 
 I would be lying if i said i had none of these thoughts when I was given this advice. In an ideal world it should have perfectly brought across the serendipitous nature of startups and brought with it a moment of clarity.
@@ -34,11 +35,12 @@ There are some cases where simple advice like this does not work well. And there
 
 If you think of a person as a function of their experiences evolving over time, its easy to grasp that advice is not always reasonable to someone at a certain point in their life. Advice is merely an input to this function. The same input will often yield very different outputs depending on the predefined parameters of this function. It takes great courage to blindly follow in someones footsteps or even to internalize certain advice when you're not at a point of time in your life where it completely resonates with you.
 
-{{ <photo src="just-build.webp" alt="Bell curve meme: both ends say just build something cool, the middle cries that you have to validate your idea and get traction first" /> }}
+{{ <photo src="just-build.webp"/> }}
 
 Time can be a forgiving obstacle. Someone for whom advice arrives too early may yet grow into it at a later moment in their life. We often refer to such a moment in modern times as 'clarity'. It is simply some experience or event spurring the gears in your head to make sense of a pieceof information you got a while ago.
 
 The harder case is the person for whom it will never fit, because they are simply not constituted the same way as the advisor.
+
 Something thats still hard for me to internalize is that we are all very different people.
 
 By default, a highly conscientious person does not understand how a low conscientious person thinks. 
@@ -50,7 +52,11 @@ Bringing this back to my earlier point, its really hard to give advice to the no
 
 If i cannot see past my own temperament, I think its valid to assume that neither can the person advising you.
 
-This, in my opinion, is why its quite important to know when and when not to take advice. You must be very careful as the downside of taking bad advice is consequential not just to your time but to how you live your life as a whole in some cases. A general rule of thumb is usually to not take advice from someone who you wouldn’t trade lives with. Simple as it is, this will likely filter most of the bad advice out pretty quickly. Something to remember is that most people have only done one or two great things in their life. The probability that one of them is exactly what you should be doing with your life is very low, and they probably know next to nothing about everything else. Coming back to my previous definition of a person, its hard to imagine that the stars somehow align and that your advisor has had just the right experiences and at the same time is completely aware of where you are on your own journey. This is not a requirement to good advice, just some perspective on how human opinion is usually formed/shared.
+This, in my opinion, is why its quite important to know when and when not to take advice. You must be very careful as the downside of taking bad advice is consequential not just to your time but to how you live your life as a whole in some cases. A general rule of thumb is usually to not take advice from someone who you wouldn’t trade lives with. Simple as it is, this will likely filter most of the bad advice out pretty quickly.
+
+{{ <photo src="helix.svg"/> }}
+
+Something to remember is that most people have only done one or two great things in their life. The probability that one of them is exactly what you should be doing with your life is very low, and they probably know next to nothing about everything else. Coming back to my previous definition of a person, its hard to imagine that the stars somehow align and that your advisor has had just the right experiences and at the same time is completely aware of where you are on your own journey. This is not a requirement to good advice, just some perspective on how human opinion is usually formed/shared.
 
 The only advice i now trust myself to give is the kind that does not presume you think the same way as i do. This might be disappointing to you are the reader, but no i donot have it all figured out. This simply limits my ability to give advice to others. I hope to one day be in a position where i can more confidently make enough behavioral judgements on complex individuals to give them useful advice.
 
