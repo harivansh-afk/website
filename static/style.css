@@ -1432,7 +1432,7 @@ pre.giallo {
     --piece-drop: -3.75rem;
   }
 
-  [data-piece="agentcomputer"] {
+  [data-piece="agent-computer"] {
     --piece-col: 14 / span 8;
     --piece-drop: -3.1rem;
   }

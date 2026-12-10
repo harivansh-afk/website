@@ -33,7 +33,7 @@ href = "https://boundaryml.com/blog/compiling-baml-to-rust"
 repo = "https://github.com/BoundaryML/baml/pulls?q=is%3Apr+state%3Amerged+author%3Aharivansh-afk"
 
 [[projects]]
-name = "Agent computer"
+name = "Agent Computer"
 href = "https://agentcomputer.ai"
 repo = "https://github.com/AgentComputerAI"
 

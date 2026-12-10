@@ -1,73 +1,73 @@
 [[items]]
-name = "mixbridge"
+name = "Mixbridge"
 href = "https://mixbridge.app/ios"
 note = "a beautiful listening experience"
 phone = true
 clip = true
 
 [[items]]
-name = "touchtips"
+name = "Touchtips"
 href = "https://touchtips.app/ios"
 note = "never forget when where and who you met"
 clip = true
 sound = true
 
 [[items]]
-name = "einstein"
+name = "Einstein"
 href = "https://www.cnet.com/tech/services-and-software/companion-einstein-ai-tool/"
-note = "ai that does your homework"
+note = "AI that does your homework"
 status = "cease and desisted :("
 
 [[items]]
-name = "draw"
+name = "Draw"
 href = "https://github.com/harivansh-afk/draw"
-note = "self-hosted excalidraw with real-time collaboration"
+note = "self-hosted Excalidraw with real-time collaboration"
 clip = true
 
 [[items]]
-name = "roomcast"
+name = "Roomcast"
 href = "https://github.com/harivansh-afk/roomcast"
-note = "play any movie, tv-show or music video under the sun"
+note = "play any movie, TV show or music video under the sun"
 phone = true
 clip = true
 
 [[items]]
-name = "mux"
+name = "Mux"
 href = "https://github.com/harivansh-afk/mux"
-note = "a stateless, host-agnostic, macos-native terminal multiplexing client for libghostty"
+note = "a stateless, host-agnostic, macOS-native terminal multiplexing client for libghostty"
 status = "no longer maintained"
 clip = true
 
 [[items]]
 name = "deskctl"
 href = "https://deskctl.dev"
-note = "non-interactive x11 cli for agents"
+note = "non-interactive X11 CLI for agents"
 status = "no longer maintained"
 clip = true
 
 [[items]]
-name = "nap"
+name = "Nap"
 href = "https://github.com/harivansh-afk/nap"
-note = "extend your mac's display to a linux machine's monitor (realtime)"
+note = "extend your Mac's display to a Linux machine's monitor (realtime)"
 phone = true
 clip = true
 
 [[items]]
-name = "betternas"
+name = "BetterNAS"
 href = "https://betternas.com"
-note = "macos-native filesystem admin over http"
+note = "macOS-native filesystem admin over HTTP"
 status = "no longer maintained"
 clip = true
 
 [[items]]
-name = "pierrejo"
+name = "Pierrejo"
 href = "https://github.com/harivansh-afk/pierrejo"
-note = "beautiful and instantaneous diff viewing for forgejo"
+note = "beautiful and instantaneous diff viewing for Forgejo"
 clip = true
 
 [[items]]
-name = "agentcomputer"
+name = "Agent Computer"
 href = "https://github.com/AgentComputerAI"
-note = "isolated cloud computers for ai-agents"
+note = "isolated cloud computers for AI agents"
 status = "no longer maintained"
 clip = true
