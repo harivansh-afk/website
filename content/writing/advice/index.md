@@ -34,7 +34,7 @@ There are some cases where simple advice like this does not work well. And there
 
 If you think of a person as a function of their experiences evolving over time, its easy to grasp that advice is not always reasonable to someone at a certain point in their life. Advice is merely an input to this function. The same input will often yield very different outputs depending on the predefined parameters of this function. It takes great courage to blindly follow in someones footsteps or even to internalize certain advice when you're not at a point of time in your life where it completely resonates with you.
 
-[meme]
+{{ <photo src="just-build.webp" alt="Bell curve meme: both ends say just build something cool, the middle cries that you have to validate your idea and get traction first" /> }}
 
 Time can be a forgiving obstacle. Someone for whom advice arrives too early may yet grow into it at a later moment in their life. We often refer to such a moment in modern times as 'clarity'. It is simply some experience or event spurring the gears in your head to make sense of a pieceof information you got a while ago.
 
