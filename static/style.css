@@ -971,10 +971,18 @@ main > .blk:last-child {
 }
 
 .article blockquote {
-  margin: 1.75rem 0;
+  position: relative;
+  margin: 1.1rem 0;
   padding-left: 1.1rem;
-  border-left: 2px solid var(--line);
   color: var(--fg);
+}
+
+.article blockquote::before {
+  content: "";
+  position: absolute;
+  inset: 0.25em auto 0.25em 0;
+  width: 2px;
+  background: var(--fg);
 }
 
 .article article > :last-child {
