@@ -14,4 +14,4 @@ routes = [
 [assets]
 directory = "dist"
 not_found_handling = "404-page"
-run_worker_first = ["/counter/hit", "/views.json"]
+run_worker_first = ["/counter/hit", "/views.json", "/hermes"]
