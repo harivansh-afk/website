@@ -280,6 +280,11 @@ a:not(.bare):is(:hover, :focus-visible) {
   align-items: baseline;
 }
 
+.top > .who {
+  font-size: var(--text-mark);
+  letter-spacing: -0.01em;
+}
+
 .who-letter {
   position: relative;
   display: inline-block;
@@ -330,7 +335,7 @@ a:not(.bare):is(:hover, :focus-visible) {
 }
 
 .top-nav .dots-rb {
-  left: calc(100% + 0.3rem);
+  left: calc(100% + 0.2rem);
 }
 
 .top-nav a:is(:hover, :focus-visible, [aria-current]) .dots-bracket {
@@ -814,10 +819,6 @@ main > .blk:last-child {
 
 .article-meta > :first-child {
   color: var(--muted);
-}
-
-.article-meta [data-views] {
-  min-height: 1.5em;
 }
 
 .toc {
