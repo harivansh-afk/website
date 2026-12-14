@@ -45,7 +45,7 @@
       <a class="who bare" href="/" aria-label="hari" data-who><span class="who-letter">h</span><span class="who-letter">a</span><span class="who-letter">r</span><span class="who-letter">i</span></a>
       {%- endif %}
       <nav class="top-nav" aria-label="site">
-        {%- for name in ["writing", "software"] %}
+        {%- for name in ["writing"] %}
         {%- set href = "/" ~ name ~ "/" %}
         <a class="bare" href="{{ href }}" data-section="{{ name }}"{% if path is starting_with(pat=href) %} aria-current="page"{% endif %}>
           <span class="dots dots-bracket dots-lb" aria-hidden="true"><svg viewBox="0 0 3 8"><circle cx="0.5" cy="0.5" r="0.36"/><circle cx="1.5" cy="0.5" r="0.36"/><circle cx="2.5" cy="0.5" r="0.36"/>{% for y in [1.5, 2.5, 3.5, 4.5, 5.5, 6.5] %}<circle cx="0.5" cy="{{ y }}" r="0.36"/>{% endfor %}<circle cx="0.5" cy="7.5" r="0.36"/><circle cx="1.5" cy="7.5" r="0.36"/><circle cx="2.5" cy="7.5" r="0.36"/></svg></span>

@@ -14,7 +14,7 @@ Static site for `https://hari.cafe`, built with `zola` and `d2`.
 - `zola.toml`: site URL and Giallo syntax highlighting config.
 - `syntax/`: BAML TextMate grammar and Cozybox light/dark highlighting themes.
 - `content/`: Markdown pages, frontmatter, and co-located assets.
-- `data/`: `home.toml` and `software.toml`.
+- `data/`: `home.toml`.
 - `diagrams/`: D2 sources importing `diagrams/theme.d2`.
 - `templates/`: Tera layouts extending `base.html`, plus `components.html` and `signature.html`.
 - `static/`: `style.css` (inlined into every page), `site.js`, `fonts/`, `papers/`, `icon.svg`, `og.png`.
