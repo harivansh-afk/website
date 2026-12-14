@@ -48,6 +48,9 @@
     const EASE = 0.22;
     const BAND = 80;
     const values = letters.map(() => 0);
+    const kids = [...el.children];
+    const first = kids.indexOf(letters[0]);
+    const edges = kids.filter((node) => !letters.includes(node)).map((node) => [node, kids.indexOf(node) < first ? -1 : 1]);
 
     let rest = null;
     let cursor = null;
@@ -88,6 +91,9 @@
       for (let i = 0; i < letters.length; i++) {
         const k = values[i];
         letters[i].style.transform = k ? `translateX(${(shifts[i] - center).toFixed(2)}px) scale(${(1 + GROW * k).toFixed(4)})` : "";
+      }
+      for (const [node, side] of edges) {
+        node.style.transform = center ? `translateX(${(side * center).toFixed(2)}px)` : "";
       }
 
       if (moving) raf = requestAnimationFrame(step);
