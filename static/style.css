@@ -365,10 +365,6 @@ a:not(.bare):is(:hover, :focus-visible) {
   color: var(--blue);
 }
 
-.top-nav a[aria-current][data-section="software"] .dots-bracket {
-  color: var(--amber);
-}
-
 .blk {
   padding-bottom: clamp(3.5rem, 2.5rem + 3vw, 6.5rem);
 }
