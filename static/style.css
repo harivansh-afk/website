@@ -639,21 +639,8 @@ main > .blk:last-child {
 
 .foot {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem 2.25rem;
+  justify-content: flex-end;
   padding-bottom: 0;
-}
-
-.elsewhere {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  font-family: var(--pixel);
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
 }
 
 .colophon {
