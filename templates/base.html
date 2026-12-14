@@ -32,6 +32,7 @@
   <meta name="robots" content="noindex">
   {%- endif %}
   <link rel="preload" href="/fonts/SuisseIntl-Light.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
   <style>{{ load_data(path="static/style.css", format="plain") | safe }}</style>
   <script defer src="{{ get_url(path="site.js", cachebust=true) }}"></script>
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/papers/*"}}]},"eagerness":"moderate"}]}</script>
@@ -47,9 +48,11 @@
         {%- for name in ["writing"] %}
         {%- set href = "/" ~ name ~ "/" %}
         {%- set current = path is starting_with(pat=href) %}
+        {%- set bracket = '<svg viewBox="0 0 3 8"><circle cx="0.5" cy="0.5" r="0.36"/><circle cx="1.5" cy="0.5" r="0.36"/><circle cx="2.5" cy="0.5" r="0.36"/><circle cx="0.5" cy="1.5" r="0.36"/><circle cx="0.5" cy="2.5" r="0.36"/><circle cx="0.5" cy="3.5" r="0.36"/><circle cx="0.5" cy="4.5" r="0.36"/><circle cx="0.5" cy="5.5" r="0.36"/><circle cx="0.5" cy="6.5" r="0.36"/><circle cx="0.5" cy="7.5" r="0.36"/><circle cx="1.5" cy="7.5" r="0.36"/><circle cx="2.5" cy="7.5" r="0.36"/></svg>' %}
         <a class="who bare" href="{{ href }}" data-who{% if current %} aria-current="page"{% endif %}>
+          <span class="dots dots-bracket dots-lb" aria-hidden="true">{{ bracket | safe }}</span>
           {%- if current and path != href %}<span class="dots dots-back"><svg viewBox="0 0 3 5" aria-hidden="true"><circle cx="2.5" cy="0.5" r="0.36"/><circle cx="1.5" cy="1.5" r="0.36"/><circle cx="0.5" cy="2.5" r="0.36"/><circle cx="1.5" cy="3.5" r="0.36"/><circle cx="2.5" cy="4.5" r="0.36"/></svg><span class="sr-only">back to </span></span>{% endif %}
-          {%- for c in name | split(pat="") %}{% if c %}<span class="who-letter">{{ c }}</span>{% endif %}{% endfor %}
+          {%- for c in name | split(pat="") %}{% if c %}<span class="who-letter">{{ c }}</span>{% endif %}{% endfor %}<span class="dots dots-bracket dots-rb" aria-hidden="true">{{ bracket | safe }}</span>
         </a>
         {%- endfor %}
       </nav>

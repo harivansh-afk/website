@@ -16,6 +16,9 @@
       observer.disconnect();
     });
     observer.observe(sig);
+    sig.addEventListener("click", () => {
+      for (const anim of sig.getAnimations({ subtree: true })) anim.currentTime = 0;
+    });
   }
 
   function initViews() {
