@@ -281,8 +281,14 @@ a:not(.bare):is(:hover, :focus-visible) {
 }
 
 .top > .who {
+  font-family: var(--mono);
   font-size: var(--text-mark);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.133em;
+}
+
+.who-slant {
+  display: inline-block;
+  transform: skewX(-12deg);
 }
 
 .who-letter {
