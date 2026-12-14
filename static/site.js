@@ -141,14 +141,16 @@
       const to = `translate(${box.x}px, ${box.y}px) scale(1)`;
 
       dialog = document.createElement("dialog");
-      dialog.className = media.solid ? "zoom solid" : "zoom";
+      dialog.className = "zoom";
       dialog.setAttribute("aria-label", media.alt || "enlarged view");
 
-      const node = media.video ? buildVideo(media) : buildImage(media);
+      const node = document.createElement("img");
+      node.src = media.src;
+      node.alt = media.alt || "";
       node.className = "zoom-media";
       node.style.width = `${box.width}px`;
       node.style.height = `${box.height}px`;
-      node.style.borderRadius = media.radius || "4px";
+      node.style.borderRadius = "4px";
       node.style.transform = to;
 
       dialog.append(node);
@@ -157,11 +159,7 @@
       source.style.visibility = "hidden";
       dialog.showModal();
 
-      const closeOnGesture = (e) => {
-        if (media.sound && e.target === node) return;
-        close(from, to, node);
-      };
-      dialog.addEventListener("click", closeOnGesture);
+      dialog.addEventListener("click", () => close(from, to, node));
       dialog.addEventListener("cancel", (e) => {
         e.preventDefault();
         close(from, to, node);
@@ -187,78 +185,6 @@
     }
 
     return { open };
-  }
-
-  function buildImage(media) {
-    const img = document.createElement("img");
-    img.src = media.src;
-    img.alt = media.alt || "";
-    return img;
-  }
-
-  function buildVideo(media) {
-    const video = document.createElement("video");
-    video.src = media.video;
-    video.poster = media.src;
-    video.muted = !media.sound;
-    video.loop = !media.sound;
-    video.controls = Boolean(media.sound);
-    video.playsInline = true;
-    video.autoplay = true;
-    video.play().catch(() => {});
-    return video;
-  }
-
-  function initSoftware(zoom) {
-    const canvas = document.querySelector("[data-canvas]");
-    if (!canvas) return;
-
-    function startPreview(piece) {
-      const clip = piece.dataset.clip;
-      if (!clip || piece.dataset.sound === "true") return;
-      const frame = piece.querySelector(".piece-frame");
-      if (!frame || frame.querySelector("video")) return;
-      const video = document.createElement("video");
-      video.src = clip;
-      video.muted = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.autoplay = true;
-      video.setAttribute("aria-hidden", "true");
-      video.addEventListener("playing", () => video.classList.add("on"), { once: true });
-      frame.append(video);
-    }
-
-    function stopPreview(piece) {
-      piece.querySelector(".piece-frame video")?.remove();
-    }
-
-    canvas.addEventListener("pointerover", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const piece = e.target.closest("[data-piece]");
-      if (piece) startPreview(piece);
-    });
-
-    canvas.addEventListener("pointerout", (e) => {
-      const piece = e.target.closest("[data-piece]");
-      if (!piece || piece.contains(e.relatedTarget)) return;
-      stopPreview(piece);
-    });
-
-    canvas.addEventListener("click", (e) => {
-      const frame = e.target.closest(".piece-frame");
-      if (!frame) return;
-      const piece = frame.closest("[data-piece]");
-      const img = frame.querySelector("img");
-      zoom.open(frame, {
-        src: img.currentSrc || img.src,
-        alt: img.alt,
-        video: piece.dataset.clip || "",
-        sound: piece.dataset.sound === "true",
-        radius: getComputedStyle(frame).borderRadius,
-        solid: true,
-      });
-    });
   }
 
   function enhanceCodeBlocks(article) {
@@ -345,6 +271,5 @@
   else shown();
   initViews();
   initWho();
-  initSoftware(zoom);
   initArticle(zoom);
 })();

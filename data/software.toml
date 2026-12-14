@@ -1,73 +1,59 @@
 [[items]]
-name = "Mixbridge"
-href = "https://mixbridge.app/ios"
-note = "a beautiful listening experience"
-phone = true
-clip = true
-
-[[items]]
-name = "Touchtips"
-href = "https://touchtips.app/ios"
-note = "never forget when where and who you met"
-clip = true
-sound = true
-
-[[items]]
-name = "Einstein"
-href = "https://www.cnet.com/tech/services-and-software/companion-einstein-ai-tool/"
-note = "AI that does your homework"
-status = "cease and desisted :("
-
-[[items]]
 name = "Draw"
 href = "https://github.com/harivansh-afk/draw"
-note = "self-hosted Excalidraw with real-time collaboration"
-clip = true
+date = 2026-09-09
 
 [[items]]
 name = "Roomcast"
 href = "https://github.com/harivansh-afk/roomcast"
-note = "play any movie, TV show or music video under the sun"
-phone = true
-clip = true
+date = 2026-09-06
 
 [[items]]
-name = "Mux"
-href = "https://github.com/harivansh-afk/mux"
-note = "a stateless, host-agnostic, macOS-native terminal multiplexing client for libghostty"
-status = "no longer maintained"
-clip = true
-
-[[items]]
-name = "deskctl"
-href = "https://deskctl.dev"
-note = "non-interactive X11 CLI for agents"
-status = "no longer maintained"
-clip = true
+name = "Touchtips"
+href = "https://touchtips.app/ios"
+date = 2026-09-03
 
 [[items]]
 name = "Nap"
 href = "https://github.com/harivansh-afk/nap"
-note = "extend your Mac's display to a Linux machine's monitor (realtime)"
-phone = true
-clip = true
+date = 2026-08-27
 
 [[items]]
-name = "BetterNAS"
-href = "https://betternas.com"
-note = "macOS-native filesystem admin over HTTP"
+name = "Mux"
+href = "https://github.com/harivansh-afk/mux"
+date = 2026-08-13
 status = "no longer maintained"
-clip = true
 
 [[items]]
 name = "Pierrejo"
 href = "https://github.com/harivansh-afk/pierrejo"
-note = "beautiful and instantaneous diff viewing for Forgejo"
-clip = true
+date = 2026-05-25
 
 [[items]]
 name = "Agent Computer"
 href = "https://github.com/AgentComputerAI"
-note = "isolated cloud computers for AI agents"
+date = 2026-04-09
 status = "no longer maintained"
-clip = true
+
+[[items]]
+name = "BetterNAS"
+href = "https://betternas.com"
+date = 2026-03-31
+status = "no longer maintained"
+
+[[items]]
+name = "deskctl"
+href = "https://deskctl.dev"
+date = 2026-03-25
+status = "no longer maintained"
+
+[[items]]
+name = "Mixbridge"
+href = "https://mixbridge.app/ios"
+date = 2025-11-12
+
+[[items]]
+name = "Einstein"
+href = "https://www.cnet.com/tech/services-and-software/companion-einstein-ai-tool/"
+date = 2024-10-01
+status = "cease and desisted :("
