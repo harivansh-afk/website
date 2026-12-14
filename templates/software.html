@@ -2,7 +2,7 @@
 
 {% block content %}
 {% set catalog = load_data(path="data/software.toml") %}
-{% set pieces = [{...piece, "year": piece.date | date(format="%Y")} for piece in catalog.items] %}
+{% set items = [{...item, "year": item.date | date(format="%Y")} for item in catalog.items] %}
 <main id="main">
   <header class="blk blk-first blk-header">
     <h1 class="label label-amber label-title">{{ section.title }}</h1>
@@ -10,17 +10,12 @@
   </header>
 
   <section class="blk blk-index" aria-label="index">
-    {% for year in [piece.year for piece in pieces] | unique %}
+    {% for year in [item.year for item in items] | unique %}
     <section class="year" aria-label="{{ year }}">
       <h2 class="fig">{{ year }}</h2>
       <ul class="rows" role="list">
-        {% for piece in pieces %}{% if piece.year == year %}
-        <li>
-          <a class="row bare" href="{{ piece.href }}" target="_blank" rel="noopener noreferrer">
-            <span class="row-name">{{ piece.name }}</span>
-            {% if piece.status is defined %}<span class="fig">{{ piece.status }}</span>{% endif %}
-          </a>
-        </li>
+        {% for item in items %}{% if item.year == year %}
+        {% include "project.html" %}
         {% endif %}{% endfor %}
       </ul>
     </section>
