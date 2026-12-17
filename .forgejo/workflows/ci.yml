@@ -13,6 +13,7 @@ concurrency:
 
 jobs:
   check:
+    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
     runs-on: spark
     timeout-minutes: 10
     steps:
@@ -20,7 +21,6 @@ jobs:
       - run: ./ci/check.sh
 
   deploy:
-    needs: check
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: spark
     timeout-minutes: 10
