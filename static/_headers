@@ -6,3 +6,6 @@
 
 /writing/atom.xml
   Content-Type: application/atom+xml; charset=utf-8
+
+/.well-known/site.standard.publication
+  Content-Type: text/plain; charset=utf-8

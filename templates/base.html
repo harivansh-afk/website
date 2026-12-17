@@ -21,8 +21,8 @@
   <link rel="alternate" type="application/atom+xml" title="Hari's writing" href="{{ get_url(path="writing/atom.xml") }}">
   {%- if page is defined %}
   <meta property="og:type" content="article">
-  {%- set publication = load_data(path="static/.well-known/site.standard.publication", format="plain", required=false) %}
-  {%- if publication and page.extra.standard is defined %}
+  {%- if page.extra.standard is defined %}
+  {%- set publication = load_data(path="static/.well-known/site.standard.publication", format="plain") %}
   <link rel="site.standard.document" href="{{ publication | split(pat="/site.standard.publication/") | first | safe }}/site.standard.document/{{ page.extra.standard }}">
   {%- endif %}
   {%- endif %}
