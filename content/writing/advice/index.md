@@ -1,6 +1,7 @@
 +++
 title = "advice"
 date = 2026-12-09
+extra.standard = "3n4tqxipmww22"
 +++
 
 Its easy to give useless advice that feels profound.
