@@ -1,6 +1,7 @@
 +++
 title = "deterministic state machines"
 date = 2026-09-15
+extra.standard = "3n4tqxiqlgh22"
 +++
 
 Say I want to reproduce a buggy state in my application. I have my component's initial state and the inputs it was given. 

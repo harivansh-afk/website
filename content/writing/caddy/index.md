@@ -1,6 +1,7 @@
 +++
 title = "caddy is cool"
 date = 2026-12-05
+extra.standard = "3n4tqxipcqk22"
 +++
 
 I've been using [Caddy](https://caddyserver.com) for the better part of a year now. If I'm being honest, I never *really* knew how it worked.

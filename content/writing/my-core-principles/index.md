@@ -1,6 +1,7 @@
 +++
 title = "core principles"
 date = 2025-05-01
+extra.standard = "3n4tqxiqb5522"
 +++
 
 1. Think for yourself, never conform to general opinion. Your mind is all you have.

@@ -1,6 +1,7 @@
 +++
 title = "the autonomy radius"
 date = 2026-09-01
+extra.standard = "3n4tqxiqy2n22"
 +++
 
 Adapted from my talk at the [YC AI unconference](https://x.com/dexhorthy/status/2084319444361503157), August 2026 (written with Claude-Fable-5)
