@@ -1,4 +1,6 @@
 base_url = "https://hari.cafe"
+title = "Hari"
+author = "Harivansh Rathi"
 ignored_static = ["style.css"]
 
 [markdown.highlighting]

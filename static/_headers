@@ -3,3 +3,6 @@
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+/writing/atom.xml
+  Content-Type: application/atom+xml; charset=utf-8
