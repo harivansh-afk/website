@@ -2,6 +2,7 @@ base_url = "https://hari.cafe"
 title = "Hari"
 author = "Harivansh Rathi"
 ignored_static = ["style.css"]
+feed_filenames = ["atom.xml", "standard.json"]
 
 [markdown.highlighting]
 light_theme = "cozybox-light"

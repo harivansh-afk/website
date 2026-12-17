@@ -1,0 +1,10 @@
+[
+{% for page in pages %}
+  {
+    "key": {{ page.extra.standard | json_encode | safe }},
+    "path": {{ page.path | json_encode | safe }},
+    "title": {{ page.title | json_encode | safe }},
+    "publishedAt": "{{ page.date | date(format="%Y-%m-%dT%H:%M:%S") }}+00:00"
+  }{% if not loop.last %},{% endif %}
+{% endfor %}
+]
