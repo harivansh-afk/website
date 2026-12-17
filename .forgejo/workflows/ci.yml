@@ -21,10 +21,8 @@ jobs:
 
   deploy:
     needs: check
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: spark
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - run: ./build.sh
-      - run: CLOUDFLARE_API_TOKEN="$(cat /run/credentials/forgejo-runner-spark.service/cloudflare-api-token)" wrangler deploy
+      - run: /run/current-system/sw/bin/systemctl start "deploy-website@$GITHUB_SHA.service"
