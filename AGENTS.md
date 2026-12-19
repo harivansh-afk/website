@@ -17,5 +17,5 @@ Static site for `hari.cafe` built with `zola`, plain CSS (`static/style.css`), `
 - `content/`: Markdown pages, frontmatter, and co-located assets.
 - `data/`: `home.toml`.
 - `templates/`: `base.html`, `components.html`, `signature.html`, `index.html`, `writing.html`, `article.html`, `counter.html`, `404.html`.
-- `static/`: `style.css` (inlined into every page), `site.js`, `fonts/`, `papers/`. The favicon and link preview use `/avatar.png`, served from the public PDS profile by `worker.js`.
+- `static/`: `style.css` (inlined into every page), `site.js`, `fonts/`, `papers/`. `og.png` is the link preview. The favicon uses `/avatar.png`, served from the public PDS profile by `worker.js`.
 - Cloudflare serves `dist/` through the `hari-cafe` Worker (`wrangler.toml`). Hit counting lives in `~/Git/nix/hosts/spark/services/website/`.
