@@ -11,9 +11,11 @@ extra.standard = "3n4tqxiqb5522"
 5. Make people around you feel special. There is no upside in making people feel inferior.
 6. If you let others demotivate you. You're never going to make it.
 7. Do what you say. Dont say what you have no intention of doing. Respect your own word.
-8. Criticism and Insecurity kill more dreams than incompetence ever will. This roots at taking advice from people living lives you don't want.
-9. The magic you seek is in the work you avoid. What feels boring and uncomfortable is often where the real progress hides.
-10. Passion is created, not found.
+8. Criticism and Insecurity kill more dreams than incompetence ever will. This often roots at taking advice from people living lives you don't want.
+9. The magic you seek is in the work you avoid, what feels boring and uncomfortable is often where the real progress hides.
+10. No one is born with talent or passion. It is simply a cultivated habit.
 11. Avoid self-destructive choices that can erase years of effort. Always hedge your downside.
 12. Trade-offs are what define excellence and build character, pick your hill and die on it proudly.
 13. Even if you don't win, you can always lose better.
+14. You will be misunderstood on your path to greatness. Embrace it.
+15. A catapult must be wound back before covering a great distance. Such is life.
