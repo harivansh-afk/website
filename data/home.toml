@@ -1,4 +1,9 @@
 [[work]]
+name = "BoundaryML"
+href = "https://boundaryml.com"
+when = "2026"
+
+[[work]]
 name = "Indexable"
 href = "https://ix.dev"
 when = "2026"
